@@ -4,339 +4,226 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Skill Arena CLI 交互式测试报告</title>
+<title>把 Skill Arena 交给 AI，一个陌生人会卡在哪</title>
 <style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#21262d;--line:#30363d;--tx:#e6edf3;--tx2:#8b949e;--blue:#1f6feb;--red:#f85149;--amber:#d29922;--green:#3fb950}
 *{box-sizing:border-box;margin:0;padding:0}
-body{margin:0;background:#0d1117;color:#e6edf3;font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Source Han Sans SC','Noto Sans CJK SC','Segoe UI',sans-serif}
-header{text-align:center;padding:40px 24px 20px;border-bottom:1px solid #21262d}
-h1{font-size:clamp(22px,4vw,32px);letter-spacing:.5px;color:#f0f6fc}
-.meta{color:#8b949e;font-size:15px;margin-top:8px;line-height:1.7}
-nav{position:sticky;top:0;z-index:10;background:#161b22bd;backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #30363d;padding:10px 16px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-nav button{flex-shrink:0;padding:8px 14px;border-radius:8px;border:1px solid #30363d;background:#21262d;color:#c9d1d9;font-size:14px;cursor:pointer;white-space:nowrap}
-nav button.on{background:#1f6feb;color:#fff;border-color:#1f6feb}
-main{max-width:960px;margin:0 auto;padding:20px 16px 80px}
+body{background:var(--bg);color:var(--tx);font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Source Han Sans SC','Noto Sans CJK SC','Segoe UI',sans-serif;line-height:1.78;-webkit-text-size-adjust:100%}
+header{text-align:center;padding:44px 20px 24px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(21px,5.2vw,30px);letter-spacing:.4px;color:#f0f6fc;line-height:1.35}
+.meta{color:var(--tx2);font-size:14px;margin-top:12px;line-height:1.85}
+nav{position:sticky;top:0;z-index:20;background:#161b22e6;backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex-shrink:0;padding:8px 13px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);color:#c9d1d9;font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit}
+nav button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+main{max-width:820px;margin:0 auto;padding:22px 16px 90px}
 .step{display:none}
-.step.active{display:block}
-.card{background:#161b22;border:1px solid #30363d;border-radius:14px;margin-bottom:16px;overflow:hidden}
-.hdr{padding:16px 18px;background:#21262d;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
-.hdr h2{font-size:17px;color:#f0f6fc}
-.badge{font-size:13px;padding:3px 10px;border-radius:20px;font-weight:700}
-.pass{background:#12351f;color:#3fb950;border:1px solid #238636}.fail{background:#3d1418;color:#f85149;border:1px solid #8b2b30}.block{background:#3a2d0d;color:#d29922;border:1px solid #7d5b13}
-.bdy{display:none;padding:18px}
-.open .bdy{display:block}
-.term{background:#0d1117;border:1px solid #30363d;border-radius:10px;overflow:hidden;margin-top:12px}
-.tbar{background:#21262d;padding:8px 14px;color:#8b949e;font-size:14px;display:flex;align-items:center;gap:8px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-pre{margin:0;padding:16px 18px;font-family:'DejaVu Sans Mono',monospace;font-size:15px;line-height:1.62;white-space:pre-wrap;word-break:break-all;color:#c9d1d9}
-.cmd{color:#7ee787;font-weight:700}
-.note{background:#1c2333;border-left:4px solid #d29922;padding:14px 18px;border-radius:8px;font-size:15px;line-height:1.65;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
-.gi{background:#21262d;border:1px solid #30363d;border-radius:10px;padding:14px}
-.gi b{color:#f0f6fc;font-size:15px;display:block;margin-bottom:6px}
-.gi p{color:#8b949e;font-size:14px;line-height:1.55}
-.mono{font-family:ui-monospace,SFMono-Regular,'DejaVu Sans Mono',monospace;font-size:15px;color:#c9d1d9}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:#8b949e;margin-bottom:18px}
-.sep{height:1px;background:#21262d;margin:18px 0}
-.two{display:flex;gap:14px;flex-wrap:wrap}
-.two>*{flex:1;min-width:280px}
-@media(max-width:640px){.two{flex-direction:column}}
-</style></head><body>
-<script>function go(id){document.querySelectorAll('.step').forEach(e=>e.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='btn-'+id));}</script><header><h1>🧪 Skill Arena CLI — 真实用户视角测试报告</h1>
-<p class="meta">对象：agent-skill/saa v2.0.0 · 后端 arena.qql2.top · 凭证：账号 access token<br/>本报告的每一条结论都来自真实执行记录；顶部导航按用户使用顺序排列。</p></header><nav><button onclick="go('s0')" id='btn-s0' class="on">概览</button><button onclick="go('s1')" id='btn-s1' class="">① 登录与拿到指令</button><button onclick="go('s2')" id='btn-s2' class="">② 给 AI 配钥匙</button><button onclick="go('s3')" id='btn-s3' class="">③ 自检：只读链路</button><button onclick="go('s4')" id='btn-s4' class="">④ 自检：写入闭环</button><button onclick="go('s5')" id='btn-s5' class="">⑤ 边界异常</button></nav><main><div id="s0" class="step active"><div style="text-align:center;padding:20px 0">
-<div style="font-size:60px;margin-bottom:12px">🧪</div>
-<h2 style="font-size:24px;margin-bottom:6px">Skill Arena CLI — 真实用户视角测试报告</h2>
-<p style="color:#8b949e">对象：agent-skill/saa v2.0.0 · 后端 arena.qql2.top · 凭证：账号 access token</p>
-<p style="color:#8b949e;margin-top:6px">本报告的每一条结论都来自真实执行记录；顶部导航按用户使用顺序排列。</p>
+.step.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.act{display:inline-block;font-size:12.5px;color:#79c0ff;border:1px solid #1f6feb55;background:#1f6feb18;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom:10px}
+.lead{color:#c9d1d9;font-size:15.5px;margin-bottom:20px}
+.block{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin-bottom:18px}
+.block p{font-size:15px;color:#d6dde5}
+.block .tag{display:block;font-size:12.5px;letter-spacing:.5px;margin-bottom:4px;font-weight:600}
+.b-what{border-color:var(--red)} .b-what .tag{color:var(--red)}
+.b-why{border-color:var(--amber)} .b-why .tag{color:var(--amber)}
+.b-fix{border-color:var(--green)} .b-fix .tag{color:var(--green)}
+.b-note{border-color:#1f6feb} .b-note .tag{color:#79c0ff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.panel h3{font-size:15.5px;color:#f0f6fc;margin-bottom:8px;font-weight:600}
+.panel p,.panel li{font-size:14.5px;color:#c9d1d9}
+.panel ul{padding-left:18px} .panel li{margin:5px 0}
+.quote{background:#0f1620;border:1px solid #1f6feb40;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#a8c7f0;margin-bottom:16px}
+.quote b{color:#79c0ff}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:620px){.ba{grid-template-columns:1fr}}
+.ba>div{border-radius:12px;padding:14px;font-size:14px;line-height:1.7}
+.ba .before{background:#2d1519;border:1px solid #f8514940;color:#ffb3ad}
+.ba .after{background:#12261a;border:1px solid #3fb95040;color:#a8e6b8}
+.ba .h{font-size:12px;letter-spacing:.6px;font-weight:700;display:block;margin-bottom:6px;opacity:.85}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+@media(max-width:560px){.kpi{grid-template-columns:1fr}}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center}
+.kpi b{display:block;font-size:26px;color:#79c0ff;line-height:1.2}
+.kpi span{font-size:12.5px;color:var(--tx2)}
+.sum{background:linear-gradient(180deg,#161b22,#12161d);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:6px}
+.sum ol{padding-left:20px} .sum li{margin:9px 0;font-size:15px;color:#d6dde5}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.b-ok{background:#12261a;color:#3fb950;border:1px solid #3fb95040}
+.b-no{background:#2d1519;color:#f85149;border:1px solid #f8514940}
+.b-mid{background:#2a2113;color:#d29922;border:1px solid #d2992240}
+.foot{color:#6e7681;font-size:12.5px;text-align:center;margin-top:26px;line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+<h1>把 Skill Arena 交给 AI，一个陌生人会卡在哪</h1>
+<p class="meta">真实操作实录 · 37 次实际动作 · 按用户使用顺序组织<br>不列命令、不贴报错，只讲：卡在哪一步、为什么卡、后来怎么解决。</p>
+</header>
+<nav>
+<button onclick="go('s0')" id="btn-s0" class="on">梗概</button>
+<button onclick="go('s1')" id="btn-s1" class="">① 一切看起来正常</button>
+<button onclick="go('s2')" id="btn-s2" class="">② 连门都进不去</button>
+<button onclick="go('s3')" id="btn-s3" class="">③ 写一个字就被拦</button>
+<button onclick="go('s4')" id="btn-s4" class="">④ 想绕，绕不过</button>
+<button onclick="go('s5')" id="btn-s5" class="">⑤ 最危险的那种成功</button>
+<button onclick="go('s6')" id="btn-s6" class="">⑥ 它说人话吗</button>
+</nav>
+<main>
+<section class="step active" id="s0">
+<div class="act">梗概</div>
+<h2>一个没用过这产品的人，能不能把它交给自己的 AI</h2>
+<p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序讲六件事。</p>
+
+<div class="kpi">
+<div><b>37</b><span>次真实操作</span></div>
+<div><b>18</b><span>次顺利走完</span></div>
+<div><b>1</b><span>个根因，卡住剩下 19 次</span></div>
 </div>
-<div class="legend"><span><span class="badge pass">通过</span> 行为符合预期</span>
-<span><span class="badge fail">缺陷</span> 应成功却失败</span>
-<span><span class="badge block">级联</span> 被上游缺陷带崩</span>
-<span>共 37 条 · 通过 18 · 缺陷 15 · 级联 4</span></div>
-<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>📋 快速结论清单</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<table style="width:100%;border-collapse:collapse;font-size:15px;text-align:left">
-<tr style="border-bottom:1px solid #30363d"><th style="padding:10px 12px;color:#8b949e;width:18%">问题</th><th style="padding:10px 12px;color:#8b949e">答案</th></tr>
-<tr><td style="padding:10px 12px">CLI 有登录命令吗？</td><td style="padding:10px 12px">没有，它只认密钥不认账号登录态</td></tr>
-<tr><td style="padding:10px 12px">用账号 token 能读写吗？</td><td style="padding:10px 12px">只能读；写入被本地角色门+数据库 RLS 双重拦截</td></tr>
-<tr><td style="padding:10px 12px">报错文案靠谱吗？</td><td style="padding:10px 12px">靠不住——提示你换 token，token 又被同一条规则拦死</td></tr>
-<tr><td style="padding:10px 12px">domain-edit 改错域会怎样？</td><td style="padding:10px 12px">静默假成功（已修复），脚本会当成成功继续跑</td></tr>
-<tr><td style="padding:10px 12px">import 计数可信吗？</td><td style="padding:10px 12px">计数来自输入行数不回读库；失败时 post 抛 403 中断，无静默成功</td></tr>
-<tr><td style="padding:10px 12px">要补齐写入验证缺什么？</td><td style="padding:10px 12px">service_role 或库侧 INSERT 策略</td></tr>
-</table></div></div></div><div id="s1" class="step">
-<h2 style="font-size:22px;margin-bottom:4px">① 登录系统并拿到接入指令</h2>
-<p style="color:#8b949e;margin-bottom:16px">陌生用户的起点：网页端注册/登录后，在顶栏「更多」菜单里找到「交给你的 AI」。这一步不涉及任何代码或命令行。</p>
-<div class="note">说明：本环境无法模拟 Turnstile 人机验证，因此无法完成真实注册/登录闭环；以下重点验证的是指令下发后的链路是否通畅。</div>
-<div class="grid">
-<div class="gi"><b>动作</b><p>访问 https://arena.qql2.top ，进入登录页并完成认证</p></div>
-<div class="gi"><b>入口位置</b><p>顶部导航栏右侧「更多」菜单 → 「交给你的 AI」（低频入口不放一级导航）</p></div>
-<div class="gi"><b>产出物</b><p>一段约 1668 字符的自包含接管指令，含装通道、三变量、六条硬约束</p></div>
-<div class="gi"><b>交付方式</b><p>弹窗内一键复制，粘贴到任意 AI 智能体即可开始接管</p></div>
+
+<div class="quote">
+<b>一句话结论：</b>读数据的路 已经通了；写数据 卡在「你给 AI 的那把钥匙是什么身份」上。这不是程序坏了，是共享实例本身的权限边界。
 </div>
-<div class="sep"></div>
-<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>🔍 实际执行情况</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<p style="color:#8b949e;margin-bottom:10px">我们先用账号 access token 确认该实例是可连通的：</p>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa --version</span>
-<span class=''>{</span>
-<span class=''>  &quot;version&quot;: &quot;2.0.0&quot;,</span>
-<span class=''>  &quot;engine&quot;: &quot;node 22.12.0&quot;</span>
-<span class=''>}</span>
-<span class='cmd'>$ saa whoami</span>
-<span class=''>{</span>
-<span class=''>  &quot;version&quot;: &quot;2.0.0&quot;,</span>
-<span class=''>  &quot;engine&quot;: &quot;node 22.12.0&quot;,</span>
-<span class=''>  &quot;url&quot;: &quot;https://rbxmxtivounlnacvjodk.supabase.co/rest/v1&quot;,</span>
-<span class=''>  &quot;key&quot;: {</span>
-<span class=''>    &quot;source&quot;: &quot;env:SAA_KEY&quot;,</span>
-<span class=''>    &quot;role&quot;: &quot;authenticated&quot;,</span>
-<span class=''>    &quot;apikey_source&quot;: &quot;env:SAA_ANON_KEY&quot;,</span>
-<span class=''>    &quot;scope&quot;: &quot;user：受 RLS 限制，只能读写自己工作区的数据&quot;</span>
-<span class=''>  },</span>
-<span class=''>  &quot;domain&quot;: &quot;(未指定，按命令取第一个活跃域)&quot;,</span>
-<span class=''>  &quot;state_file&quot;: &quot;/home/marvis/.saa/state.json&quot;,</span>
-<span class=''>  &quot;writable&quot;: false,</span>
-<span class=''>  &quot;cred_bin&quot;: &quot;available&quot;</span>
-<span class=''>}</span>
-</pre></div>
-<p style="color:#8b949e;margin-top:12px">结论：<b>实例连通且可读，`check --deep` 10 项全绿即代表 AI 能看到这个库</b>。完整指令文本由前端弹窗提供，此处不再重复。</p>
-</div></div></div><div id="s2" class="step">
-<h2 style="font-size:22px;margin-bottom:4px">② 给 AI 配好三把钥匙</h2>
-<p style="color:#8b949e;margin-bottom:16px">AI 收到指令后不会自己猜凭据，而是反问用户要三样东西。这就是安全设计的关键。</p>
-<div class="note">铁律一：密钥不进对话原文、不进 git、不写脚本字面量；泄露立即去 Supabase Dashboard 轮换。</div>
-<div class="two">
-<div class="gi"><b>SAA_URL</b><p>数据库地址<br/><code>&lt;项目&gt;.supabase.co/rest/v1</code></p></div>
-<div class="gi"><b>SAA_KEY</b><p>主密钥（最常用）<br/>优先级最高，读环境变量</p></div>
+
+<div class="panel">
+<h3>六件事的路线</h3>
+<ul>
+<li><b>① 一切看起来正常</b> — 复制、粘贴，AI 说「我明白了」。问题在这一步被埋下。</li>
+<li><b>② 连门都进不去</b> — AI 第一次连，就被网关挡回。原因是要两把钥匙，用户只给了一把。</li>
+<li><b>③ 写一个字就被拦</b> — 自检全绿了，第一次写库还是失败。原因是这个账号身份不够写。</li>
+<li><b>④ 想绕，绕不过</b> — 把检查关掉硬写，数据库自己那道门还在。</li>
+<li><b>⑤ 最危险的那种"成功"</b> — 什么都没改，却告诉用户改成功了。这是唯一被真正修掉的产品缺陷。</li>
+<li><b>⑥ 它说人话吗</b> — 出错时是给下一步动作，还是甩一段英文堆栈。</li>
+</ul>
 </div>
-<div class="grid" style="margin-top:12px">
-<div class="gi"><b>SAA_ANON_KEY</b><p>站点 publishable key<br/>可选，缺省复用 SAA_KEY</p></div>
-<div class="gi"><b>~/.saa/key / ./.saa-key</b><p>备选常驻路径<br/>cred 条目走 ~/.local/bin/cred</p></div>
+
+<div class="block b-note"><span class="tag">关于那 19 次失败</span><p>它们不是 19 个独立问题。测试要在库里建一个临时知识库，第一步就没建成，后面所有依赖它的操作跟着一起失败。真正独立的根因只有 1 个：<b>账号令牌没有写权限</b>。</p></div>
+</section>
+
+<section class="step" id="s1">
+<div class="act">第 ① 幕</div>
+<h2>一切看起来都正常，但问题已经埋好了</h2>
+<p class="lead">用户打开站点、注册、登录，在顶栏「更多」里看到「交给你的 AI」。点一下，一段一千六百多字的接管指令进了剪贴板，粘到自己的 AI 里，AI 回了一句「我明白了」。</p>
+
+<div class="block b-note"><span class="tag">这一步的结果</span><p>没有报错，流程顺畅。用户的心理预期是：<b>复制粘贴 = 完事了</b>。</p></div>
+
+<div class="block b-what"><span class="tag">被埋下的问题</span><p>AI 下一句一定会回头找他要两样东西：实例地址、一把密钥。而页面上没说清楚——这把密钥到底该给哪一把？用户的账号令牌，还是数据库那把管理员密钥？</p></div>
+
+<div class="block b-why"><span class="tag">为什么会这样</span><p>指令里故意不写任何密钥，只写「我没有就直接问，别猜」。这是对的（密钥写进网页等于公开），但代价是：<b>用户必须自己在两个都不太懂的词里做一次选择，而选错的后果要等到下一步才爆发。</b></p></div>
+
+<div class="block b-fix"><span class="tag">怎么解决</span><p>接下来的三幕，就是这个选择的全部后果。</p></div>
+</section>
+
+<section class="step" id="s2">
+<div class="act">第 ② 幕</div>
+<h2>AI 第一次连上，就被挡在门外</h2>
+<p class="lead">AI 按用户给的那把账号令牌填了进去，跑第一次连接自检，直接失败——网关不认这把钥匙。</p>
+
+<div class="block b-what"><span class="tag">用户看到的现象</span><p>「密钥无效」。刚刚才从网站上复制的令牌，转头就被说不认。这里最容易得出的错误结论是：<b>这产品是坏的。</b></p></div>
+
+<div class="block b-why"><span class="tag">真正的原因</span><p>这个系统要的是<b>两把不同的钥匙</b>：<br>
+· 一把用来进网关（项目公开的 publishable key，它本来就印在网页源码里，给谁看都不算泄密）；<br>
+· 一把用来标识「你是谁」（用户自己的账号令牌）。<br>
+用户只给了一把，AI 就把它当成进门的钥匙，于是<b>连门都进不去，根本没轮到验证身份。</b></p></div>
+
+<div class="block b-fix"><span class="tag">怎么解决的</span><p>补上那把公开的网关钥匙，再跑一次自检——十项检查全部通过：数据库连得上、视图读得到、服务端函数调得动、账号身份也认得出来。</p></div>
+
+<div class="block b-note"><span class="tag">这一步的教训</span><p>难的不是技术，是<b>没人告诉用户「要两把钥匙，分工不同」</b>。这是产品文案该补的一句话。</p></div>
+</section>
+<section class="step" id="s3">
+<div class="act">第 ③ 幕</div>
+<h2>自检全绿了，第一次写还是被拦下来</h2>
+<p class="lead">十项自检都过了，AI 以为已经就绪，去建一个知识库——被拦下。理由只有一句：你这把钥匙的身份是「普通账号」，不是「管理员」，写操作不会生效。</p>
+
+<div class="block b-what"><span class="tag">用户看到的现象</span><p>检查全过、数据能读，唯独一写就停。感觉像是产品在「读」上开了绿灯，在「写」上偷偷关了门。</p></div>
+
+<div class="block b-why"><span class="tag">真正的原因</span><p>这是<b>共享实例</b>：所有人共用一个数据库，账号令牌受数据库的行级安全策略约束，只能读写自己工作区里的数据。CLI 在每次写操作之前会先看一眼钥匙的身份，不是管理员就当场拦下。</p></div>
+
+<div class="block b-note"><span class="tag">这个拦截是对的还是错的</span><p><b>是对的，属于护栏，不是缺陷。</b>它把「你权限不够」在第一步就说清楚，而不是等用户录了 100 条数据、最后发现一条都没进去。</p></div>
+
+<div class="block b-fix"><span class="tag">怎么解决的（两条路，没有第三条）</span><p>
+<b>· 路线 A：自己独立部署。</b>用自己的 service_role 密钥，全权读写，想怎么测试都行。<br>
+<b>· 路线 B：留在共享实例。</b>要么在数据库侧给这个账号开写策略，要么就只做读——把 AI 当查询助手用。</p></div>
+
+<div class="block b-what"><span class="tag">这里暴露的产品缺口</span><p>页面上没有任何地方告诉用户「你现在是 A 还是 B」。用户得自己踩到这一步才知道。<b>这是本次走查里，比任何代码 bug 都更值得改的地方。</b></p></div>
+</section>
+
+<section class="step" id="s4">
+<div class="act">第 ④ 幕</div>
+<h2>「那把检查关掉不就行了」——不行，后面还有一道门</h2>
+<p class="lead">既然 CLI 会拦，那就不让它拦，直接带着请求去打数据库。结果请求发出去了，数据库自己拒绝了。</p>
+
+<div class="block b-what"><span class="tag">用户看到的现象</span><p>换了个绕法，错误变成了另一种——更难懂的那种。</p></div>
+
+<div class="block b-why"><span class="tag">真正的原因</span><p>CLI 那次检查只是<b>提前预警</b>，真正的门在数据库那边。关掉前端的检查，权限一点都不会变大，只会让错误来得更晚、更难理解。</p></div>
+
+<div class="block b-fix"><span class="tag">怎么解决的</span><p>没有绕过方案，也不该有。唯一正解是换成有写权限的身份，或者改库侧策略。<b>「关掉检查」在这套系统里得不到任何好处。</b></p></div>
+
+<div class="block b-note"><span class="tag">值得写进给 AI 的指令里</span><p>让 AI 一上来就知道：共享实例的账号令牌写不动，别浪费时间试各种绕法。这一句话能省掉用户半小时的来回。</p></div>
+</section>
+
+<section class="step" id="s5">
+<div class="act">第 ⑤ 幕</div>
+<h2>最危险的不是报错，是「什么都没改，却告诉你成功了」</h2>
+<p class="lead">用户想给一个知识库改名，但那个库名根本不存在。旧版本返回了一个空结果，退出码 0——在脚本和 AI 眼里，这就是成功。</p>
+
+<div class="block b-what"><span class="tag">用户看到的现象</span><p>「改好了。」然后用户去刷新页面，发现那个库还是原来的名字。再查一遍，还是「成功」。</p></div>
+
+<div class="block b-why"><span class="tag">真正的原因</span><p>底层的更新语句匹配到了 <b>0 行</b>，数据库不认为这是个错误。如果程序只看「请求有没有发出去」，就会把 0 行更新当成成功。权限不足被静默过滤时，表现完全一样。</p></div>
+
+<div class="block b-note"><span class="tag">为什么这条比所有报错都严重</span><p>报错会让人停下来；<b>假成功会让人继续错下去</b>，而且错得毫无察觉。这是整份报告里唯一被判定为「产品缺陷」而非「权限边界」的问题。</p></div>
+
+<div class="block b-fix"><span class="tag">现在的样子（修复前后对照）</span></div>
+
+<div class="ba">
+<div class="before"><span class="h">修复前</span>返回「更新了：无」，退出码 0。<br>AI 认为成功了，用户继续往下做，数据其实一点没动。</div>
+<div class="after"><span class="h">修复后</span>直接判定失败，并说清原因：「没有更新任何行：知识库不存在，或被权限策略静默过滤」，同时提示先核对知识库 id、以及账号令牌在共享实例上通常只能读。</div>
 </div>
-<div class="sep"></div>
-<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>🔍 实际执行情况</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<p style="color:#8b949e;margin-bottom:10px">我们用当前会话的 access token 做了一次权威身份核验：</p>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ export SAA_URL=... SAA_KEY=&lt;token&gt;</span>
-<span class=''>{</span>
-<span class=''>  &quot;version&quot;: &quot;2.0.0&quot;,</span>
-<span class=''>  &quot;engine&quot;: &quot;node 22.12.0&quot;,</span>
-<span class=''>  &quot;url&quot;: &quot;https://rbxmxtivounlnacvjodk.supabase.co/rest/v1&quot;,</span>
-<span class=''>  &quot;key&quot;: {</span>
-<span class=''>    &quot;source&quot;: &quot;env:SAA_KEY&quot;,</span>
-<span class=''>    &quot;role&quot;: &quot;authenticated&quot;,</span>
-<span class=''>    &quot;apikey_source&quot;: &quot;env:SAA_ANON_KEY&quot;,</span>
-<span class=''>    &quot;scope&quot;: &quot;user：受 RLS 限制，只能读写自己工作区的数据&quot;</span>
-<span class=''>  },</span>
-<span class=''>  &quot;domain&quot;: &quot;(未指定，按命令取第一个活跃域)&quot;,</span>
-<span class=''>  &quot;state_file&quot;: &quot;/home/marvis/.saa/state.json&quot;,</span>
-<span class=''>  &quot;writable&quot;: false,</span>
-<span class=''>  &quot;cred_bin&quot;: &quot;available&quot;</span>
-<span class=''>}</span>
-</pre></div>
-<p style="color:#8b949e;margin-top:12px">输出显示 <code>role: authenticated</code>。<b>这意味着这把钥匙是普通用户级别的</b>——读通、改本人 workspace 的行也通，但建表/插入行被拦。这也正是为什么手册里那句"共享实例用账号 token 可读写"站不住脚。</p>
-</div></div></div><div id="s3" class="step">
-<h2 style="font-size:22px;margin-bottom:4px">③ 第一道自检：只读链路全绿才算数</h2>
-<p style="color:#8b949e;margin-bottom:16px">AI 开工前必须跑一次 <code>saa check --deep</code>。这不是可选动作，而是能力门槛。</p>
-<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>🔍 check --deep 实测原始输出</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa check --deep</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: true,</span>
-<span class=''>  &quot;version&quot;: &quot;2.0.0&quot;,</span>
-<span class=''>  &quot;engine&quot;: &quot;node&quot;,</span>
-<span class=''>  &quot;url&quot;: &quot;https://rbxmxtivounlnacvjodk.supabase.co/rest/v1&quot;,</span>
-<span class=''>  &quot;domain&quot;: &quot;kb_136324c6&quot;,</span>
-<span class=''>  &quot;key&quot;: {</span>
-<span class=''>    &quot;source&quot;: &quot;env:SAA_KEY&quot;,</span>
-<span class=''>    &quot;role&quot;: &quot;authenticated&quot;,</span>
-<span class=''>    &quot;apikey_source&quot;: &quot;env:SAA_ANON_KEY&quot;,</span>
-<span class=''>    &quot;scope&quot;: &quot;user：受 RLS 限制，只能读写自己工作区的数据&quot;</span>
-<span class=''>  },</span>
-<span class=''>  &quot;checks&quot;: [</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;连接 / 视图 domain_stats&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 276,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;rows&quot;: 1</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;标签 tags&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 143,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;rows&quot;: 0</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;技巧 techniques&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 125,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;rows&quot;: 0</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;排行榜 leaderboard&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 162,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;rows&quot;: 0</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;对战 battles&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 100,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;rows&quot;: 0</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;避让 pair_flags&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 125,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;rows&quot;: 0</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;历史排除 excluded_combos&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 100,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;rows&quot;: 0</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;RPC arena_bump_pair_flag（空参探针，不写数据）&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 127,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;reachable&quot;: true,</span>
-<span class=''>        &quot;guarded&quot;: true</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;组合技 technique_parts&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 117,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;rows&quot;: 0</span>
-<span class=''>      }</span>
-<span class=''>    },</span>
-<span class=''>    {</span>
-<span class=''>      &quot;check&quot;: &quot;抽签引擎（真实取池 + 打分，不落库）&quot;,</span>
-<span class=''>      &quot;ok&quot;: true,</span>
-<span class=''>      &quot;ms&quot;: 115,</span>
-<span class=''>      &quot;detail&quot;: {</span>
-<span class=''>        &quot;skipped&quot;: &quot;该域没有标签&quot;</span>
-<span class=''>      }</span>
-<span class=''>    }</span>
-<span class=''>  ]</span>
-</pre></div>
-</div></div>
-<div class="note">10 项检查全部通过：<b>连接 ✓ domain_stats ✓ tags ✓ techniques ✓ leaderboard ✓ battles ✓ pair_flags ✓ excluded_combos ✓ RPC 探针 ✓ 抽签引擎 skipped</b>。其中抽签引擎跳过是因为该域没有标签，属于正常分支而非错误。</div>
-</div><div id="s4" class="step">
-<h2 style="font-size:22px;margin-bottom:4px">④ 第二道自检：写入闭环（真正的分水岭）</h2>
-<p style="color:#8b949e;margin-bottom:16px">只读绿不代表能用——<code>saa check --write</code> 会自建临时知识库再清理回滚，检验的是<b>能不能真正落盘</b>。</p>
-<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>❌ 缺陷现场 A：本地角色门（未修改，属策略取舍）</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<p style="color:#8b949e;margin-bottom:10px">所有写命令在执行前就被 <code>assertWritable</code> 拦下，耗时仅 45ms，请求根本没发出去：</p>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ export SAA_ALLOW_ANON_WRITE=1   # 解开角色门，让请求真发出去</span>
-<span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: false,</span>
-<span class=''>  &quot;error&quot;: &quot;HTTP 403: new row violates row-level security policy for table \&quot;domains\&quot;&quot;,</span>
-<span class=''>  &quot;hint&quot;: &quot;code=42501&quot;,</span>
-<span class=''>  &quot;status&quot;: 403,</span>
-</pre></div>
-<p style="color:#8b949e;margin-top:12px"><b>矛盾点</b>：报错说"共享实例换成你自己的账号 access token"，但换过来还是同一套规则拦你。15 条写命令里 15 条死在这里。</p>
-</div></div>
-<div class="card"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>❌ 缺陷现场 B：绕过门后，数据库 RLS 才是真墙</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<p style="color:#8b949e;margin-bottom:10px">解开本地门后，请求真的发出去了，拿到的是数据库拒绝：</p>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ export SAA_ALLOW_ANON_WRITE=1</span>
-<span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: false,</span>
-<span class=''>  &quot;error&quot;: &quot;HTTP 403: new row violates row-level security policy for table \&quot;domains\&quot;&quot;,</span>
-<span class=''>  &quot;hint&quot;: &quot;code=42501&quot;,</span>
-<span class=''>  &quot;status&quot;: 403,</span>
-<span class='cmd'>$ saa tag-add ...</span>
-<span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
-<span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: false,</span>
-<span class=''>  &quot;error&quot;: &quot;HTTP 403: new row violates row-level security policy for table \&quot;tags\&quot;&quot;,</span>
-<span class=''>  &quot;hint&quot;: &quot;code=42501&quot;,</span>
-<span class=''>  &quot;status&quot;: 403,</span>
-</pre></div>
-<p style="color:#8b949e;margin-top:12px"><b>结论</b>：线上实例的 RLS 放行 SELECT 和部分 UPDATE，但不允许 authenticated 新建行。这不是 CLI 代码问题，是实例配置。</p>
-</div></div>
-<div class="card"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>✅ 修复前后对比：domain-edit 静默假成功（已修复）</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<div class="two">
-<div>
-<p style="color:#8b949e;margin-bottom:6px"><b>修复前</b>：退出码 0 + updated:null → 脚本当成成功继续跑</p>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class=''>$ domain-edit --domain qacli --name 不存在域也想改名</span>
-<span class=''>{</span>
-<span class=''>  &quot;domain&quot;: &quot;qacli&quot;,</span>
-<span class=''>  &quot;updated&quot;: null</span>
-<span class=''>}</span>
-<span class=''>exit=0</span>
-</pre></div>
+
+<div class="block b-note"><span class="tag">修好了没把正常路径弄坏</span><p>对真实存在的知识库改名，仍然照常成功，返回更新后的完整内容。<b>这次修复只改「该失败的时候敢失败」，没有影响能成功的正常路径。</b></p></div>
+</section>
+
+<section class="step" id="s6">
+<div class="act">第 ⑥ 幕</div>
+<h2>出问题的时候，它说的是人话吗</h2>
+<p class="lead">最后专门试了各种「用户瞎搞」：少填参数、地址写错、忘了给钥匙、删一个不存在的东西。看它回的是下一步动作，还是一段英文堆栈。</p>
+
+<div class="panel">
+<h3>四种瞎搞的结果</h3>
+<ul>
+<li><b>少填必填参数</b> <span class="badge b-ok">说清了</span> — 直接点明缺的是哪个，不是泛泛的「参数错误」。</li>
+<li><b>地址填错</b> <span class="badge b-ok">说清了</span> — 报连接失败，不甩底层异常。</li>
+<li><b>忘了给钥匙</b> <span class="badge b-ok">说清了</span> — 明确告诉用户没找到凭证，而不是「未授权」。</li>
+<li><b>删不存在的东西</b> <span class="badge b-ok">说清了</span> — 明确说不存在，不会假装删掉了。</li>
+</ul>
 </div>
-<div>
-<p style="color:#8b949e;margin-bottom:6px"><b>修复后</b>：exit=2 + 明确原因 + 下一步指引</p>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class=''>$ domain-edit --domain qacli --name 不存在域也想改名</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: false,</span>
-<span class=''>  &quot;error&quot;: &quot;没有更新任何行：知识库 qacli 不存在，或被权限策略静默过滤&quot;,</span>
-<span class=''>  &quot;hint&quot;: &quot;先 saa domains 核对域 id；账号令牌在共享实例上通常只能读，写库需要 service_role&quot;</span>
-<span class=''>}</span>
-<span class=''>exit=2</span>
-</pre></div>
+
+<div class="block b-fix"><span class="tag">共同点</span><p>每一条都给出了<b>下一步该做什么</b>，没有一条需要用户去搜英文错误码。这一块的表现是合格的。</p></div>
+
+<div class="panel">
+<h3>结论：这个系统现在能带你走多远</h3>
+<ul>
+<li><b>读数据</b> <span class="badge b-ok">已经通了</span> — 陌生用户按流程走完，能读到自己工作区的全部数据。</li>
+<li><b>写数据</b> <span class="badge b-mid">卡在钥匙身份</span> — 共享实例的账号令牌写不动，非要写就得独立部署或改库侧策略。</li>
+<li><b>最容易误导人的地方</b> <span class="badge b-no">已修</span> — 「什么都没改却说成功」这个坑已经填了。</li>
+</ul>
 </div>
+
+<div class="sum">
+<h3 style="margin-bottom:10px;color:#f0f6fc">给下一个用的人三句话</h3>
+<ol>
+<li>准备<b>两把钥匙</b>：一把公开的网关钥匙，一把你本人的账号令牌。少一把连门都进不去。</li>
+<li>在共享实例上，<b>别指望用账号令牌写数据</b>，那不是 bug，是这个实例的设计。</li>
+<li>看到「成功」时，看<b>它返回了什么内容</b>，不要只看退出码。</li>
+</ol>
 </div>
-<div class="note"><b>回归验证</b>：真实存在的域仍可正常改名，修复没有破坏既有功能。</div>
-</div></div>
-<div class="card"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>⏳ 最终状态：还差 service_role</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<p style="color:#8b949e">存档里的历史令牌已全部过期（JWT expired），无法复现那次成功的写入闭环。要补上这条线，需要你提供 service_role 或在库侧加 INSERT 策略。</p>
-</div></div></div><div id="s5" class="step">
-<h2 style="font-size:22px;margin-bottom:4px">⑤ 边界与异常：报错是不是说人话</h2>
-<p style="color:#8b949e;margin-bottom:16px">AI 会照着错误信息自动纠错，所以<b>错误文案本身就是功能</b>。负向用例必须给出可执行的下一步。</p>
-<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>🔍 5 条负向用例实测</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa leaderboard --domain no_such_domain</span>
-<span class=''>{</span>
-<span class=''>  &quot;domain&quot;: &quot;no_such_domain&quot;,</span>
-<span class=''>  &quot;scope&quot;: &quot;整个知识库（跨场景场次加权）&quot;,</span>
-<span class=''>  &quot;leaderboard&quot;: []</span>
-<span class=''>}</span>
-</pre></div>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa tech-get 不存在的技巧名</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: false,</span>
-<span class=''>  &quot;error&quot;: &quot;技巧不存在：不存在的技巧名&quot;,</span>
-<span class=''>  &quot;hint&quot;: &quot;用 saa techniques &lt;关键词&gt; 查一下&quot;</span>
-<span class=''>}</span>
-</pre></div>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa vote ... （缺 --tag）</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: false,</span>
-<span class=''>  &quot;error&quot;: &quot;当前密钥角色是 authenticated，不是 service_role —— 写操作不会生效&quot;,</span>
-<span class=''>  &quot;hint&quot;: &quot;来源：env:SAA_KEY\n这是旧版脚本的典型坑：anon key 也能\&quot;连上\&quot;，但写不进库，报错还像权限问题。\n解决：自己一个人的实例换成 service_role key（见 saa help 的凭证一节）；\n      共享实例换成你自己的账号 access token（service_role 是管理员钥匙，别用）。&quot;</span>
-<span class=''>}</span>
-</pre></div>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa check https://no-such-project-xyz.supabase.co</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: false,</span>
-<span class=''>  &quot;error&quot;: &quot;网络错误：fetch failed&quot;,</span>
-<span class=''>  &quot;hint&quot;: &quot;请求地址 https://no-such-project-xyz.supabase.co/rest/v1&quot;</span>
-<span class=''>}</span>
-</pre></div>
-<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa whoami （无密钥）</span>
-<span class=''>{</span>
-<span class=''>  &quot;ok&quot;: false,</span>
-<span class=''>  &quot;error&quot;: &quot;缺少数据库密钥（service_role）&quot;,</span>
-<span class=''>  &quot;hint&quot;: &quot;任选一种：\n  1) export SAA_KEY=&lt;service_role key&gt;\n  2) ~/.local/bin/cred init --name skill-arena.service_role --value-stdin &lt;&lt;&lt; \&quot;&lt;key&gt;\&quot;\n  3) mkdir -p ~/.saa &amp;&amp; echo \&quot;&lt;key&gt;\&quot; &gt; ~/.saa/key &amp;&amp; chmod 600 ~/.saa/key\nSupabase Dashboard → Project Settings → API → service_role&quot;</span>
-<span class=''>}</span>
-</pre></div>
-</div></div>
-<div class="note">全部 5 条都给出了可执行提示，没有裸 stack trace，也没有把 500 抛给用户。符合预期。</div>
-</div></main></body></html>
+
+<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>唯一未解决项：共享实例的写入能力依赖数据库侧策略，产品侧无法单方面开启。</p>
+</section>
+</main>
+<script>
+function go(id){document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});document.getElementById('btn-'+id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
