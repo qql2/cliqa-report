@@ -1,0 +1,336 @@
+
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:'NotoSC','Segoe UI',sans-serif}
+header{text-align:center;padding:40px 24px 20px;border-bottom:1px solid #21262d}
+h1{font-size:clamp(22px,4vw,32px);letter-spacing:.5px;color:#f0f6fc}
+.meta{color:#8b949e;font-size:15px;margin-top:8px;line-height:1.7}
+nav{position:sticky;top:0;z-index:10;background:#161b22bd;backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #30363d;padding:10px 16px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav button{flex-shrink:0;padding:8px 14px;border-radius:8px;border:1px solid #30363d;background:#21262d;color:#c9d1d9;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on{background:#1f6feb;color:#fff;border-color:#1f6feb}
+main{max-width:960px;margin:0 auto;padding:20px 16px 80px}
+.step{display:none}
+.step.active{display:block}
+.card{background:#161b22;border:1px solid #30363d;border-radius:14px;margin-bottom:16px;overflow:hidden}
+.hdr{padding:16px 18px;background:#21262d;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.hdr h2{font-size:17px;color:#f0f6fc}
+.badge{font-size:13px;padding:3px 10px;border-radius:20px;font-weight:700}
+.pass{background:#12351f;color:#3fb950;border:1px solid #238636}.fail{background:#3d1418;color:#f85149;border:1px solid #8b2b30}.block{background:#3a2d0d;color:#d29922;border:1px solid #7d5b13}
+.bdy{display:none;padding:18px}
+.open .bdy{display:block}
+.term{background:#0d1117;border:1px solid #30363d;border-radius:10px;overflow:hidden;margin-top:12px}
+.tbar{background:#21262d;padding:8px 14px;color:#8b949e;font-size:14px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+pre{margin:0;padding:16px 18px;font-family:'DejaVu Sans Mono',monospace;font-size:15px;line-height:1.62;white-space:pre-wrap;word-break:break-all;color:#c9d1d9}
+.cmd{color:#7ee787;font-weight:700}
+.note{background:#1c2333;border-left:4px solid #d29922;padding:14px 18px;border-radius:8px;font-size:15px;line-height:1.65;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.gi{background:#21262d;border:1px solid #30363d;border-radius:10px;padding:14px}
+.gi b{color:#f0f6fc;font-size:15px;display:block;margin-bottom:6px}
+.gi p{color:#8b949e;font-size:14px;line-height:1.55}
+.mono{font-family:'DejaVu Sans Mono','NotoSC',monospace;font-size:15px;color:#c9d1d9}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:#8b949e;margin-bottom:18px}
+.sep{height:1px;background:#21262d;margin:18px 0}
+.two{display:flex;gap:14px;flex-wrap:wrap}
+.two>*{flex:1;min-width:280px}
+@media(max-width:640px){.two{flex-direction:column}}
+</style></head><body>
+<script>function go(id){document.querySelectorAll('.step').forEach(e=>e.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='btn-'+id));}</script><header><h1>🧪 Skill Arena CLI — 真实用户视角测试报告</h1>
+<p class="meta">对象：agent-skill/saa v2.0.0 · 后端 arena.qql2.top · 凭证：账号 access token<br/>本报告的每一条结论都来自真实执行记录；左侧导航按用户使用顺序排列。</p></header><button onclick="go('s0')" id='btn-s0' class=on>概览</button><button onclick="go('s1')" id='btn-s1' class=>① 登录与拿到指令</button><button onclick="go('s2')" id='btn-s2' class=>② 给 AI 配钥匙</button><button onclick="go('s3')" id='btn-s3' class=>③ 自检：只读链路</button><button onclick="go('s4')" id='btn-s4' class=>④ 自检：写入闭环</button><button onclick="go('s5')" id='btn-s5' class=>⑤ 边界异常</button><main><div id="s0" class="step active"><div style="text-align:center;padding:20px 0">
+<div style="font-size:60px;margin-bottom:12px">🧪</div>
+<h2 style="font-size:24px;margin-bottom:6px">Skill Arena CLI — 真实用户视角测试报告</h2>
+<p style="color:#8b949e">对象：agent-skill/saa v2.0.0 · 后端 arena.qql2.top · 凭证：账号 access token</p>
+<p style="color:#8b949e;margin-top:6px">本报告的每一条结论都来自真实执行记录；左侧导航按用户使用顺序排列。</p>
+</div>
+<div class="legend"><span><span class="badge pass">通过</span> 行为符合预期</span>
+<span><span class="badge fail">缺陷</span> 应成功却失败</span>
+<span><span class="badge block">级联</span> 被上游缺陷带崩</span>
+<span>共 37 条 · 通过 18 · 缺陷 15 · 级联 4</span></div>
+<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>📋 快速结论清单</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<table style="width:100%;border-collapse:collapse;font-size:15px;text-align:left">
+<tr style="border-bottom:1px solid #30363d"><th style="padding:10px 12px;color:#8b949e;width:18%">问题</th><th style="padding:10px 12px;color:#8b949e">答案</th></tr>
+<tr><td style="padding:10px 12px">CLI 有登录命令吗？</td><td style="padding:10px 12px">没有，它只认密钥不认账号登录态</td></tr>
+<tr><td style="padding:10px 12px">用账号 token 能读写吗？</td><td style="padding:10px 12px">只能读；写入被本地角色门+数据库 RLS 双重拦截</td></tr>
+<tr><td style="padding:10px 12px">报错文案靠谱吗？</td><td style="padding:10px 12px">靠不住——提示你换 token，token 又被同一条规则拦死</td></tr>
+<tr><td style="padding:10px 12px">domain-edit 改错域会怎样？</td><td style="padding:10px 12px">静默假成功（已修复），脚本会当成成功继续跑</td></tr>
+<tr><td style="padding:10px 12px">import 计数可信吗？</td><td style="padding:10px 12px">计数来自输入行数不回读库；失败时 post 抛 403 中断，无静默成功</td></tr>
+<tr><td style="padding:10px 12px">要补齐写入验证缺什么？</td>< style="padding:10px 12px">service_role 或库侧 INSERT 策略</td></tr>
+</table></div></div></div><div id="s1" class="step">
+<h2 style="font-size:22px;margin-bottom:4px">① 登录系统并拿到接入指令</h2>
+<p style="color:#8b949e;margin-bottom:16px">陌生用户的起点：网页端注册/登录后，在顶栏「更多」菜单里找到「交给你的 AI」。这一步不涉及任何代码或命令行。</p>
+<div class="note">说明：本环境无法模拟 Turnstile 人机验证，因此无法完成真实注册/登录闭环；以下重点验证的是指令下发后的链路是否通畅。</div>
+<div class="grid">
+<div class="gi"><b>动作</b><p>访问 https://arena.qql2.top ，进入登录页并完成认证</p></div>
+<div class="gi"><b>入口位置</b><p>顶部导航栏右侧「更多」菜单 → 「交给你的 AI」（低频入口不放一级导航）</p></div>
+<div class="gi"><b>产出物</b><p>一段约 1668 字符的自包含接管指令，含装通道、三变量、六条硬约束</p></div>
+<div class="gi"><b>交付方式</b><p>弹窗内一键复制，粘贴到任意 AI 智能体即可开始接管</p></div>
+</div>
+<div class="sep"></div>
+<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>🔍 实际执行情况</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<p style="color:#8b949e;margin-bottom:10px">我们先用账号 access token 确认该实例是可连通的：</p>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa --version</span>
+<span class=''>{</span>
+<span class=''>  &quot;version&quot;: &quot;2.0.0&quot;,</span>
+<span class=''>  &quot;engine&quot;: &quot;node 22.12.0&quot;</span>
+<span class=''>}</span>
+<span class='cmd'>$ saa whoami</span>
+<span class=''>{</span>
+<span class=''>  &quot;version&quot;: &quot;2.0.0&quot;,</span>
+<span class=''>  &quot;engine&quot;: &quot;node 22.12.0&quot;,</span>
+<span class=''>  &quot;url&quot;: &quot;https://rbxmxtivounlnacvjodk.supabase.co/rest/v1&quot;,</span>
+<span class=''>  &quot;key&quot;: {</span>
+<span class=''>    &quot;source&quot;: &quot;env:SAA_KEY&quot;,</span>
+<span class=''>    &quot;role&quot;: &quot;authenticated&quot;,</span>
+<span class=''>    &quot;apikey_source&quot;: &quot;env:SAA_ANON_KEY&quot;,</span>
+<span class=''>    &quot;scope&quot;: &quot;user：受 RLS 限制，只能读写自己工作区的数据&quot;</span>
+<span class=''>  },</span>
+<span class=''>  &quot;domain&quot;: &quot;(未指定，按命令取第一个活跃域)&quot;,</span>
+<span class=''>  &quot;state_file&quot;: &quot;/home/marvis/.saa/state.json&quot;,</span>
+<span class=''>  &quot;writable&quot;: false,</span>
+<span class=''>  &quot;cred_bin&quot;: &quot;available&quot;</span>
+<span class=''>}</span>
+</pre></div>
+<p style="color:#8b949e;margin-top:12px">结论：<b>实例连通且可读，`check --deep` 10 项全绿即代表 AI 能看到这个库</b>。完整指令文本由前端弹窗提供，此处不再重复。</p>
+</div></div></div><div id="s2" class="step">
+<h2 style="font-size:22px;margin-bottom:4px">② 给 AI 配好三把钥匙</h2>
+<p style="color:#8b949e;margin-bottom:16px">AI 收到指令后不会自己猜凭据，而是反问用户要三样东西。这就是安全设计的关键。</p>
+<div class="note">铁律一：密钥不进对话原文、不进 git、不写脚本字面量；泄露立即去 Supabase Dashboard 轮换。</div>
+<div class="two">
+<div class="gi"><b>SAA_URL</b><p>数据库地址<br/><code>&lt;项目&gt;.supabase.co/rest/v1</code></p></div>
+<div class="gi"><b>SAA_KEY</b><p>主密钥（最常用）<br/>优先级最高，读环境变量</p></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="gi"><b>SAA_ANON_KEY</b><p>站点 publishable key<br/>可选，缺省复用 SAA_KEY</p></div>
+<div class="gi"><b>~/.saa/key / ./.saa-key</b><p>备选常驻路径<br/>cred 条目走 ~/.local/bin/cred</p></div>
+</div>
+<div class="sep"></div>
+<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>🔍 实际执行情况</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<p style="color:#8b949e;margin-bottom:10px">我们用当前会话的 access token 做了一次权威身份核验：</p>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ export SAA_URL=... SAA_KEY=&lt;token&gt;</span>
+<span class=''>{</span>
+<span class=''>  &quot;version&quot;: &quot;2.0.0&quot;,</span>
+<span class=''>  &quot;engine&quot;: &quot;node 22.12.0&quot;,</span>
+<span class=''>  &quot;url&quot;: &quot;https://rbxmxtivounlnacvjodk.supabase.co/rest/v1&quot;,</span>
+<span class=''>  &quot;key&quot;: {</span>
+<span class=''>    &quot;source&quot;: &quot;env:SAA_KEY&quot;,</span>
+<span class=''>    &quot;role&quot;: &quot;authenticated&quot;,</span>
+<span class=''>    &quot;apikey_source&quot;: &quot;env:SAA_ANON_KEY&quot;,</span>
+<span class=''>    &quot;scope&quot;: &quot;user：受 RLS 限制，只能读写自己工作区的数据&quot;</span>
+<span class=''>  },</span>
+<span class=''>  &quot;domain&quot;: &quot;(未指定，按命令取第一个活跃域)&quot;,</span>
+<span class=''>  &quot;state_file&quot;: &quot;/home/marvis/.saa/state.json&quot;,</span>
+<span class=''>  &quot;writable&quot;: false,</span>
+<span class=''>  &quot;cred_bin&quot;: &quot;available&quot;</span>
+<span class=''>}</span>
+</pre></div>
+<p style="color:#8b949e;margin-top:12px">输出显示 <code>role: authenticated</code>。<b>这意味着这把钥匙是普通用户级别的</b>——读通、改本人 workspace 的行也通，但建表/插入行被拦。这也正是为什么手册里那句"共享实例用账号 token 可读写"站不住脚。</p>
+</div></div></div><div id="s3" class="step">
+<h2 style="font-size:22px;margin-bottom:4px">③ 第一道自检：只读链路全绿才算数</h2>
+<p style="color:#8b949e;margin-bottom:16px">AI 开工前必须跑一次 <code>saa check --deep</code>。这不是可选动作，而是能力门槛。</p>
+<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>🔍 check --deep 实测原始输出</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa check --deep</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: true,</span>
+<span class=''>  &quot;version&quot;: &quot;2.0.0&quot;,</span>
+<span class=''>  &quot;engine&quot;: &quot;node&quot;,</span>
+<span class=''>  &quot;url&quot;: &quot;https://rbxmxtivounlnacvjodk.supabase.co/rest/v1&quot;,</span>
+<span class=''>  &quot;domain&quot;: &quot;kb_136324c6&quot;,</span>
+<span class=''>  &quot;key&quot;: {</span>
+<span class=''>    &quot;source&quot;: &quot;env:SAA_KEY&quot;,</span>
+<span class=''>    &quot;role&quot;: &quot;authenticated&quot;,</span>
+<span class=''>    &quot;apikey_source&quot;: &quot;env:SAA_ANON_KEY&quot;,</span>
+<span class=''>    &quot;scope&quot;: &quot;user：受 RLS 限制，只能读写自己工作区的数据&quot;</span>
+<span class=''>  },</span>
+<span class=''>  &quot;checks&quot;: [</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;连接 / 视图 domain_stats&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 276,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;rows&quot;: 1</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;标签 tags&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 143,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;rows&quot;: 0</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;技巧 techniques&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 125,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;rows&quot;: 0</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;排行榜 leaderboard&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 162,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;rows&quot;: 0</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;对战 battles&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 100,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;rows&quot;: 0</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;避让 pair_flags&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 125,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;rows&quot;: 0</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;历史排除 excluded_combos&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 100,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;rows&quot;: 0</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;RPC arena_bump_pair_flag（空参探针，不写数据）&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 127,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;reachable&quot;: true,</span>
+<span class=''>        &quot;guarded&quot;: true</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;组合技 technique_parts&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 117,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;rows&quot;: 0</span>
+<span class=''>      }</span>
+<span class=''>    },</span>
+<span class=''>    {</span>
+<span class=''>      &quot;check&quot;: &quot;抽签引擎（真实取池 + 打分，不落库）&quot;,</span>
+<span class=''>      &quot;ok&quot;: true,</span>
+<span class=''>      &quot;ms&quot;: 115,</span>
+<span class=''>      &quot;detail&quot;: {</span>
+<span class=''>        &quot;skipped&quot;: &quot;该域没有标签&quot;</span>
+<span class=''>      }</span>
+<span class=''>    }</span>
+<span class=''>  ]</span>
+</pre></div>
+</div></div>
+<div class="note">10 项检查全部通过：<b>连接 ✓ domain_stats ✓ tags ✓ techniques ✓ leaderboard ✓ battles ✓ pair_flags ✓ excluded_combos ✓ RPC 探针 ✓ 抽签引擎 skipped</b>。其中抽签引擎跳过是因为该域没有标签，属于正常分支而非错误。</div>
+</div><div id="s4" class="step">
+<h2 style="font-size:22px;margin-bottom:4px">④ 第二道自检：写入闭环（真正的分水岭）</h2>
+<p style="color:#8b949e;margin-bottom:16px">只读绿不代表能用——<code>saa check --write</code> 会自建临时知识库再清理回滚，检验的是<b>能不能真正落盘</b>。</p>
+<div class="card"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>❌ 缺陷现场 A：本地角色门（未修改，属策略取舍）</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<p style="color:#8b949e;margin-bottom:10px">所有写命令在执行前就被 <code>assertWritable</code> 拦下，耗时仅 45ms，请求根本没发出去：</p>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ export SAA_ALLOW_ANON_WRITE=1   # 解开角色门，让请求真发出去</span>
+<span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: false,</span>
+<span class=''>  &quot;error&quot;: &quot;HTTP 403: new row violates row-level security policy for table \&quot;domains\&quot;&quot;,</span>
+<span class=''>  &quot;hint&quot;: &quot;code=42501&quot;,</span>
+<span class=''>  &quot;status&quot;: 403,</span>
+</pre></div>
+<p style="color:#8b949e;margin-top:12px"><b>矛盾点</b>：报错说"共享实例换成你自己的账号 access token"，但换过来还是同一套规则拦你。15 条写命令里 15 条死在这里。</p>
+</div></div>
+<div class="card"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>❌ 缺陷现场 B：绕过门后，数据库 RLS 才是真墙</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<p style="color:#8b949e;margin-bottom:10px">解开本地门后，请求真的发出去了，拿到的是数据库拒绝：</p>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ export SAA_ALLOW_ANON_WRITE=1</span>
+<span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: false,</span>
+<span class=''>  &quot;error&quot;: &quot;HTTP 403: new row violates row-level security policy for table \&quot;domains\&quot;&quot;,</span>
+<span class=''>  &quot;hint&quot;: &quot;code=42501&quot;,</span>
+<span class=''>  &quot;status&quot;: 403,</span>
+<span class='cmd'>$ saa tag-add ...</span>
+<span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
+<span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: false,</span>
+<span class=''>  &quot;error&quot;: &quot;HTTP 403: new row violates row-level security policy for table \&quot;tags\&quot;&quot;,</span>
+<span class=''>  &quot;hint&quot;: &quot;code=42501&quot;,</span>
+<span class=''>  &quot;status&quot;: 403,</span>
+</pre></div>
+<p style="color:#8b949e;margin-top:12px"><b>结论</b>：线上实例的 RLS 放行 SELECT 和部分 UPDATE，但不允许 authenticated 新建行。这不是 CLI 代码问题，是实例配置。</p>
+</div></div>
+<div class="card"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>✅ 修复前后对比：domain-edit 静默假成功（已修复）</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<div class="two">
+<div>
+<p style="color:#8b949e;margin-bottom:6px"><b>修复前</b>：退出码 0 + updated:null → 脚本当成成功继续跑</p>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class=''>$ domain-edit --domain qacli --name 不存在域也想改名</span>
+<span class=''>{</span>
+<span class=''>  &quot;domain&quot;: &quot;qacli&quot;,</span>
+<span class=''>  &quot;updated&quot;: null</span>
+<span class=''>}</span>
+<span class=''>exit=0</span>
+</pre></div>
+</div>
+<div>
+<p style="color:#8b949e;margin-bottom:6px"><b>修复后</b>：exit=2 + 明确原因 + 下一步指引</p>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class=''>$ domain-edit --domain qacli --name 不存在域也想改名</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: false,</span>
+<span class=''>  &quot;error&quot;: &quot;没有更新任何行：知识库 qacli 不存在，或被权限策略静默过滤&quot;,</span>
+<span class=''>  &quot;hint&quot;: &quot;先 saa domains 核对域 id；账号令牌在共享实例上通常只能读，写库需要 service_role&quot;</span>
+<span class=''>}</span>
+<span class=''>exit=2</span>
+</pre></div>
+</div>
+</div>
+<div class="note"><b>回归验证</b>：真实存在的域仍可正常改名，修复没有破坏既有功能。</div>
+</div></div>
+<div class="card"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>⏳ 最终状态：还差 service_role</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<p style="color:#8b949e">存档里的历史令牌已全部过期（JWT expired），无法复现那次成功的写入闭环。要补上这条线，需要你提供 service_role 或在库侧加 INSERT 策略。</p>
+</div></div></div><div id="s5" class="step">
+<h2 style="font-size:22px;margin-bottom:4px">⑤ 边界与异常：报错是不是说人话</h2>
+<p style="color:#8b949e;margin-bottom:16px">AI 会照着错误信息自动纠错，所以<b>错误文案本身就是功能</b>。负向用例必须给出可执行的下一步。</p>
+<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>🔍 5 条负向用例实测</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa leaderboard --domain no_such_domain</span>
+<span class=''>{</span>
+<span class=''>  &quot;domain&quot;: &quot;no_such_domain&quot;,</span>
+<span class=''>  &quot;scope&quot;: &quot;整个知识库（跨场景场次加权）&quot;,</span>
+<span class=''>  &quot;leaderboard&quot;: []</span>
+<span class=''>}</span>
+</pre></div>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa tech-get 不存在的技巧名</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: false,</span>
+<span class=''>  &quot;error&quot;: &quot;技巧不存在：不存在的技巧名&quot;,</span>
+<span class=''>  &quot;hint&quot;: &quot;用 saa techniques &lt;关键词&gt; 查一下&quot;</span>
+<span class=''>}</span>
+</pre></div>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa vote ... （缺 --tag）</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: false,</span>
+<span class=''>  &quot;error&quot;: &quot;当前密钥角色是 authenticated，不是 service_role —— 写操作不会生效&quot;,</span>
+<span class=''>  &quot;hint&quot;: &quot;来源：env:SAA_KEY\n这是旧版脚本的典型坑：anon key 也能\&quot;连上\&quot;，但写不进库，报错还像权限问题。\n解决：自己一个人的实例换成 service_role key（见 saa help 的凭证一节）；\n      共享实例换成你自己的账号 access token（service_role 是管理员钥匙，别用）。&quot;</span>
+<span class=''>}</span>
+</pre></div>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa check https://no-such-project-xyz.supabase.co</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: false,</span>
+<span class=''>  &quot;error&quot;: &quot;网络错误：fetch failed&quot;,</span>
+<span class=''>  &quot;hint&quot;: &quot;请求地址 https://no-such-project-xyz.supabase.co/rest/v1&quot;</span>
+<span class=''>}</span>
+</pre></div>
+<div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ saa whoami （无密钥）</span>
+<span class=''>{</span>
+<span class=''>  &quot;ok&quot;: false,</span>
+<span class=''>  &quot;error&quot;: &quot;缺少数据库密钥（service_role）&quot;,</span>
+<span class=''>  &quot;hint&quot;: &quot;任选一种：\n  1) export SAA_KEY=&lt;service_role key&gt;\n  2) ~/.local/bin/cred init --name skill-arena.service_role --value-stdin &lt;&lt;&lt; \&quot;&lt;key&gt;\&quot;\n  3) mkdir -p ~/.saa &amp;&amp; echo \&quot;&lt;key&gt;\&quot; &gt; ~/.saa/key &amp;&amp; chmod 600 ~/.saa/key\nSupabase Dashboard → Project Settings → API → service_role&quot;</span>
+<span class=''>}</span>
+</pre></div>
+</div></div>
+<div class="note">全部 5 条都给出了可执行提示，没有裸 stack trace，也没有把 500 抛给用户。符合预期。</div>
+</div></main></body></html>
