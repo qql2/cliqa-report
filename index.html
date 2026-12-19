@@ -30,6 +30,12 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 .b-why{border-color:var(--amber)} .b-why .tag{color:var(--amber)}
 .b-fix{border-color:var(--green)} .b-fix .tag{color:var(--green)}
 .b-note{border-color:#1f6feb} .b-note .tag{color:#79c0ff}
+.b-done{border-color:#3fb950;background:#12261a66;border-radius:0 12px 12px 0;padding:12px 14px 12px 14px}
+.b-done .tag{color:#56d364}
+.b-done p{margin-bottom:8px}
+.b-done p:last-child{margin-bottom:0}
+.b-done ul{padding-left:18px;margin:6px 0 0}
+.b-done li{font-size:14.5px;color:#d6dde5;margin:4px 0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
 .panel h3{font-size:15.5px;color:#f0f6fc;margin-bottom:8px;font-weight:600}
 .panel p,.panel li{font-size:14.5px;color:#c9d1d9}
@@ -115,6 +121,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-why"><span class="tag">为什么会这样</span><p>指令里故意不写任何密钥，只写「我没有就直接问，别猜」。这是对的（密钥写进网页等于公开），但代价是：<b>用户必须自己在两个都不太懂的词里做一次选择，而选错的后果要等到下一步才爆发。</b></p></div>
 
 <div class="block b-fix"><span class="tag">怎么解决</span><p>接下来的三幕，就是这个选择的全部后果。</p></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>那段接管指令不再是一段所有人共用的死文本，改成<b>按当前登录账户现场生成</b>：知识库名与 id、技巧数、标签数与标签清单、接口地址、登录邮箱，全部在打开的那一刻现算。</p><p>地址和邮箱读不到时，位置直接写出来——「未配置」「未读到登录邮箱」，不再留白让人猜。<b>仍然不含任何密钥</b>：密钥由用户自己从账户页取，再粘到本机。</p><p>实测（未登录状态）：文本里出现「知识库：本地知识库（id local）」「现状：技巧 0 条 · 标签 11 个」，并把该库真实的 11 个标签全部列了出来，说明读的是运行时现场而不是写死的模板。</p></div>
 </section>
 
 <section class="step" id="s2">
@@ -132,6 +139,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-fix"><span class="tag">怎么解决的</span><p>补上那把公开的网关钥匙，再跑一次自检——十项检查全部通过：数据库连得上、视图读得到、服务端函数调得动、账号身份也认得出来。</p></div>
 
 <div class="block b-note"><span class="tag">这一步的教训</span><p>难的不是技术，是<b>没人告诉用户「要两把钥匙，分工不同」</b>。这是产品文案该补的一句话。</p></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>自检的第一屏现在就把钥匙的身份摊开，不再让人自己猜。用账号令牌实跑一次，返回里直接写明：<b>钥匙来源、角色是 authenticated、网关钥匙来自哪里</b>，并附一句范围说明——「受 RLS 限制，只能读写自己工作区里的数据」。</p><p>两把钥匙的分工从「靠文档解释」变成「每次自检自己报」，用户不需要先懂这两个概念才能继续。</p></div>
 </section>
 <section class="step" id="s3">
 <div class="act">第 ③ 幕</div>
@@ -149,6 +157,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <b>· 路线 B：留在共享实例。</b>要么在数据库侧给这个账号开写策略，要么就只做读——把 AI 当查询助手用。</p></div>
 
 <div class="block b-what"><span class="tag">这里暴露的产品缺口</span><p>页面上没有任何地方告诉用户「你现在是 A 还是 B」。用户得自己踩到这一步才知道。<b>这是本次走查里，比任何代码 bug 都更值得改的地方。</b></p></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>拦截还在（它本来就该拦），但拦下来之后说的是人话。用账号令牌直接跑导入，命令在执行前就停下，返回：「<b>当前密钥角色是 authenticated，不是 service_role —— 写操作不会生效</b>」，并紧跟两条出路：自建实例就换成 service_role 密钥；共享实例就换成自己的账号令牌。</p><p>还把「为什么旧版脚本会在这里翻车」写进了提示：匿名公开钥匙也能「连上」，但写不进库，报出来的错还长得像权限问题。用户不用再自己悟这一层。</p></div>
 </section>
 
 <section class="step" id="s4">
@@ -163,6 +172,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-fix"><span class="tag">怎么解决的</span><p>没有绕过方案，也不该有。唯一正解是换成有写权限的身份，或者改库侧策略。<b>「关掉检查」在这套系统里得不到任何好处。</b></p></div>
 
 <div class="block b-note"><span class="tag">值得写进给 AI 的指令里</span><p>让 AI 一上来就知道：共享实例的账号令牌写不动，别浪费时间试各种绕法。这一句话能省掉用户半小时的来回。</p></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>把前置检查强行关掉（加了放行开关）再跑同一条写命令，请求确实发到了数据库，然后<b>被数据库自己挡住</b>——错误来自库侧的约束与行级策略，不是 CLI。这反过来证明了：关掉检查换不来一丝权限，只是把错误推得更晚、更难懂。</p><p>另外，建知识库这类必须是管理员身份的命令，帮助里现在直接标注「<b>需实例管理员密钥；账号令牌受 RLS 限制会 403</b>」。用户不用先撞一次墙，才知道这条路走不通。</p></div>
 </section>
 
 <section class="step" id="s5">
@@ -184,6 +194,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 
 <div class="block b-note"><span class="tag">修好了没把正常路径弄坏</span><p>对真实存在的知识库改名，仍然照常成功，返回更新后的完整内容。<b>这次修复只改「该失败的时候敢失败」，没有影响能成功的正常路径。</b></p></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>复查之后，这一类「假成功」现在已经堵住了<b>三个出口</b>，不止改名那一处：</p><ul><li><b>改 0 行</b>：更新匹配不到任何行时直接判失败，并说清是「知识库不存在，或被权限静默过滤」。</li><li><b>读空结果</b>：今天实测把读命令指向不存在的知识库，返回 ok=false 加一句「知识库不存在：kb_nonexist99」，不再返回空列表。</li><li><b>自检放行</b>：今天实测自检指向不存在的知识库，第一项就判失败，ok=false，不再先给一片绿灯。</li></ul><p>正常路径同步复跑：对真实存在的知识库改名、读技巧、读标签，仍然照常成功。</p></div>
 </section>
 
 <section class="step" id="s6">
@@ -202,6 +213,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 
 <div class="block b-fix"><span class="tag">共同点</span><p>每一条都给出了<b>下一步该做什么</b>，没有一条需要用户去搜英文错误码。这一块的表现是合格的。</p></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>原先最不像人话的那一条——传图被拦返回「服务端 500」——也改掉了。今天实测同一场景，返回的是：「<b>图片暂不可上传：额度或时间窗限制（新账号 24 小时内不许传图，或套餐图片额度已用完）</b>」，并补一句「这不是网络或服务故障，重试无用；等 24 小时或升级套餐后再传」。</p><p>配额的锅不再让网络背，AI 也就不会对着一个不会好的错误反复重试。</p></div>
 
 </section>
 
@@ -232,6 +244,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 
 <div class="block b-note"><span class="tag">这一层的好消息</span><p>技巧、标签、绑定、归档、对战、改判、删战重算、统计、导出，<b>这一整片是干净的</b>：100 个动作正常返回，22 个拒绝都是「本来就该拒绝」，拒绝信息还都说得清缺什么。</p></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>128 条跑完后剩下的 6 个非预期失败，逐个追到根因才动手，追的过程又拆出第 ⑧ 幕那六处。修完之后，对受影响最重的三条做了<b>修复后回归</b>：</p><ul><li><b>导入</b>：同一份数据包连导两次，两次都成功，库里只有 1 条，没有重复。</li><li><b>自检</b>：故意把知识库 id 写错，第一项就判失败，ok=false。</li><li><b>读命令</b>：指向不存在的知识库，直接报「知识库不存在」，不再返回空列表。</li></ul><p>没有改到的正常路径（技巧 / 标签 / 绑定 / 对战 / 统计 / 导出）同步复跑，仍然全部通过——修的是「该失败时敢失败」，不是把能用的弄坏。</p></div>
 </section>
 
 <section class="step" id="s8">
@@ -251,6 +264,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </ul>
 </div>
 
+<div class="block b-done"><span class="tag">修复后的情况</span><p>六处里五处已经改掉，都在同一台测试实例上实跑验证过：</p><ul><li><b>① 导入几乎等于全坏</b> — 已修。合并键从单列 id 改成「知识库 + id」。今天实测：同一份包连导两次，两次都返回成功，库里仍然只有 1 条；此前必现的「找不到匹配的唯一约束」不再出现。</li><li><b>② 自检会说谎</b> — 已修。自检新增第一项「知识库存在性」，先确认库真的在，再往下探。实测故意写错 id：ok=false，错误就是「知识库不存在」。</li><li><b>③ 读的时候不吭声</b> — 已修。凡是显式指定知识库的读命令，执行前先确认该库存在。实测指向不存在的库：ok=false，加一句「用 saa domains 查看可用知识库」，不再假装这个库是空的。</li><li><b>④ 配额被说成网络故障</b> — 已修。库侧的配额拦截码被单独识别，翻译成人话，并明说重试无用（实测见第 ⑥ 幕）。</li><li><b>⑤ 建库权限没写在手册里</b> — 已修（只动文档）。帮助里建库命令下面直接标注：需实例管理员密钥，账号令牌受 RLS 限制会 403。</li><li><b>⑥ 组合只能读不能写</b> — <b>未修</b>。这要新增一条写命令，属于补功能不是修缺陷，留给下一版；现状在帮助和报告里都写明「组合可读、可随导入带进来，没有单独写入命令」。</li></ul></div>
 <div class="block"><span class="tag">一句话总结这六处</span><p>都不是「算错了」，是<b>「不知道自己在对谁说话」</b>：不知道自己指向的知识库不存在，不知道刚才那次失败其实是配额，不知道导入的键对不上表结构。AI 最怕的不是被拒绝，是被一个绿灯带着跑偏。</p></div>
 
 <div class="panel">
@@ -272,7 +286,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </ol>
 </div>
 
-<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>待修项：导入的联合唯一键、自检的知识库存在性、读命令的空结果区分、配额错误的翻译。</p>
+<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>已修并实测：导入的联合唯一键、自检的知识库存在性、读命令的空结果、配额错误的翻译、建库权限的说明。<br>仍未修：组合关系的写入命令（属功能补充，留待下一版）。<br>以上改动均在测试实例上实跑验证通过。</p>
 </section>
 </main>
 <script>
