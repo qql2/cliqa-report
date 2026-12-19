@@ -1,7 +1,13 @@
-
-
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Skill Arena CLI 交互式测试报告</title>
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{margin:0;background:#0d1117;color:#e6edf3;font-family:'NotoSC','Segoe UI',sans-serif}
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Source Han Sans SC','Noto Sans CJK SC','Segoe UI',sans-serif}
 header{text-align:center;padding:40px 24px 20px;border-bottom:1px solid #21262d}
 h1{font-size:clamp(22px,4vw,32px);letter-spacing:.5px;color:#f0f6fc}
 .meta{color:#8b949e;font-size:15px;margin-top:8px;line-height:1.7}
@@ -28,7 +34,7 @@ pre{margin:0;padding:16px 18px;font-family:'DejaVu Sans Mono',monospace;font-siz
 .gi{background:#21262d;border:1px solid #30363d;border-radius:10px;padding:14px}
 .gi b{color:#f0f6fc;font-size:15px;display:block;margin-bottom:6px}
 .gi p{color:#8b949e;font-size:14px;line-height:1.55}
-.mono{font-family:'DejaVu Sans Mono','NotoSC',monospace;font-size:15px;color:#c9d1d9}
+.mono{font-family:ui-monospace,SFMono-Regular,'DejaVu Sans Mono',monospace;font-size:15px;color:#c9d1d9}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:#8b949e;margin-bottom:18px}
 .sep{height:1px;background:#21262d;margin:18px 0}
 .two{display:flex;gap:14px;flex-wrap:wrap}
@@ -38,11 +44,11 @@ pre{margin:0;padding:16px 18px;font-family:'DejaVu Sans Mono',monospace;font-siz
 <script>function go(id){document.querySelectorAll('.step').forEach(e=>e.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='btn-'+id));}</script><header><h1>🧪 Skill Arena CLI — 真实用户视角测试报告</h1>
-<p class="meta">对象：agent-skill/saa v2.0.0 · 后端 arena.qql2.top · 凭证：账号 access token<br/>本报告的每一条结论都来自真实执行记录；左侧导航按用户使用顺序排列。</p></header><button onclick="go('s0')" id='btn-s0' class=on>概览</button><button onclick="go('s1')" id='btn-s1' class=>① 登录与拿到指令</button><button onclick="go('s2')" id='btn-s2' class=>② 给 AI 配钥匙</button><button onclick="go('s3')" id='btn-s3' class=>③ 自检：只读链路</button><button onclick="go('s4')" id='btn-s4' class=>④ 自检：写入闭环</button><button onclick="go('s5')" id='btn-s5' class=>⑤ 边界异常</button><main><div id="s0" class="step active"><div style="text-align:center;padding:20px 0">
+<p class="meta">对象：agent-skill/saa v2.0.0 · 后端 arena.qql2.top · 凭证：账号 access token<br/>本报告的每一条结论都来自真实执行记录；顶部导航按用户使用顺序排列。</p></header><nav><button onclick="go('s0')" id='btn-s0' class="on">概览</button><button onclick="go('s1')" id='btn-s1' class="">① 登录与拿到指令</button><button onclick="go('s2')" id='btn-s2' class="">② 给 AI 配钥匙</button><button onclick="go('s3')" id='btn-s3' class="">③ 自检：只读链路</button><button onclick="go('s4')" id='btn-s4' class="">④ 自检：写入闭环</button><button onclick="go('s5')" id='btn-s5' class="">⑤ 边界异常</button></nav><main><div id="s0" class="step active"><div style="text-align:center;padding:20px 0">
 <div style="font-size:60px;margin-bottom:12px">🧪</div>
 <h2 style="font-size:24px;margin-bottom:6px">Skill Arena CLI — 真实用户视角测试报告</h2>
 <p style="color:#8b949e">对象：agent-skill/saa v2.0.0 · 后端 arena.qql2.top · 凭证：账号 access token</p>
-<p style="color:#8b949e;margin-top:6px">本报告的每一条结论都来自真实执行记录；左侧导航按用户使用顺序排列。</p>
+<p style="color:#8b949e;margin-top:6px">本报告的每一条结论都来自真实执行记录；顶部导航按用户使用顺序排列。</p>
 </div>
 <div class="legend"><span><span class="badge pass">通过</span> 行为符合预期</span>
 <span><span class="badge fail">缺陷</span> 应成功却失败</span>
@@ -56,7 +62,7 @@ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id=
 <tr><td style="padding:10px 12px">报错文案靠谱吗？</td><td style="padding:10px 12px">靠不住——提示你换 token，token 又被同一条规则拦死</td></tr>
 <tr><td style="padding:10px 12px">domain-edit 改错域会怎样？</td><td style="padding:10px 12px">静默假成功（已修复），脚本会当成成功继续跑</td></tr>
 <tr><td style="padding:10px 12px">import 计数可信吗？</td><td style="padding:10px 12px">计数来自输入行数不回读库；失败时 post 抛 403 中断，无静默成功</td></tr>
-<tr><td style="padding:10px 12px">要补齐写入验证缺什么？</td>< style="padding:10px 12px">service_role 或库侧 INSERT 策略</td></tr>
+<tr><td style="padding:10px 12px">要补齐写入验证缺什么？</td><td style="padding:10px 12px">service_role 或库侧 INSERT 策略</td></tr>
 </table></div></div></div><div id="s1" class="step">
 <h2 style="font-size:22px;margin-bottom:4px">① 登录系统并拿到接入指令</h2>
 <p style="color:#8b949e;margin-bottom:16px">陌生用户的起点：网页端注册/登录后，在顶栏「更多」菜单里找到「交给你的 AI」。这一步不涉及任何代码或命令行。</p>
@@ -232,7 +238,7 @@ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id=
 </div><div id="s4" class="step">
 <h2 style="font-size:22px;margin-bottom:4px">④ 第二道自检：写入闭环（真正的分水岭）</h2>
 <p style="color:#8b949e;margin-bottom:16px">只读绿不代表能用——<code>saa check --write</code> 会自建临时知识库再清理回滚，检验的是<b>能不能真正落盘</b>。</p>
-<div class="card"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>❌ 缺陷现场 A：本地角色门（未修改，属策略取舍）</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
+<div class="card open"><div class="hdr" onclick="this.parentElement.classList.toggle('open')"><h2>❌ 缺陷现场 A：本地角色门（未修改，属策略取舍）</h2><span style="color:#8b949e">▼</span></div><div class="bdy">
 <p style="color:#8b949e;margin-bottom:10px">所有写命令在执行前就被 <code>assertWritable</code> 拦下，耗时仅 45ms，请求根本没发出去：</p>
 <div class='term'><div class='tbar'><span class='dot' style='background:#f85149'></span><span class='dot' style='background:#d29922'></span><span class='dot' style='background:#3fb950'></span>&nbsp;&nbsp;saa</div><pre><span class='cmd'>$ export SAA_ALLOW_ANON_WRITE=1   # 解开角色门，让请求真发出去</span>
 <span class=''>⚠️  当前密钥角色是 authenticated，已按 SAA_ALLOW_ANON_WRITE 继续（很可能被 RLS 拒绝）</span>
