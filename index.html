@@ -65,6 +65,30 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 .shot img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#0d1117}
 .shot figcaption{margin-top:8px;font-size:13px;color:#8b949e;line-height:1.5}
 .shot-none{margin:16px 0 4px;font-size:13px;color:#8b949e;line-height:1.6;border-left:2px solid var(--line);padding-left:10px}
+
+.tabs{display:flex;gap:8px;margin:0 0 18px;position:sticky;top:61px;z-index:10;background:#0d1117ee;padding:6px 0}
+.tabs button{flex:1;padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:#c9d1d9;font-size:14px;font-family:inherit;cursor:pointer;line-height:1.3}
+.tabs button b{display:block;font-size:20px;line-height:1.2;margin-top:2px}
+.tabs button.on-bad{background:#8b2b25;border-color:#f85149;color:#fff}
+.tabs button.on-ok{background:#1a7f37;border-color:#3fb950;color:#fff}
+.pane{display:none}
+.pane.active{display:block;animation:fade .22s ease}
+.lg{border:1px solid var(--line);border-left:3px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:12px;background:var(--panel)}
+.lg.bad{border-left-color:var(--red)}
+.lg.warn{border-left-color:var(--amber)}
+.lg.ok{border-left-color:var(--green)}
+.lg-h{font-size:15px;color:#f0f6fc;font-weight:600;margin-bottom:4px}
+.lg-cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:12.5px;color:#79c0ff;background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.lg p{font-size:14px;color:#c9d1d9;margin:5px 0;line-height:1.7}
+.lg .st{font-size:13.5px;color:#8b949e;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.lg .st b{font-weight:600}
+.st .s-ok{color:#56d364}.st .s-no{color:#f85149}.st .s-mid{color:var(--amber)}
+.kpi4{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+@media(max-width:560px){.kpi4{grid-template-columns:1fr}}
+.kpi4 div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:center}
+.kpi4 b{display:block;font-size:25px;line-height:1.2}
+.kpi4 span{font-size:12.5px;color:var(--tx2)}
+.kpi4 .g b{color:#3fb950}.kpi4 .r b{color:#f85149}.kpi4 .n b{color:#79c0ff}
 </style>
 </head>
 <body>
@@ -82,12 +106,14 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <button onclick="go('s6')" id="btn-s6" class="">⑥ 它说人话吗</button>
 <button onclick="go('s7')" id="btn-s7" class="">⑦ 把测试做细</button>
 <button onclick="go('s8')" id="btn-s8" class="">⑧ 又翻出六处</button>
+<button onclick="go('s9')" id="btn-s9" class="">⑨ 验收台账</button>
 </nav>
 <main>
 <section class="step active" id="s0">
 <div class="act">梗概</div>
 <h2>一个没用过这产品的人，能不能把它交给自己的 AI</h2>
 <p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序讲六件事。<br>最后两幕是追加的：把动作扩到 128 次，逐条摸「技巧和场景怎么增删改查、怎么绑、怎么组合、对战和历史怎么改」，又从里面翻出六处新的刺。</p>
+<p class="lead" style="font-size:14px">128 条的结果已按「有问题的 6 条 / 没问题的 122 条」分成两栏，见第⑨幕「验收台账」。</p>
 
 <div class="kpi">
 <div><b>37</b><span>次真实操作</span></div>
@@ -302,9 +328,148 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <figure class="shot"><img src="./pics/fix_s8a.jpg" alt="第8幕 导入 修复前后对比" loading="lazy"><figcaption>第⑧幕其一：导入为什么一直失败。左＝修复前，<code>saa import mini5.json --yes</code> 报 400/42P10（tags 的 ON CONFLICT 用了 <code>tags.id</code>，实际约束是 <code>(domain_id, id)</code>）、退出码 2；右＝修复后，合并键改为 <code>domain_id,id</code>，导入成功 <code>tags:1 · techniques:1</code>、退出码 0。</figcaption></figure>
 <figure class="shot"><img src="./pics/fix_s8b.jpg" alt="第8幕 指定域 修复前后对比" loading="lazy"><figcaption>第⑧幕其二：域写错时返回空列表。左＝修复前，<code>saa tags --domain kb_nonexist99</code> 返回空数组、退出码 0，看不出是自己写错了；右＝修复后，明确报「知识库不存在」、退出码 2。</figcaption></figure>
 </section>
+<section class="step" id="s9">
+<div class="act">验收台账</div>
+<h2>128 条用例：哪些有问题，哪些没问题</h2>
+<p class="lead">上一幕讲的是怎么测的，这一幕讲测出来什么。同样的 128 条用例，按结果分成两栏——<b>有问题的 6 条</b>、<b>没问题的 122 条</b>。点上面的标签切换。</p>
+
+<div class="tabs">
+<button id="t-bad" class="on-bad" onclick="tab('bad')">有问题的<b>6</b></button>
+<button id="t-ok" class="" onclick="tab('ok')">没问题的<b>122</b></button>
+</div>
+
+<div class="pane active" id="pane-bad">
+<p class="lead" style="font-size:14.5px">6 条里，真正需要改代码的是 1 条（导入）；3 条属于「错误翻译/静默」——功能没坏，但会把人带到错的地方；2 条本来就是预期行为，只是缺一句说明或纯属连锁反应。另有 4 条虽然通过了，但语义上仍然可疑，一并列出。</p>
+
+<div class="lg bad">
+<div class="lg-h">1. 导入含标签的包必定失败 <span class="badge b-no">阻断</span></div>
+<div class="lg-cmd">saa import exp_98324.json --yes</div>
+<p>现象：HTTP 400 / <code>42P10</code>「没有匹配 ON CONFLICT 的唯一约束」，退出码 2。任何带标签的导出包再导回来都必挂。</p>
+<p>根因：<code>cmdImport</code> 对 <code>tags</code> 表按 <code>on_conflict=id</code> 写，而该表主键是 <code>(domain_id, id)</code> 联合键。</p>
+<div class="st">状态：<span class="s-ok">已修复</span> · 修复后同一份包导入 <code>tags:1 · techniques:1</code>、退出码 0，对照见第⑧幕第一张图。</div>
+</div>
+
+<div class="lg bad">
+<div class="lg-h">2. 写自检只红一行，整体看着像没事 <span class="badge b-mid">误导</span></div>
+<div class="lg-cmd">saa check --write</div>
+<p>现象：10 项探针里只有「写闭环」<code>ok:false</code>，退出码 1，其余 9 项全绿。</p>
+<p>根因：测试账号令牌是 <code>authenticated</code>，没有写权限，自检的写入探针无法完成；错误只落在单条子项上，容易被读成「基本正常」。</p>
+<div class="st">状态：<span class="s-mid">权限层限制，功能未改</span> · CLI 侧已把「写操作需 service_role」写进 <code>help</code> 与 <code>whoami</code>，见第③幕。</div>
+</div>
+
+<div class="lg bad">
+<div class="lg-h">3. 配额拦截被翻译成 500 服务端错误 <span class="badge b-mid">误导</span></div>
+<div class="lg-cmd">saa image-upload cover.png --technique '收下巴98324'
+saa image-upload cover.png --domain-cover</div>
+<p>现象：<code>Storage HTTP 500, code 23514</code>，退出码 2，技巧封面与知识库封面两次触发。</p>
+<p>根因：命中库侧 <code>app_storage_quota_guard</code> 触发器（新账号 24 小时内禁传图 + 套餐图片额度），是设计内的限制，却被当成服务端故障抛出来，只会诱发无意义重试。</p>
+<div class="st">状态：<span class="s-ok">已改为可读原因</span> · 测试账号 24 小时时间窗已过，无法现场复现，第⑥幕用的是代码级对照。</div>
+</div>
+
+<div class="lg bad">
+<div class="lg-h">4. 建库被 RLS 拒，但帮助里没写前提 <span class="badge b-mid">预期行为缺说明</span></div>
+<div class="lg-cmd">saa domain-add --name 'QA第二库' --id qa2_98324</div>
+<p>现象：HTTP 403 / <code>42501</code>，退出码 2。</p>
+<p>根因：<code>domains</code> 表只允许 <code>service_role</code> 写，账号令牌被 RLS 拦下——这一层不归 CLI 管，行为本身正确。</p>
+<div class="st">状态：<span class="s-ok">说明已补</span> · <code>domain-add --help</code> 修复前不提权限，修复后补上「需实例管理员密钥；账号令牌受 RLS 限制会 403」，见第②幕。</div>
+</div>
+
+<div class="lg bad">
+<div class="lg-h">5. 删一个从未建成的库 <span class="badge b-mid">连锁失败</span></div>
+<div class="lg-cmd">saa domain-delete --domain qa2_98324 --yes</div>
+<p>现象：提示「知识库不存在」，退出码 2。</p>
+<p>根因：上一条 <code>domain-add</code> 已经 42501 被拒，库从未创建；这里报不存在是正确的，不是独立缺陷。</p>
+<div class="st">状态：<span class="s-ok">无需修</span> · 记录在此只为说明它不该算进缺陷数。</div>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h3>另有 4 条「通过了但语义可疑」</h3>
+<ul>
+<li><b>绿灯指向空库</b>：<code>check --domain kb_nonexist99</code> 修复前九项全绿、<code>ok:true</code>、退出码 0；已加「知识库存在性」探针，现在是 <code>ok:false</code>、退出码 1（第③幕）。</li>
+<li><b>读命令集体静默</b>：<code>tags</code>、<code>techniques</code>、<code>leaderboard</code>、<code>battles</code> 遇到不存在的库一律退出码 0 返回空列表，分不清「库是空的」和「库不存在」；已改为明确报错（第⑧幕第二张图）。</li>
+<li><b>最危险的那种成功</b>：<code>domain-edit --domain kb_nonexist99</code> 修复前返回 <code>updated:null</code> 却退出码 0；现在是「知识库不存在」、退出码 2（第⑤幕）。</li>
+<li><b>仍未修的两处语义缺口</b>：组合关系（<code>technique_parts</code>）只能随包导出、没有写入命令，AI 无法自己创建组合；被技巧引用的标签可以直接删除，随后留下悬空引用，读侧不报错、筛选不再命中。<span class="badge b-mid">未修·如实记录</span></li>
+</ul>
+</div>
+</div>
+
+<div class="pane" id="pane-ok">
+<p class="lead" style="font-size:14.5px">这一栏是「测了、没毛病」的部分，不是没测。122 条里 100 条正常返回、22 条按设计拒绝（该拒的都拒了、提示可读）。写进报告是为了让「没坏」也留痕：以后动 import、RLS、配额这几块时，它们就是现成的回归基线。</p>
+
+<div class="kpi4">
+<div class="n"><b>128</b><span>用例总数</span></div>
+<div class="g"><b>122</b><span>行为符合预期</span></div>
+<div class="r"><b>6</b><span>不符合预期</span></div>
+</div>
+
+<p class="lead" style="font-size:14.5px">其中 <b>85 条来自六个阶段的全绿组</b>，一条异常都没有：</p>
+
+<div class="lg ok">
+<div class="lg-h">场景标签 · 12 条全绿 <span class="badge b-ok">没问题</span></div>
+<p>增、改、查、删；改维度与排序、改别名、改后复查；重复 id 拒绝、改/删不存在的标签拒绝（各退出码 2）。</p>
+</div>
+
+<div class="lg ok">
+<div class="lg-h">技巧 · 27 条全绿 <span class="badge b-ok">没问题</span></div>
+<p>新增并绑 1/2/0 个场景、绑不存在的场景被拒；按关键词搜、按场景筛、按组合筛、<code>--limit</code> 截断与 <code>--limit 0</code>；按名称或 uuid 查详情；改内容、改绑定 1→3、改名、归档后默认列表不含它、<code>--all</code> 能看到、恢复在役；删除缺 <code>--yes</code> 被拦、带 <code>--yes</code> 生效、删后复查为空。</p>
+</div>
+
+<div class="lg ok">
+<div class="lg-h">对战 · 18 条全绿 <span class="badge b-ok">没问题</span></div>
+<p>默认抽签、按场景抽、按组合抽、<code>recent</code> / <code>high</code> 两种模式、排除指定技巧、<code>--no-state</code> 不落状态；投票记两场对战、积分榜结算核对、战史列表；非法 winner、a/b 同一技巧、不存在的场景全部被拒；记「比不出」、避让清单、撤销避让后复查已撤。</p>
+</div>
+
+<div class="lg ok">
+<div class="lg-h">历史改判 · 10 条全绿 <span class="badge b-ok">没问题</span></div>
+<p>改判前积分快照、缺 <code>--yes</code> 被拦、非法 winner 被拦、改判生效、改判后积分复核、战史里结果同步；删对战缺 <code>--yes</code> 被拦、带 <code>--yes</code> 触发重算、删战后积分复核、删不存在的对战被拒。</p>
+</div>
+
+<div class="lg ok">
+<div class="lg-h">统计 · 6 条全绿 <span class="badge b-ok">没问题</span></div>
+<p>各场景对战量、积分榜默认排序、按胜率、按场次、精确场景榜、按技巧查战史。</p>
+</div>
+
+<div class="lg ok">
+<div class="lg-h">边界 · 12 条全绿 <span class="badge b-ok">没问题</span></div>
+<p>缺 <code>--name</code>、缺 <code>--label</code>、缺 <code>--winner</code>、<code>--limit -3</code>、未知命令、非法域——全部按设计拒绝；<code>--limit 999</code> 超大、超长技巧名、表情符号标签、中文标点标签、显式指定域、导出到默认路径——全部正常落地。</p>
+</div>
+
+<p class="lead" style="font-size:14.5px;margin-top:22px">另外四个阶段是「大部分过、少数几条进了上面那一栏」：</p>
+
+<div class="lg warn">
+<div class="lg-h">基础 6 条 · 5 过 1 没过</div>
+<p>过：版本号、帮助总览、身份与密钥来源、连通性与表结构自检、深度自检。没过：<code>check --write</code>（见上栏第 2 条）。</p>
+</div>
+
+<div class="lg warn">
+<div class="lg-h">图片 7 条 · 5 过 2 没过</div>
+<p>过：查 <code>image_url</code>、解绑技巧图、知识库列表、清空知识库封面、超 5MB 图片被拒。没过：两次上传（见上栏第 3 条，库侧配额）。</p>
+</div>
+
+<div class="lg warn">
+<div class="lg-h">联合 25 条 · 23 过 2 没过</div>
+<p>过：绑定/解绑、改名后按原 id 仍可筛、改名后重抽、T2 独立榜且不影响 T1 榜、删有对战记录的技巧被拒、归档后仍可按场景查、删标签（含被引用标签）、删标签后用量、知识库改名与改回、全量导出、导入不存在的文件被拒、新建库后列表。没过：同包再导入、<code>domain-add</code>（见上栏第 1、4 条）。</p>
+</div>
+
+<div class="lg warn">
+<div class="lg-h">收尾 5 条 · 4 过 1 没过</div>
+<p>过：清理主场景标签、清理表情标签、收尾总览、删库后列表。没过：<code>domain-delete qa2_98324</code>（连锁失败，见上栏第 5 条）。</p>
+</div>
+
+<div class="panel" style="margin-top:18px">
+<h3>怎么读这两栏</h3>
+<p>「没问题」不等于「随便用」：22 条按设计拒绝的用例，拒的是危险或不合法的动作（删技巧不确认、改判给非法赢家、给不存在的库写数据），拒得对不对、提示能不能看懂，同样算验收项。</p>
+<p>「有问题」也不等于全都要改代码：6 条里只有导入那一条是阻断级，其余是「话说错了」和「话没说」，改的是提示与退出码。</p>
+</div>
+</div>
+
+<p class="shot-none">本幕是结果台账，没有对应的修复前后截图：逐条证据在前八幕的对比图与 128 条明细里。</p>
+</section>
 </main>
 <script>
 function go(id){document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});document.getElementById('btn-'+id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+
+function tab(k){var a=document.getElementById('pane-bad'),b=document.getElementById('pane-ok');var x=document.getElementById('t-bad'),y=document.getElementById('t-ok');if(k==='bad'){a.classList.add('active');b.classList.remove('active');x.className='on-bad';y.className='';}else{b.classList.add('active');a.classList.remove('active');y.className='on-ok';x.className='';}}
 </script>
 </body>
 </html>
