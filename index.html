@@ -380,24 +380,22 @@ saa image-upload cover.png --domain-cover</div>
 <div class="lg-cmd">SAA_KEY=&lt;账号 access token&gt; saa domain-add --name 'QA第二库' --id qa2_98324</div>
 <p>现象：CLI 直接返回 <code>ok:false</code>「当前密钥角色是 authenticated，不是 service_role —— 写操作不会生效」，退出码 2，<b>没有任何 HTTP 请求发出</b>；报告首版据此记成 403/42501，实际连数据库都没碰到。</p>
 <p>根因：<code>assertWritable()</code> 只认 <code>service_role</code> / <code>secret-key</code>，把账号令牌一起挡在客户端。可库里 <code>domains_insert</code> 策略本来就允许 owner/member 在自己工作区建库——真正的边界是 RLS，不是客户端的角色白名单。同一段提示的下半句还写着「共享实例换成你自己的账号 access token」，与断言自相矛盾。</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0">
-<div><div style="color:#f85149;font-weight:600;margin-bottom:6px">修复前（v2.0.0）</div><pre class="lg-cmd">$ SAA_KEY=&lt;账号令牌&gt; saa domain-add \
-    --name 'CLI旧版探针' --id cli_old_…
+<div style="margin:12px 0">
+<div style="color:#f85149;font-weight:600;margin:6px 0 6px">修复前（v2.0.0）：退出码 2，请求未发出</div>
+<pre class="lg-cmd" style="white-space:pre-wrap;word-break:break-word">$ SAA_KEY=&lt;账号令牌&gt; saa domain-add --name 'CLI旧版探针'
 {
   "ok": false,
   "error": "当前密钥角色是 authenticated，
             不是 service_role —— 写操作不会生效"
-}
-# 退出码 2 · 请求未发出</pre></div>
-<div><div style="color:#3fb950;font-weight:600;margin-bottom:6px">修复后（v2.0.1）</div><pre class="lg-cmd">$ SAA_KEY=&lt;同一账号令牌&gt; saa domain-add \
-    --name 'CLI验收探针' --id cli_probe_…
+}</pre>
+<div style="color:#3fb950;font-weight:600;margin:16px 0 6px">修复后（v2.0.1）：退出码 0，POST /rest/v1/domains → 201</div>
+<pre class="lg-cmd" style="white-space:pre-wrap;word-break:break-word">$ SAA_KEY=&lt;同一账号令牌&gt; saa domain-add --name 'CLI验收探针'
 {
-  "created": {
-    "id": "cli_probe_…",
-    "workspace_id": "17d9e431-…",
-    "is_active": true, … }, "tags": []
-}
-# 退出码 0 · POST /rest/v1/domains → 201</pre></div>
+  "created": { "id": "cli_probe_…",
+               "workspace_id": "17d9e431-…",
+               "is_active": true },
+  "tags": []
+}</pre>
 </div>
 <div class="st">状态：<span class="s-ok">已修复</span> · 版本 v2.0.1（commit <code>50335261</code> + 版本号提交）。两版跑同一条命令、同一个账号令牌，唯一变量是脚本版本。配套迁移 <code>0019_domain_create_permission.sql</code> 兜住「账号还没有工作区」的情况（<code>app_ensure_workspace()</code>），已在测试实例执行：<code>rpc app_ensure_workspace</code> 返回工作区 id、HTTP 200；不存在函数的对照请求返回 <code>PGRST202</code>、HTTP 404。</div>
 </div>
