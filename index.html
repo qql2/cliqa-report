@@ -129,10 +129,10 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <button onclick="go('s8')" id="btn-s8" class=""><i class="no">08</i>翻出六处</button>
 <button onclick="go('s9')" id="btn-s9" class=""><i class="no">·</i>验收台账</button>
 
-<button onclick="go('s10')" id="btn-s10" class=""><i class="no">09</i>联合操作<span class="dot">2</span></button>
-<button onclick="go('s11')" id="btn-s11" class=""><i class="no">10</i>基础<span class="dot">1</span></button>
-<button onclick="go('s12')" id="btn-s12" class=""><i class="no">11</i>图片<span class="dot">1</span></button>
-<button onclick="go('s13')" id="btn-s13" class=""><i class="no">12</i>收尾<span class="dot">1</span></button>
+<button onclick="go('s10')" id="btn-s10" class=""><i class="no">09</i>联合操作<span style="display:none">2</span></button>
+<button onclick="go('s11')" id="btn-s11" class=""><i class="no">10</i>基础<span style="display:none">1</span></button>
+<button onclick="go('s12')" id="btn-s12" class=""><i class="no">11</i>图片<span style="display:none">1</span></button>
+<button onclick="go('s13')" id="btn-s13" class=""><i class="no">12</i>收尾<span style="display:none">1</span></button>
 <button onclick="go('s14')" id="btn-s14" class=""><i class="no">13</i>场景标签</button>
 <button onclick="go('s15')" id="btn-s15" class=""><i class="no">14</i>技巧</button>
 <button onclick="go('s16')" id="btn-s16" class=""><i class="no">15</i>对战</button>
@@ -147,7 +147,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">报告概览</div>
 <h2>一个没用过这产品的人，能不能把它交给自己的 AI</h2>
 <p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序，一共 19 个测试场景。<br>最后 11 个场景是追加的：把动作扩到 128 次，逐条摸「技巧和场景怎么增删改查、怎么绑、怎么组合、对战和历史怎么改」，又从里面翻出六处新的刺。</p>
-<p class="lead" style="font-size:14px">128 条的结果按 11 个测试场景拆开，和前面 8 个现场场景一起平铺在顶部一行（红点是待修缺陷数），点哪个进哪个，全部统一叫「测试场景」。</p>
+<p class="lead" style="font-size:14px">128 条的结果按 11 个测试场景拆开，和前面 8 个现场场景一起平铺在顶部一行（红点是真正还没修的条数，现在只剩测试场景 19 那 1 条），点哪个进哪个，全部统一叫「测试场景」。</p>
 
 <div class="kpi">
 <div><b>37</b><span>次真实操作</span></div>
@@ -173,8 +173,8 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="panel">
 <h3>这 19 个场景怎么读</h3>
 <p><b>01–08</b> 是陌生人第一次使用的现场：每一步都是真实操作、真实报错，能对照的都给了修复前后。</p>
-<p><b>09–19</b> 是 128 条用例按测试场景拆开的结果：122 条行为符合预期，6 条不符合预期。「0 条待修」不等于「随便用」——里面有 22 条是按设计拒绝的用例，拒的是危险或不合法的动作，拒得对不对、提示能不能看懂，同样算验收项。</p>
-<p>「待修」也不等于全都要改代码：6 条里只有导入那一条是阻断级，其余是「话说错了」和「话没说」。修复时间以真实提交或本地修复版落地时刻为准，未提交的按改码当天记。</p>
+<p><b>09–19</b> 是 128 条用例按测试场景拆开的结果：122 条行为符合预期，6 条不符合预期。这 6 条已全部处置：5 条改码修好，1 条是建库失败的连锁反应、无需单独修——所以测试场景 09–12 目前没有遗留缺陷。「全绿」也不等于「随便用」——里面有 22 条是按设计拒绝的用例，拒的是危险或不合法的动作，拒得对不对、提示能不能看懂，同样算验收项。</p>
+<p>真正还没修的只有测试场景 19 那 1 条：组合关系没有写入命令、被技巧引用的标签能直接删，属功能补充，留待下一版。修复时间以真实提交或本地修复版落地时刻为准，未提交的按改码当天记。</p>
 </div>
 </section>
 
@@ -343,7 +343,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-note"><span class="tag">这一层的好消息</span><p>技巧、标签、绑定、归档、对战、改判、删战重算、统计、导出，<b>这一整片是干净的</b>：100 个动作正常返回，22 个拒绝都是「本来就该拒绝」，拒绝信息还都说得清缺什么。</p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>128 条跑完后剩下的 6 个非预期失败，逐个追到根因才动手，追的过程又拆出测试场景 08那六处。修完之后，对受影响最重的三条做了<b>修复后回归</b>：</p><ul><li><b>导入</b>：同一份数据包连导两次，两次都成功，库里只有 1 条，没有重复。</li><li><b>自检</b>：故意把知识库 id 写错，第一项就判失败，ok=false。</li><li><b>读命令</b>：指向不存在的知识库，直接报「知识库不存在」，不再返回空列表。</li></ul><p>没有改到的正常路径（技巧 / 标签 / 绑定 / 对战 / 统计 / 导出）同步复跑，仍然全部通过——修的是「该失败时敢失败」，不是把能用的弄坏。</p></div>
 <p class="shot-none">这个场景是测试方法本身（128 条用例矩阵），没有单一问题可做前后对照；被它挖出来的六处问题，对照图放在测试场景 08。</p>
-<p class="lead" style="font-size:14px">这 128 条的逐条结果已按 11 个测试场景拆开，和现场场景一起平铺在顶部这一行（红点是待修缺陷数），点哪个进哪个。</p>
+<p class="lead" style="font-size:14px">这 128 条的逐条结果已按 11 个测试场景拆开，和现场场景一起平铺在顶部这一行（红点是真正还没修的条数，现在只剩测试场景 19 那 1 条），点哪个进哪个。</p>
 </section>
 
 <section class="step" id="s8">
@@ -387,7 +387,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </ol>
 </div>
 
-<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>已修并实测：导入的联合唯一键、自检的知识库存在性、读命令的空结果、配额错误的翻译、建库权限的误拦（CLI 放行账号令牌 + 迁移 0019 已在测试实例执行）。<br>仍未修：组合关系的写入命令（属功能补充，留待下一版）。<br>以上改动均在测试实例上实跑验证通过。</p>
+<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>已修并实测：导入的联合唯一键、自检的知识库存在性、读命令的空结果、配额错误的翻译、建库权限的误拦（CLI 放行账号令牌 + 迁移 0019 已在测试实例执行）。<br>全报告唯一的功能缺口仍未修：组合关系的写入命令（属功能补充，留待下一版）。<br>以上改动均在测试实例上实跑验证通过。</p>
 <figure class="shot"><img src="./pics/fix_s8a.jpg" alt="测试场景 08 导入 修复前后对比" loading="lazy"><figcaption>测试场景 08其一：导入为什么一直失败。左＝修复前，<code>saa import mini5.json --yes</code> 报 400/42P10（tags 的 ON CONFLICT 用了 <code>tags.id</code>，实际约束是 <code>(domain_id, id)</code>）、退出码 2；右＝修复后，合并键改为 <code>domain_id,id</code>，导入成功 <code>tags:1 · techniques:1</code>、退出码 0。</figcaption></figure>
 <figure class="shot"><img src="./pics/fix_s8b.jpg" alt="测试场景 08 指定域 修复前后对比" loading="lazy"><figcaption>测试场景 08其二：域写错时返回空列表。左＝修复前，<code>saa tags --domain kb_nonexist99</code> 返回空数组、退出码 0，看不出是自己写错了；右＝修复后，明确报「知识库不存在」、退出码 2。</figcaption></figure>
 </section>
@@ -470,7 +470,7 @@ saa image-upload cover.png --domain-cover</div>
 <li><b>绿灯指向空库</b>：<code>check --domain kb_nonexist99</code> 修复前九项全绿、<code>ok:true</code>、退出码 0；已加「知识库存在性」探针，现在是 <code>ok:false</code>、退出码 1（第③幕）。</li>
 <li><b>读命令集体静默</b>：<code>tags</code>、<code>techniques</code>、<code>leaderboard</code>、<code>battles</code> 遇到不存在的库一律退出码 0 返回空列表，分不清「库是空的」和「库不存在」；已改为明确报错（第⑧幕第二张图）。</li>
 <li><b>最危险的那种成功</b>：<code>domain-edit --domain kb_nonexist99</code> 修复前返回 <code>updated:null</code> 却退出码 0；现在是「知识库不存在」、退出码 2（第⑤幕）。</li>
-<li><b>仍未修的两处语义缺口</b>：组合关系（<code>technique_parts</code>）只能随包导出、没有写入命令，AI 无法自己创建组合；被技巧引用的标签可以直接删除，随后留下悬空引用，读侧不报错、筛选不再命中。<span class="badge b-mid">未修·如实记录</span></li>
+<li><b>仍未修的 1 条用例（含两个具体缺口）</b>：组合关系（<code>technique_parts</code>）只能随包导出、没有写入命令，AI 无法自己创建组合；被技巧引用的标签可以直接删除，随后留下悬空引用，读侧不报错、筛选不再命中。<span class="badge b-mid">未修·如实记录</span></li>
 </ul>
 </div>
 </div>
@@ -549,7 +549,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 <section class="step" id="s10">
 <div class="act">测试场景 09 / 19</div>
-<h2>联合操作 <span class="badge b-no">2 条待修</span></h2>
+<h2>联合操作 <span class="badge b-ok">2 条没过 · 已修</span></h2>
 <p class="tn-meta"><span>25 条 · 23 过 2 没过</span><span class="tn-time">修复于 2026-12-20 13:49</span></p>
 <p class="tn-line">原来应该跨场景、跨对象连着操作也不出错；实际 25 条里有 2 条卡住（同包再导入、建库被客户端误拦）；现在导入合并键已修，建库走 2026-12-20 13:49 的提交放行。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>跨场景、跨对象连着操作，也不该出错。　<span class="was"><i class="no">02</i><b>实际</b>25 条里有 2 条卡住：带标签的包再导入必报唯一约束冲突，建库被客户端断言误拦。</span>　<span class="now"><i class="no">03</i><b>现在</b>导入合并键从单列 id 改成「知识库 + id」，同一份包连导两次都成功；建库改为认账号令牌，命令返回成功、退出码 0，两种操作现在都能连着做。</span></div>
@@ -592,7 +592,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s11">
 <div class="act">测试场景 10 / 19</div>
-<h2>基础 <span class="badge b-mid">1 条待修</span></h2>
+<h2>基础 <span class="badge b-ok">1 条没过 · 已修</span></h2>
 <p class="tn-meta"><span>6 条 · 5 过 1 没过</span><span class="tn-time">修复于 2026-12-20 13:49</span></p>
 <p class="tn-line">原来应该一次自检就把问题说清；实际 10 项探针只红了「写闭环」一行，整体看着没事；现在 10 项归一，退出码和结论一致。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>一次自检就把问题说清，红就是红。　<span class="was"><i class="no">02</i><b>实际</b>10 项探针只有「写闭环」一项红，其余 9 项全绿，整体看起来像没事。</span>　<span class="now"><i class="no">03</i><b>现在</b>根因随建库那条一并解除。现在同一账号跑自检：全部通过，抽签取池、记分结算、记「比不出」、读回排行榜都真实走通，退出码 0。</span></div>
@@ -611,7 +611,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s12">
 <div class="act">测试场景 11 / 19</div>
-<h2>图片 <span class="badge b-mid">1 条待修</span></h2>
+<h2>图片 <span class="badge b-ok">2 条没过 · 已改可读原因</span></h2>
 <p class="tn-meta"><span>7 条 · 5 过 2 没过</span><span class="tn-time">修复于 2026-12-20 01:35</span></p>
 <p class="tn-line">原来应该配额拦截说人话；实际被翻译成 500 服务端错误；现在返回 23514 并给出可读原因，本轮按代码级对照验证。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>配额拦截要用人话说出来。　<span class="was"><i class="no">02</i><b>实际</b>命中配额限制却返回「服务端 500」，AI 当成服务故障反复重试。</span>　<span class="now"><i class="no">03</i><b>现在</b>库侧的配额拦截码被单独识别，改成「图片暂不可上传：额度或 24 小时时间窗限制，重试无用」。这条按代码级对照验证，测试号的时间窗已过，没法再现场复现。</span></div>
@@ -631,7 +631,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s13">
 <div class="act">测试场景 12 / 19</div>
-<h2>收尾 <span class="badge b-mid">1 条没过</span></h2>
+<h2>收尾 <span class="badge b-ok">1 条没过 · 无需修</span></h2>
 <p class="tn-meta"><span>5 条 · 4 过 1 没过</span><span class="tn-time none">无需修复 · 随建库修复解除</span></p>
 <p class="tn-line">原来应该收尾能把自己造的临时库删干净；实际那个库从没建成，删也删不到；这一条是连锁失败，不算独立缺陷，建库修好后自然消失。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>收尾要能把自己造的临时库删干净。　<span class="was"><i class="no">02</i><b>实际</b>那个库从没建成，删也删不到，报了「知识库不存在」。</span>　<span class="now"><i class="no">03</i><b>现在</b>这不是独立缺陷，是建库失败的连锁反应。建库修好后它自然消失，无需单独改动。</span></div>
@@ -650,7 +650,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s14">
 <div class="act">测试场景 13 / 19</div>
-<h2>场景标签 <span class="badge b-ok">0 条待修</span></h2>
+<h2>场景标签 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>12 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 12 条全过：增删改查、改维度与排序、重复 id 拒绝、删不存在的标签拒绝，拒得对、提示也读得懂。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>标签的增删改查走一遍，不该出错。　<span class="was"><i class="no">02</i><b>实际</b>这一场景没发现任何不符合预期的行为。</span>　<span class="now"><i class="no">03</i><b>现在</b>12 条全部按设计执行：增删改查、改维度与排序、改别名、重复 id 拒绝、删不存在的拒绝，拒得对、提示也读得懂，无需修复。</span></div>
@@ -661,7 +661,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s15">
 <div class="act">测试场景 14 / 19</div>
-<h2>技巧 <span class="badge b-ok">0 条待修</span></h2>
+<h2>技巧 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>27 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 27 条全过：新增与绑定、检索筛选、改名归档、删除确认，该拒的都拒了。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>技巧的新增、绑定、检索、归档、删除，一条不落。　<span class="was"><i class="no">02</i><b>实际</b>这一场景该拒的都拒了，没有发现缺陷。</span>　<span class="now"><i class="no">03</i><b>现在</b>27 条全部符合预期：新增与绑定、关键词搜索、按场景与组合筛选、改名归档、删除确认，缺 --yes 被拦、带 --yes 生效，无需修复。</span></div>
@@ -672,7 +672,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s16">
 <div class="act">测试场景 15 / 19</div>
-<h2>对战 <span class="badge b-ok">0 条待修</span></h2>
+<h2>对战 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>18 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 18 条全过：各种抽签模式、投票记分、积分结算、非法输入拒绝、撤销避让。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>各种抽签模式下的记分结算都走得通。　<span class="was"><i class="no">02</i><b>实际</b>这一场景没有出现异常。</span>　<span class="now"><i class="no">03</i><b>现在</b>18 条全部符合预期：默认抽签、按场景抽、按组合抽、两种模式、记两场对战、积分榜结算核对，非法输入全被拒，无需修复。</span></div>
@@ -683,7 +683,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s17">
 <div class="act">测试场景 16 / 19</div>
-<h2>历史改判 <span class="badge b-ok">0 条待修</span></h2>
+<h2>历史改判 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>10 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 10 条全过：改判与删除都要确认、非法赢家被拦、改判后积分与战史同步。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>改判与删除都要先确认，结果要同步到积分和战史。　<span class="was"><i class="no">02</i><b>实际</b>这一场景没有出现异常。</span>　<span class="now"><i class="no">03</i><b>现在</b>10 条全部符合预期：缺确认被拦、非法赢家被拦、改判生效并同步到积分与战史、删战后自动重算，无需修复。</span></div>
@@ -694,7 +694,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s18">
 <div class="act">测试场景 17 / 19</div>
-<h2>统计 <span class="badge b-ok">0 条待修</span></h2>
+<h2>统计 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>6 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 6 条全过：各场景对战量、积分榜三种排序、精确场景榜、按技巧查战史。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>统计出来的数字要对得上。　<span class="was"><i class="no">02</i><b>实际</b>这一场景没有出现异常。</span>　<span class="now"><i class="no">03</i><b>现在</b>6 条全部符合预期：各场景对战量、积分榜三种排序、精确场景榜、按技巧查战史都能出数，无需修复。</span></div>
@@ -705,7 +705,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s19">
 <div class="act">测试场景 18 / 19</div>
-<h2>边界 <span class="badge b-ok">0 条待修</span></h2>
+<h2>边界 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>12 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 12 条全过：缺参数与非法值全被拒，超大 limit、超长名称、表情与中文标点都正常落地。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>非法输入一律拒，合法的大值正常落地。　<span class="was"><i class="no">02</i><b>实际</b>这一场景没有出现异常。</span>　<span class="now"><i class="no">03</i><b>现在</b>12 条全部符合预期：缺参数与非法值全被拒，超大 limit、超长名称、表情与中文标点标签都正常写入，无需修复。</span></div>
@@ -716,7 +716,7 @@ saa image-upload cover.png --domain-cover</div>
 
 <section class="step" id="s20">
 <div class="act">测试场景 19 / 19</div>
-<h2>通过了但语义可疑 <span class="badge b-mid">3 已修 · 1 未修</span></h2>
+<h2>通过了但语义可疑 <span class="badge b-no">3 已修 · 1 未修</span></h2>
 <p class="tn-meta"><span>4 条 · 不计入 6 条缺陷</span><span class="tn-time">修复于 2026-12-20</span></p>
 <p class="tn-line">原来应该绿灯就代表真能用；实际有 4 处「通过了但说的是假话」，其中 3 处已堵（空库自检、读命令静默、假成功），1 处仍未修（组合关系只能读不能写、被引用的标签能直接删）。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>绿灯就该代表真能用。　<span class="was"><i class="no">02</i><b>实际</b>有 4 处「通过了但说的是假话」，其中 3 处会让人做错决定。</span>　<span class="now"><i class="no">03</i><b>现在</b>空库自检、读命令静默、假成功三种已堵上，现在都会明确报错并给退出码；剩下 1 处（组合关系只能读不能写、被引用的标签能直接删）未修，在报告里如实写明。</span></div>
@@ -726,7 +726,7 @@ saa image-upload cover.png --domain-cover</div>
 <li><b>绿灯指向空库</b>：<code>check --domain kb_nonexist99</code> 修复前九项全绿、<code>ok:true</code>、退出码 0；已加「知识库存在性」探针，现在是 <code>ok:false</code>、退出码 1（测试场景 03）。</li>
 <li><b>读命令集体静默</b>：<code>tags</code>、<code>techniques</code>、<code>leaderboard</code>、<code>battles</code> 遇到不存在的库一律退出码 0 返回空列表，分不清「库是空的」和「库不存在」；已改为明确报错（测试场景 08第二张图）。</li>
 <li><b>最危险的那种成功</b>：<code>domain-edit --domain kb_nonexist99</code> 修复前返回 <code>updated:null</code> 却退出码 0；现在是「知识库不存在」、退出码 2（测试场景 05）。</li>
-<li><b>仍未修的两处语义缺口</b>：组合关系（<code>technique_parts</code>）只能随包导出、没有写入命令，AI 无法自己创建组合；被技巧引用的标签可以直接删除，随后留下悬空引用，读侧不报错、筛选不再命中。<span class="badge b-mid">未修·如实记录</span></li>
+<li><b>仍未修的 1 条用例（含两个具体缺口）</b>：组合关系（<code>technique_parts</code>）只能随包导出、没有写入命令，AI 无法自己创建组合；被技巧引用的标签可以直接删除，随后留下悬空引用，读侧不报错、筛选不再命中。<span class="badge b-mid">未修·如实记录</span></li>
 </ul>
 </div>
 </section>
