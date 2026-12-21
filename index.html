@@ -122,7 +122,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 
 <div class="quote">
-<b>一句话结论：</b>读数据的路 已经通了；写数据 卡在「你给 AI 的那把钥匙是什么身份」上。这不是程序坏了，是共享实例本身的权限边界。
+<b>一句话结论：</b>读数据的路 已经通了；写数据 卡在「你给 AI 的那把钥匙是什么身份」上。这一层原本被误判成「共享实例的权限边界，本来就该拒」——实测后推翻了：登录用户在自己工作区里建库是设计内能力，拒的是客户端白名单和没铺全的授权。
 </div>
 
 <div class="panel">
@@ -130,14 +130,14 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <ul>
 <li><b>① 一切看起来正常</b> — 复制、粘贴，AI 说「我明白了」。问题在这一步被埋下。</li>
 <li><b>② 连门都进不去</b> — AI 第一次连，就被网关挡回。原因是要两把钥匙，用户只给了一把。</li>
-<li><b>③ 写一个字就被拦</b> — 自检全绿了，第一次写库还是失败。原因是这个账号身份不够写。</li>
-<li><b>④ 想绕，绕不过</b> — 把检查关掉硬写，数据库自己那道门还在。</li>
+<li><b>③ 写一个字就被拦</b> — 自检全绿了，第一次写库还是失败。原因是 CLI 只认管理员密钥，把账号令牌一并挡在了客户端。</li>
+<li><b>④ 想绕，绕不过</b> — 把检查关掉硬写，数据库那边授权没铺全，照样 42501。</li>
 <li><b>⑤ 最危险的那种"成功"</b> — 什么都没改，却告诉用户改成功了。这是唯一被真正修掉的产品缺陷。</li>
 <li><b>⑥ 它说人话吗</b> — 出错时是给下一步动作，还是甩一段英文堆栈。</li>
 </ul>
 </div>
 
-<div class="block b-note"><span class="tag">关于那 19 次失败</span><p>它们不是 19 个独立问题。测试要在库里建一个临时知识库，第一步就没建成，后面所有依赖它的操作跟着一起失败。真正独立的根因只有 1 个：<b>账号令牌没有写权限</b>。</p></div>
+<div class="block b-note"><span class="tag">关于那 19 次失败</span><p>它们不是 19 个独立问题。测试要在库里建一个临时知识库，第一步就没建成，后面所有依赖它的操作跟着一起失败。真正独立的根因只有 1 个：<b>账号令牌被当成了「不能写」的身份</b>——CLI 在客户端先拦一道，库里对 <code>domains</code> 的写授权也没铺全。两处都已修，登录用户现在能在自己工作区建库。</p></div>
 </section>
 
 <section class="step" id="s1">
@@ -172,7 +172,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 
 <div class="block b-note"><span class="tag">这一步的教训</span><p>难的不是技术，是<b>没人告诉用户「要两把钥匙，分工不同」</b>。这是产品文案该补的一句话。</p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>自检的第一屏现在就把钥匙的身份摊开，不再让人自己猜。用账号令牌实跑一次，返回里直接写明：<b>钥匙来源、角色是 authenticated、网关钥匙来自哪里</b>，并附一句范围说明——「受 RLS 限制，只能读写自己工作区里的数据」。</p><p>两把钥匙的分工从「靠文档解释」变成「每次自检自己报」，用户不需要先懂这两个概念才能继续。</p></div>
-<figure class="shot"><img src="./pics/fix_s2.jpg" alt="第2幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：<code>saa domain-add --help</code> 里没有任何权限说明。左＝修复前，只有一行命令用法；右＝修复后，多出一行「需实例管理员密钥（service_role）；账号令牌受 RLS 限制会 403」。两栏是同一实例上真实执行的命令与输出。</figcaption></figure>
+<figure class="shot"><img src="./pics/fix_s2.jpg" alt="第2幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：<code>saa domain-add --help</code> 里没有任何权限说明。左＝修复前，只有一行命令用法；右＝本轮之前的中间版，补了一句「需实例管理员密钥」。<b>注意：该中间版的结论已被推翻——账号令牌能建库，见第 4 条。</b>两栏是同一实例上真实执行的命令与输出。</figcaption></figure>
 </section>
 <section class="step" id="s3">
 <div class="act">第 ③ 幕</div>
@@ -181,33 +181,41 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 
 <div class="block b-what"><span class="tag">用户看到的现象</span><p>检查全过、数据能读，唯独一写就停。感觉像是产品在「读」上开了绿灯，在「写」上偷偷关了门。</p></div>
 
-<div class="block b-why"><span class="tag">真正的原因</span><p>这是<b>共享实例</b>：所有人共用一个数据库，账号令牌受数据库的行级安全策略约束，只能读写自己工作区里的数据。CLI 在每次写操作之前会先看一眼钥匙的身份，不是管理员就当场拦下。</p></div>
+<div class="block b-why"><span class="tag">真正的原因</span><p>这是<b>共享实例</b>，账号令牌确实只能读写自己工作区里的数据——但这一层边界<b>本来就该由数据库的行级策略来管</b>。问题出在 CLI：它写操作前先看钥匙的身份，只认 <code>service_role</code> / <code>secret-key</code>，把账号令牌一起挡在了客户端。于是请求<b>根本没发出去</b>，看起来像「你没权限」，实际是「它没让你试」。</p></div>
 
-<div class="block b-note"><span class="tag">这个拦截是对的还是错的</span><p><b>是对的，属于护栏，不是缺陷。</b>它把「你权限不够」在第一步就说清楚，而不是等用户录了 100 条数据、最后发现一条都没进去。</p></div>
+<div class="block b-note"><span class="tag">这个拦截是对的还是错的</span><p><b>错的，是缺陷。</b>库里的 <code>domains_insert</code> 策略从 0003 起就允许 owner / member 在自己工作区建库——登录用户本来就该能建库。<b>提前预警</b>只有在「真的没权限」时才成立；这里客户端的白名单比数据库的策略更严，把合法操作也拦了，用户会以为是自己错了。更矛盾的是同一段提示的下半句还写着「共享实例换成你自己的账号 access token」。</p></div>
 
-<div class="block b-fix"><span class="tag">怎么解决的（两条路，没有第三条）</span><p>
-<b>· 路线 A：自己独立部署。</b>用自己的 service_role 密钥，全权读写，想怎么测试都行。<br>
-<b>· 路线 B：留在共享实例。</b>要么在数据库侧给这个账号开写策略，要么就只做读——把 AI 当查询助手用。</p></div>
+<div class="block b-fix"><span class="tag">怎么解决的（不换身份，改判断）</span><p>
+<b>· 客户端：</b><code>assertWritable()</code> 放行 <code>authenticated</code>，写权限交回数据库的行级策略判定——该拒的自然会拒，该过的必须能过。<br>
+<b>· 数据库：</b>补 <code>0019_domain_create_permission.sql</code>，收敛表级授权、重建 <code>domains</code> 四条策略、并给「还没有工作区」的账号自动建区（<code>app_ensure_workspace()</code>）。<br>
+<b>· 不变的部分：</b>匿名公开钥匙（anon / publishable）仍然被拦——它不代表任何用户，写不进库是对的。</p></div>
 
 <div class="block b-what"><span class="tag">这里暴露的产品缺口</span><p>页面上没有任何地方告诉用户「你现在是 A 还是 B」。用户得自己踩到这一步才知道。<b>这是本次走查里，比任何代码 bug 都更值得改的地方。</b></p></div>
-<div class="block b-done"><span class="tag">修复后的情况</span><p>拦截还在（它本来就该拦），但拦下来之后说的是人话。用账号令牌直接跑导入，命令在执行前就停下，返回：「<b>当前密钥角色是 authenticated，不是 service_role —— 写操作不会生效</b>」，并紧跟两条出路：自建实例就换成 service_role 密钥；共享实例就换成自己的账号令牌。</p><p>还把「为什么旧版脚本会在这里翻车」写进了提示：匿名公开钥匙也能「连上」，但写不进库，报出来的错还长得像权限问题。用户不用再自己悟这一层。</p></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>用同一把账号令牌、同一条命令：修复前 <code>ok:false</code>「当前密钥角色是 authenticated，不是 service_role」、退出码 2、请求未发出；修复后建库成功，返回带 <code>workspace_id</code> 的新行与 <code>tags: []</code>、退出码 0。</p><p>写探针也跟着通了：<code>saa check --write</code> 从「只红一行」变成 <code>ok:true</code>——写闭环、抽签取池、记分与 Elo 结算、记「比不出」、读回排行榜、清理临时域全过。匿名钥匙仍被拦，提示改成了「不是可写身份」，不再点名 service_role。</p></div>
 <figure class="shot"><img src="./pics/fix_s3.jpg" alt="第3幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：域 id 写错时自检仍然通过。左＝修复前，<code>saa check --domain kb_nonexist99</code> 九项全绿、<code>ok:true</code>、退出码 0；右＝修复后，第一项就新增「知识库存在性」探针并判失败，<code>ok:false</code>、退出码 1。</figcaption></figure>
 </section>
 
 <section class="step" id="s4">
 <div class="act">第 ④ 幕</div>
-<h2>「那把检查关掉不就行了」——不行，后面还有一道门</h2>
-<p class="lead">既然 CLI 会拦，那就不让它拦，直接带着请求去打数据库。结果请求发出去了，数据库自己拒绝了。</p>
+<h2>「那把检查关掉不就行了」——关掉之后，第二道门才是真问题</h2>
+<p class="lead">绕过 CLI 的前置检查，直接把请求打到数据库。请求发出去了，数据库也拒绝了——但这次不是「你不该写」，是「库里的授权没铺到你这把钥匙上」。</p>
 
-<div class="block b-what"><span class="tag">用户看到的现象</span><p>换了个绕法，错误变成了另一种——更难懂的那种。</p></div>
+<div class="block b-what"><span class="tag">用户看到的现象</span><p><code>POST /rest/v1/domains</code> 返回 <code>403</code> / <code>42501</code>「permission denied for table domains」，换了个绕法，错误变成了更难懂的那种。</p></div>
 
-<div class="block b-why"><span class="tag">真正的原因</span><p>CLI 那次检查只是<b>提前预警</b>，真正的门在数据库那边。关掉前端的检查，权限一点都不会变大，只会让错误来得更晚、更难理解。</p></div>
+<div class="block b-why"><span class="tag">真正的原因</span><p>三层原因叠在一起：<br>
+· <b>表级授权不全</b>：线上库对 <code>authenticated</code> 少了 <code>domains</code> 的写授权，42501 直接落在 grant 层，行级策略根本没轮到；<br>
+· <b>线上残留旧策略</b>：<code>domains</code> 上可能还挂着早期 <code>for all to service_role</code> 之类的策略，与 0003 的四条策略并存，最终判定被它带走；<br>
+· <b>账号还没工作区</b>：<code>workspace_id</code> 为空时，<code>domains_insert</code> 的 <code>with check</code> 匹配不到任何成员行，同样 42501。</p></div>
 
-<div class="block b-fix"><span class="tag">怎么解决的</span><p>没有绕过方案，也不该有。唯一正解是换成有写权限的身份，或者改库侧策略。<b>「关掉检查」在这套系统里得不到任何好处。</b></p></div>
+<div class="block b-fix"><span class="tag">怎么解决的</span><p><code>0019_domain_create_permission.sql</code> 做三件事，全部幂等可重跑：<br>
+① <code>grant select, insert, update, delete on domains to authenticated</code>；<br>
+② 重建 <code>domains</code> 四条策略（read / insert / write / delete），语义与 0003 一致，显式覆盖线上残留的旧策略；<br>
+③ 新增 <code>app_ensure_workspace()</code>，账号没有任何成员行时按其 uid 补区或建区，保证建库时一定取得到「自己当 owner」的工作区。</p></div>
 
-<div class="block b-note"><span class="tag">值得写进给 AI 的指令里</span><p>让 AI 一上来就知道：共享实例的账号令牌写不动，别浪费时间试各种绕法。这一句话能省掉用户半小时的来回。</p></div>
-<div class="block b-done"><span class="tag">修复后的情况</span><p>把前置检查强行关掉（加了放行开关）再跑同一条写命令，请求确实发到了数据库，然后<b>被数据库自己挡住</b>——错误来自库侧的约束与行级策略，不是 CLI。这反过来证明了：关掉检查换不来一丝权限，只是把错误推得更晚、更难懂。</p><p>另外，建知识库这类必须是管理员身份的命令，帮助里现在直接标注「<b>需实例管理员密钥；账号令牌受 RLS 限制会 403</b>」。用户不用先撞一次墙，才知道这条路走不通。</p></div>
-<figure class="shot"><img src="./pics/fix_s4.jpg" alt="第4幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：关掉 CLI 的前置检查，写操作能不能过去。左＝修复前，<code>SAA_ALLOW_ANON_WRITE=1 saa domain-add</code> 把请求打到数据库，被 RLS 以 42501 拒绝；右＝修复后，同一条命令、同一道门，仍然拒绝。这一层不归 CLI 管，CLI 能改的只是把拒绝说清楚。</figcaption></figure>
+<div class="block b-note"><span class="tag">为什么不是「改文档说这条路不通」</span><p>报告首版把这条判成「账号令牌受 RLS 限制，属预期，行为本身正确」，于是只补了文档。<b>这个判断站不住</b>：登录用户在自己工作区里建库，是 0003 就设计好的能力；问题出在授权没铺全、加上 CLI 多插了一道白名单。用户不该为一条本来能走通的路绕远。</p></div>
+
+<div class="block b-done"><span class="tag">修复后的情况</span><p>同一把账号令牌直连数据库：修复前 <code>POST /rest/v1/domains</code> → <code>403 / 42501</code>；修复后 → <code>201</code>，返回行里的 <code>workspace_id</code> 自动填成账号自己的工作区 <code>17d9e431-…</code>。迁移已在测试实例执行：<code>rpc app_ensure_workspace</code> 返回同一个工作区 id、HTTP 200；换一个不存在的函数名作对照返回 <code>PGRST202</code>、HTTP 404——证明函数真的落地了，不是幻觉。</p></div>
+<figure class="shot"><img src="./pics/fix_s4.jpg" alt="第4幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：绕过 CLI 检查直连数据库，写操作能不能过去。左＝修复前，被库侧以 42501 拒绝（首版走查现场）；右＝本轮之前的中间版，仍然拒绝——所以真正的修法不是关检查，而是补授权。修复后同一请求返回 201，实测值见本页「修复后的情况 · 第 4 条」。</figcaption></figure>
 </section>
 
 <section class="step" id="s5">
@@ -298,12 +306,12 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <li><b>自检会说谎</b> <span class="badge b-no">危险</span> — 把知识库 id 故意写错，自检仍回「全部通过」。AI 看到绿灯就开始干活，然后读到一片空白。</li>
 <li><b>读的时候不吭声</b> <span class="badge b-mid">容易误判</span> — 知识库 id 写错时，看技巧、看标签、看榜、看战史全部正常退出，只返回空列表。分不清「这个库是空的」和「这个库根本不存在」。</li>
 <li><b>配额被说成网络故障</b> <span class="badge b-mid">误导</span> — 传图被拦时，返回的是「服务端 500」。真实原因是新账号 24 小时内不许传图、或套餐图片额度用完，属于设计内的限制，但 AI 会当成服务出问题反复重试。</li>
-<li><b>建库权限没写在手册里</b> <span class="badge b-mid">预期但没说明</span> — 用账号令牌建不了新知识库（受库侧策略限制，属预期），但帮助里把建库列成常规命令，用户会以为是自己错了。</li>
+<li><b>建库被客户端断言误拦</b> <span class="badge b-no">阻断</span> — 用账号令牌建库时，CLI 在本地就断言「不是 service_role，写操作不会生效」，请求根本没发出去；而库里的策略本来就允许 owner/member 在自己工作区建库。</li>
 <li><b>组合只能读不能写</b> <span class="badge b-mid">能力缺口</span> — 组合关系没有写入命令，AI 没法自己搭一条「由哪几招组成」的组合技。</li>
 </ul>
 </div>
 
-<div class="block b-done"><span class="tag">修复后的情况</span><p>六处里五处已经改掉，都在同一台测试实例上实跑验证过：</p><ul><li><b>① 导入几乎等于全坏</b> — 已修。合并键从单列 id 改成「知识库 + id」。今天实测：同一份包连导两次，两次都返回成功，库里仍然只有 1 条；此前必现的「找不到匹配的唯一约束」不再出现。</li><li><b>② 自检会说谎</b> — 已修。自检新增第一项「知识库存在性」，先确认库真的在，再往下探。实测故意写错 id：ok=false，错误就是「知识库不存在」。</li><li><b>③ 读的时候不吭声</b> — 已修。凡是显式指定知识库的读命令，执行前先确认该库存在。实测指向不存在的库：ok=false，加一句「用 saa domains 查看可用知识库」，不再假装这个库是空的。</li><li><b>④ 配额被说成网络故障</b> — 已修。库侧的配额拦截码被单独识别，翻译成人话，并明说重试无用（实测见第 ⑥ 幕）。</li><li><b>⑤ 建库权限没写在手册里</b> — 已修（只动文档）。帮助里建库命令下面直接标注：需实例管理员密钥，账号令牌受 RLS 限制会 403。</li><li><b>⑥ 组合只能读不能写</b> — <b>未修</b>。这要新增一条写命令，属于补功能不是修缺陷，留给下一版；现状在帮助和报告里都写明「组合可读、可随导入带进来，没有单独写入命令」。</li></ul></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>六处里五处已经改掉，都在同一台测试实例上实跑验证过：</p><ul><li><b>① 导入几乎等于全坏</b> — 已修。合并键从单列 id 改成「知识库 + id」。今天实测：同一份包连导两次，两次都返回成功，库里仍然只有 1 条；此前必现的「找不到匹配的唯一约束」不再出现。</li><li><b>② 自检会说谎</b> — 已修。自检新增第一项「知识库存在性」，先确认库真的在，再往下探。实测故意写错 id：ok=false，错误就是「知识库不存在」。</li><li><b>③ 读的时候不吭声</b> — 已修。凡是显式指定知识库的读命令，执行前先确认该库存在。实测指向不存在的库：ok=false，加一句「用 saa domains 查看可用知识库」，不再假装这个库是空的。</li><li><b>④ 配额被说成网络故障</b> — 已修。库侧的配额拦截码被单独识别，翻译成人话，并明说重试无用（实测见第 ⑥ 幕）。</li><li><b>⑤ 建库被断言误拦</b> — 已修（改代码，不是改文档）。<code>assertWritable()</code> 放行 <code>authenticated</code>，写权限交回 RLS 判定；配套 <code>0019_domain_create_permission.sql</code> 给还没有工作区的账号自动建区。实测账号令牌 <code>domain-add</code> 成功、退出码 0，数据层直连 <code>POST /rest/v1/domains</code> 返回 <code>201</code>。</li><li><b>⑥ 组合只能读不能写</b> — <b>未修</b>。这要新增一条写命令，属于补功能不是修缺陷，留给下一版；现状在帮助和报告里都写明「组合可读、可随导入带进来，没有单独写入命令」。</li></ul></div>
 <div class="block"><span class="tag">一句话总结这六处</span><p>都不是「算错了」，是<b>「不知道自己在对谁说话」</b>：不知道自己指向的知识库不存在，不知道刚才那次失败其实是配额，不知道导入的键对不上表结构。AI 最怕的不是被拒绝，是被一个绿灯带着跑偏。</p></div>
 
 <div class="panel">
@@ -325,7 +333,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </ol>
 </div>
 
-<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>已修并实测：导入的联合唯一键、自检的知识库存在性、读命令的空结果、配额错误的翻译、建库权限的说明。<br>仍未修：组合关系的写入命令（属功能补充，留待下一版）。<br>以上改动均在测试实例上实跑验证通过。</p>
+<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>已修并实测：导入的联合唯一键、自检的知识库存在性、读命令的空结果、配额错误的翻译、建库权限的误拦（CLI 放行账号令牌 + 迁移 0019 已在测试实例执行）。<br>仍未修：组合关系的写入命令（属功能补充，留待下一版）。<br>以上改动均在测试实例上实跑验证通过。</p>
 <figure class="shot"><img src="./pics/fix_s8a.jpg" alt="第8幕 导入 修复前后对比" loading="lazy"><figcaption>第⑧幕其一：导入为什么一直失败。左＝修复前，<code>saa import mini5.json --yes</code> 报 400/42P10（tags 的 ON CONFLICT 用了 <code>tags.id</code>，实际约束是 <code>(domain_id, id)</code>）、退出码 2；右＝修复后，合并键改为 <code>domain_id,id</code>，导入成功 <code>tags:1 · techniques:1</code>、退出码 0。</figcaption></figure>
 <figure class="shot"><img src="./pics/fix_s8b.jpg" alt="第8幕 指定域 修复前后对比" loading="lazy"><figcaption>第⑧幕其二：域写错时返回空列表。左＝修复前，<code>saa tags --domain kb_nonexist99</code> 返回空数组、退出码 0，看不出是自己写错了；右＝修复后，明确报「知识库不存在」、退出码 2。</figcaption></figure>
 </section>
@@ -340,7 +348,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 
 <div class="pane active" id="pane-bad">
-<p class="lead" style="font-size:14.5px">6 条里，真正需要改代码的是 1 条（导入）；3 条属于「错误翻译/静默」——功能没坏，但会把人带到错的地方；2 条本来就是预期行为，只是缺一句说明或纯属连锁反应。另有 4 条虽然通过了，但语义上仍然可疑，一并列出。</p>
+<p class="lead" style="font-size:14.5px">6 条里，真正需要改代码的是 4 条（导入的联合唯一键、写探针被自身断言拦下、配额错误的翻译、建库的客户端白名单与库侧授权）；1 条是连锁反应——库没建成，删也就删不到；1 条是功能缺口（组合关系没有写入命令）。另有 4 条虽然通过了，但语义上仍然可疑，一并列出。</p>
 
 <div class="lg bad">
 <div class="lg-h">1. 导入含标签的包必定失败 <span class="badge b-no">阻断</span></div>
@@ -354,8 +362,8 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="lg-h">2. 写自检只红一行，整体看着像没事 <span class="badge b-mid">误导</span></div>
 <div class="lg-cmd">saa check --write</div>
 <p>现象：10 项探针里只有「写闭环」<code>ok:false</code>，退出码 1，其余 9 项全绿。</p>
-<p>根因：测试账号令牌是 <code>authenticated</code>，没有写权限，自检的写入探针无法完成；错误只落在单条子项上，容易被读成「基本正常」。</p>
-<div class="st">状态：<span class="s-mid">权限层限制，功能未改</span> · CLI 侧已把「写操作需 service_role」写进 <code>help</code> 与 <code>whoami</code>，见第③幕。</div>
+<p>根因：旧版把 <code>authenticated</code> 一律当成「不能写」，写入探针在客户端就被自己的断言拦下，不是数据库拒绝；错误只落在单条子项上，容易被读成「基本正常」。</p>
+<div class="st">状态：<span class="s-ok">已修复</span> · 根因同第 4 条，随断言放行一并解除。修复后同一账号令牌跑 <code>saa check --write</code>：<code>ok:true</code>，含抽签取池、记分与 Elo 结算、记「比不出」、读回排行榜、清理临时域全部通过，退出码 0。</div>
 </div>
 
 <div class="lg bad">
@@ -368,11 +376,30 @@ saa image-upload cover.png --domain-cover</div>
 </div>
 
 <div class="lg bad">
-<div class="lg-h">4. 建库被 RLS 拒，但帮助里没写前提 <span class="badge b-mid">预期行为缺说明</span></div>
-<div class="lg-cmd">saa domain-add --name 'QA第二库' --id qa2_98324</div>
-<p>现象：HTTP 403 / <code>42501</code>，退出码 2。</p>
-<p>根因：<code>domains</code> 表只允许 <code>service_role</code> 写，账号令牌被 RLS 拦下——这一层不归 CLI 管，行为本身正确。</p>
-<div class="st">状态：<span class="s-ok">说明已补</span> · <code>domain-add --help</code> 修复前不提权限，修复后补上「需实例管理员密钥；账号令牌受 RLS 限制会 403」，见第②幕。</div>
+<div class="lg-h">4. 建库被客户端断言误拦，请求根本没发出去 <span class="badge b-no">阻断</span></div>
+<div class="lg-cmd">SAA_KEY=&lt;账号 access token&gt; saa domain-add --name 'QA第二库' --id qa2_98324</div>
+<p>现象：CLI 直接返回 <code>ok:false</code>「当前密钥角色是 authenticated，不是 service_role —— 写操作不会生效」，退出码 2，<b>没有任何 HTTP 请求发出</b>；报告首版据此记成 403/42501，实际连数据库都没碰到。</p>
+<p>根因：<code>assertWritable()</code> 只认 <code>service_role</code> / <code>secret-key</code>，把账号令牌一起挡在客户端。可库里 <code>domains_insert</code> 策略本来就允许 owner/member 在自己工作区建库——真正的边界是 RLS，不是客户端的角色白名单。同一段提示的下半句还写着「共享实例换成你自己的账号 access token」，与断言自相矛盾。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0">
+<div><div style="color:#f85149;font-weight:600;margin-bottom:6px">修复前（v2.0.0）</div><pre class="lg-cmd">$ SAA_KEY=&lt;账号令牌&gt; saa domain-add \
+    --name 'CLI旧版探针' --id cli_old_…
+{
+  "ok": false,
+  "error": "当前密钥角色是 authenticated，
+            不是 service_role —— 写操作不会生效"
+}
+# 退出码 2 · 请求未发出</pre></div>
+<div><div style="color:#3fb950;font-weight:600;margin-bottom:6px">修复后（v2.0.1）</div><pre class="lg-cmd">$ SAA_KEY=&lt;同一账号令牌&gt; saa domain-add \
+    --name 'CLI验收探针' --id cli_probe_…
+{
+  "created": {
+    "id": "cli_probe_…",
+    "workspace_id": "17d9e431-…",
+    "is_active": true, … }, "tags": []
+}
+# 退出码 0 · POST /rest/v1/domains → 201</pre></div>
+</div>
+<div class="st">状态：<span class="s-ok">已修复</span> · 版本 v2.0.1（commit <code>50335261</code> + 版本号提交）。两版跑同一条命令、同一个账号令牌，唯一变量是脚本版本。配套迁移 <code>0019_domain_create_permission.sql</code> 兜住「账号还没有工作区」的情况（<code>app_ensure_workspace()</code>），已在测试实例执行：<code>rpc app_ensure_workspace</code> 返回工作区 id、HTTP 200；不存在函数的对照请求返回 <code>PGRST202</code>、HTTP 404。</div>
 </div>
 
 <div class="lg bad">
