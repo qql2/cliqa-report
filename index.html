@@ -16,6 +16,8 @@ nav{position:sticky;top:0;z-index:20;background:#161b22f2;backdrop-filter:satura
 .nrow{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 0}
 .nrow::-webkit-scrollbar{display:none}
 .ndiv{flex-shrink:0;width:1px;height:20px;background:#30363d;margin:0 4px;align-self:center}
+nav button .no{font-style:normal;font-size:11.5px;color:#8b949e;margin-right:4px}
+nav button.on .no{color:#dbeafe}
 nav button .dot{display:inline-block;background:#f85149;color:#fff;font-size:11px;line-height:1.5;border-radius:9px;padding:0 5px;margin-left:5px;vertical-align:1px}
 .tn-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--tx2);margin:-6px 0 12px}
 .tn-time{font-size:12.5px;color:#79c0ff;background:#1f6feb1a;border:1px solid #1f6feb3d;border-radius:6px;padding:1px 8px}
@@ -110,36 +112,34 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </header>
 <nav>
 <div class="nrow">
-<button onclick="go('s0')" id="btn-s0" class="on">梗概</button>
-<button onclick="go('s1')" id="btn-s1" class="">① 一切看起来正常</button>
-<button onclick="go('s2')" id="btn-s2" class="">② 连门都进不去</button>
-<button onclick="go('s3')" id="btn-s3" class="">③ 写一个字就被拦</button>
-<button onclick="go('s4')" id="btn-s4" class="">④ 想绕，绕不过</button>
-<button onclick="go('s5')" id="btn-s5" class="">⑤ 最危险的那种成功</button>
-<button onclick="go('s6')" id="btn-s6" class="">⑥ 它说人话吗</button>
-<button onclick="go('s7')" id="btn-s7" class="">⑦ 把测试做细</button>
-<button onclick="go('s8')" id="btn-s8" class="">⑧ 又翻出六处</button>
-<span class="ndiv"></span>
-<button onclick="go('s9')" id="btn-s9" class="">台账总览</button>
-<button onclick="go('s10')" id="btn-s10" class="">联合操作<span class="dot">2</span></button>
-<button onclick="go('s11')" id="btn-s11" class="">基础<span class="dot">1</span></button>
-<button onclick="go('s12')" id="btn-s12" class="">图片<span class="dot">1</span></button>
-<button onclick="go('s13')" id="btn-s13" class="">收尾<span class="dot">1</span></button>
-<button onclick="go('s14')" id="btn-s14" class="">场景标签</button>
-<button onclick="go('s15')" id="btn-s15" class="">技巧</button>
-<button onclick="go('s16')" id="btn-s16" class="">对战</button>
-<button onclick="go('s17')" id="btn-s17" class="">历史改判</button>
-<button onclick="go('s18')" id="btn-s18" class="">统计</button>
-<button onclick="go('s19')" id="btn-s19" class="">边界</button>
-<button onclick="go('s20')" id="btn-s20" class="">通过了但语义可疑<span class="dot">1</span></button>
+<button onclick="go('s0')" id="btn-s0" class="on">概览</button>
+<button onclick="go('s1')" id="btn-s1" class=""><i class="no">01</i>一切正常</button>
+<button onclick="go('s2')" id="btn-s2" class=""><i class="no">02</i>连门都进不去</button>
+<button onclick="go('s3')" id="btn-s3" class=""><i class="no">03</i>写入被拦</button>
+<button onclick="go('s4')" id="btn-s4" class=""><i class="no">04</i>关掉检查</button>
+<button onclick="go('s5')" id="btn-s5" class=""><i class="no">05</i>假成功</button>
+<button onclick="go('s6')" id="btn-s6" class=""><i class="no">06</i>说人话吗</button>
+<button onclick="go('s7')" id="btn-s7" class=""><i class="no">07</i>测试做细</button>
+<button onclick="go('s8')" id="btn-s8" class=""><i class="no">08</i>翻出六处</button>
+<button onclick="go('s10')" id="btn-s10" class=""><i class="no">09</i>联合操作<span class="dot">2</span></button>
+<button onclick="go('s11')" id="btn-s11" class=""><i class="no">10</i>基础<span class="dot">1</span></button>
+<button onclick="go('s12')" id="btn-s12" class=""><i class="no">11</i>图片<span class="dot">1</span></button>
+<button onclick="go('s13')" id="btn-s13" class=""><i class="no">12</i>收尾<span class="dot">1</span></button>
+<button onclick="go('s14')" id="btn-s14" class=""><i class="no">13</i>场景标签</button>
+<button onclick="go('s15')" id="btn-s15" class=""><i class="no">14</i>技巧</button>
+<button onclick="go('s16')" id="btn-s16" class=""><i class="no">15</i>对战</button>
+<button onclick="go('s17')" id="btn-s17" class=""><i class="no">16</i>历史改判</button>
+<button onclick="go('s18')" id="btn-s18" class=""><i class="no">17</i>统计</button>
+<button onclick="go('s19')" id="btn-s19" class=""><i class="no">18</i>边界</button>
+<button onclick="go('s20')" id="btn-s20" class=""><i class="no">19</i>语义可疑<span class="dot">1</span></button>
 </div>
 </nav>
 <main>
 <section class="step active" id="s0">
-<div class="act">梗概</div>
+<div class="act">报告概览</div>
 <h2>一个没用过这产品的人，能不能把它交给自己的 AI</h2>
-<p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序讲六件事。<br>最后两幕是追加的：把动作扩到 128 次，逐条摸「技巧和场景怎么增删改查、怎么绑、怎么组合、对战和历史怎么改」，又从里面翻出六处新的刺。</p>
-<p class="lead" style="font-size:14px">128 条的结果已按测试场景拆成 11 个 Tag，全部打平放在顶部导航第二行（红点是待修缺陷数），点哪个场景进哪个；总览与读法见顶部「验收台账 · 总览」。</p>
+<p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序，一共 19 个测试场景。<br>最后 11 个场景是追加的：把动作扩到 128 次，逐条摸「技巧和场景怎么增删改查、怎么绑、怎么组合、对战和历史怎么改」，又从里面翻出六处新的刺。</p>
+<p class="lead" style="font-size:14px">128 条的结果按 11 个测试场景拆开，和前面 8 个现场场景一起平铺在顶部一行（红点是待修缺陷数），点哪个进哪个，全部统一叫「测试场景」。</p>
 
 <div class="kpi">
 <div><b>37</b><span>次真实操作</span></div>
@@ -152,22 +152,28 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 
 <div class="panel">
-<h3>六件事的路线</h3>
+<h3>19 个测试场景的路线</h3>
 <ul>
-<li><b>① 一切看起来正常</b> — 复制、粘贴，AI 说「我明白了」。问题在这一步被埋下。</li>
-<li><b>② 连门都进不去</b> — AI 第一次连，就被网关挡回。原因是要两把钥匙，用户只给了一把。</li>
-<li><b>③ 写一个字就被拦</b> — 自检全绿了，第一次写库还是失败。原因是 CLI 只认管理员密钥，把账号令牌一并挡在了客户端。</li>
-<li><b>④ 想绕，绕不过</b> — 把检查关掉硬写，数据库那边授权没铺全，照样 42501。</li>
-<li><b>⑤ 最危险的那种"成功"</b> — 什么都没改，却告诉用户改成功了。这是唯一被真正修掉的产品缺陷。</li>
-<li><b>⑥ 它说人话吗</b> — 出错时是给下一步动作，还是甩一段英文堆栈。</li>
+<li><b>01 一切看起来正常</b> — 复制、粘贴，AI 说「我明白了」。问题在这一步被埋下。</li>
+<li><b>02 连门都进不去</b> — AI 第一次连，就被网关挡回。原因是要两把钥匙，用户只给了一把。</li>
+<li><b>03 写一个字就被拦</b> — 自检全绿了，第一次写库还是失败。原因是 CLI 只认管理员密钥，把账号令牌一并挡在了客户端。</li>
+<li><b>04 想绕，绕不过</b> — 把检查关掉硬写，数据库那边授权没铺全，照样 42501。</li>
+<li><b>05 最危险的那种"成功"</b> — 什么都没改，却告诉用户改成功了。这是唯一被真正修掉的产品缺陷。</li>
+<li><b>06 它说人话吗</b> — 出错时是给下一步动作，还是甩一段英文堆栈。</li>
 </ul>
 </div>
 
 <div class="block b-note"><span class="tag">关于那 19 次失败</span><p>它们不是 19 个独立问题。测试要在库里建一个临时知识库，第一步就没建成，后面所有依赖它的操作跟着一起失败。真正独立的根因只有 1 个：<b>账号令牌被当成了「不能写」的身份</b>——CLI 在客户端先拦一道，库里对 <code>domains</code> 的写授权也没铺全。两处都已修，登录用户现在能在自己工作区建库。</p></div>
+<div class="panel">
+<h3>这 19 个场景怎么读</h3>
+<p><b>01–08</b> 是陌生人第一次使用的现场：每一步都是真实操作、真实报错，能对照的都给了修复前后。</p>
+<p><b>09–19</b> 是 128 条用例按测试场景拆开的结果：122 条行为符合预期，6 条不符合预期。「0 条待修」不等于「随便用」——里面有 22 条是按设计拒绝的用例，拒的是危险或不合法的动作，拒得对不对、提示能不能看懂，同样算验收项。</p>
+<p>「待修」也不等于全都要改代码：6 条里只有导入那一条是阻断级，其余是「话说错了」和「话没说」。修复时间以真实提交或本地修复版落地时刻为准，未提交的按改码当天记。</p>
+</div>
 </section>
 
 <section class="step" id="s1">
-<div class="act">第 ① 幕</div>
+<div class="act">测试场景 01 / 19</div>
 <h2>一切看起来都正常，但问题已经埋好了</h2>
 <p class="lead">用户打开站点、注册、登录，在顶栏「更多」里看到「交给你的 AI」。点一下，一段一千六百多字的接管指令进了剪贴板，粘到自己的 AI 里，AI 回了一句「我明白了」。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>把那段接管指令复制给自己的 AI，就能直接开始用。　<span class="was"><b>实际：</b>指令里没写清「动手前要先准备什么」，AI 一上手就卡在配置上，用户却以为已经完事了。</span>　<span class="now"><b>现在：</b>指令改成按当前账户现场生成——库名、库 id、标签清单、接口地址、登录邮箱全部现算，读不到的就直接写「未配置」，不再留白。</span></div>
@@ -178,13 +184,13 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 
 <div class="block b-why"><span class="tag">为什么会这样</span><p>指令里故意不写任何密钥，只写「我没有就直接问，别猜」。这是对的（密钥写进网页等于公开），但代价是：<b>用户必须自己在两个都不太懂的词里做一次选择，而选错的后果要等到下一步才爆发。</b></p></div>
 
-<div class="block b-fix"><span class="tag">怎么解决</span><p>接下来的三幕，就是这个选择的全部后果。</p></div>
+<div class="block b-fix"><span class="tag">怎么解决</span><p>接下来的 3 个场景，就是这个选择的全部后果。</p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>那段接管指令不再是一段所有人共用的死文本，改成<b>按当前登录账户现场生成</b>：知识库名与 id、技巧数、标签数与标签清单、接口地址、登录邮箱，全部在打开的那一刻现算。</p><p>地址和邮箱读不到时，位置直接写出来——「未配置」「未读到登录邮箱」，不再留白让人猜。<b>仍然不含任何密钥</b>：密钥由用户自己从账户页取，再粘到本机。</p><p>实测（未登录状态）：文本里出现「知识库：本地知识库（id local）」「现状：技巧 0 条 · 标签 11 个」，并把该库真实的 11 个标签全部列了出来，说明读的是运行时现场而不是写死的模板。</p></div>
-<p class="shot-none">本幕没有单独的命令级前后差异可截图：这一层是文案与流程层面的问题，对应修复见上方「修复后的情况」。</p>
+<p class="shot-none">这个场景没有单独的命令级前后差异可截图：这一层是文案与流程层面的问题，对应修复见上方「修复后的情况」。</p>
 </section>
 
 <section class="step" id="s2">
-<div class="act">第 ② 幕</div>
+<div class="act">测试场景 02 / 19</div>
 <h2>AI 第一次连上，就被挡在门外</h2>
 <p class="lead">AI 按用户给的那把账号令牌填了进去，跑第一次连接自检，直接失败——网关不认这把钥匙。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>拿账号令牌就能连上。　<span class="was"><b>实际：</b>网关还认另一把公开钥匙，只给账号令牌，连门都进不去。</span>　<span class="now"><b>现在：</b>自检第一屏就把两把钥匙的身份、来源和各自能做什么报出来，不用先去读文档。</span></div>
@@ -200,10 +206,10 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 
 <div class="block b-note"><span class="tag">这一步的教训</span><p>难的不是技术，是<b>没人告诉用户「要两把钥匙，分工不同」</b>。这是产品文案该补的一句话。</p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>自检的第一屏现在就把钥匙的身份摊开，不再让人自己猜。用账号令牌实跑一次，返回里直接写明：<b>钥匙来源、角色是 authenticated、网关钥匙来自哪里</b>，并附一句范围说明——「受 RLS 限制，只能读写自己工作区里的数据」。</p><p>两把钥匙的分工从「靠文档解释」变成「每次自检自己报」，用户不需要先懂这两个概念才能继续。</p></div>
-<figure class="shot"><img src="./pics/fix_s2.jpg" alt="第2幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：<code>saa domain-add --help</code> 里没有任何权限说明。左＝修复前，只有一行命令用法；右＝本轮之前的中间版，补了一句「需实例管理员密钥」。<b>注意：该中间版的结论已被推翻——账号令牌能建库，见第 4 条。</b>两栏是同一实例上真实执行的命令与输出。</figcaption></figure>
+<figure class="shot"><img src="./pics/fix_s2.jpg" alt="测试场景 02 对应问题 修复前后对比" loading="lazy"><figcaption>这个场景对应的问题：<code>saa domain-add --help</code> 里没有任何权限说明。左＝修复前，只有一行命令用法；右＝本轮之前的中间版，补了一句「需实例管理员密钥」。<b>注意：该中间版的结论已被推翻——账号令牌能建库，见第 4 条。</b>两栏是同一实例上真实执行的命令与输出。</figcaption></figure>
 </section>
 <section class="step" id="s3">
-<div class="act">第 ③ 幕</div>
+<div class="act">测试场景 03 / 19</div>
 <h2>自检全绿了，第一次写还是被拦下来</h2>
 <p class="lead">十项自检都过了，AI 以为已经就绪，去建一个知识库——被拦下。理由只有一句：你这把钥匙的身份是「普通账号」，不是「管理员」，写操作不会生效。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>自己的知识库，自己当然能写。　<span class="was"><b>实际：</b>命令行工具只认管理员钥匙，把账号令牌一起挡在门外，请求根本没发出去——报错却像是数据库不让写。</span>　<span class="now"><b>现在：</b>改成认账号令牌，现在能写自己工作区里的库。</span></div>
@@ -221,11 +227,11 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 
 <div class="block b-what"><span class="tag">这里暴露的产品缺口</span><p>页面上没有任何地方告诉用户「你现在是 A 还是 B」。用户得自己踩到这一步才知道。<b>这是本次走查里，比任何代码 bug 都更值得改的地方。</b></p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>用同一把账号令牌、同一条命令：修复前 <code>ok:false</code>「当前密钥角色是 authenticated，不是 service_role」、退出码 2、请求未发出；修复后建库成功，返回带 <code>workspace_id</code> 的新行与 <code>tags: []</code>、退出码 0。</p><p>写探针也跟着通了：<code>saa check --write</code> 从「只红一行」变成 <code>ok:true</code>——写闭环、抽签取池、记分与 Elo 结算、记「比不出」、读回排行榜、清理临时域全过。匿名钥匙仍被拦，提示改成了「不是可写身份」，不再点名 service_role。</p></div>
-<figure class="shot"><img src="./pics/fix_s3.jpg" alt="第3幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：域 id 写错时自检仍然通过。左＝修复前，<code>saa check --domain kb_nonexist99</code> 九项全绿、<code>ok:true</code>、退出码 0；右＝修复后，第一项就新增「知识库存在性」探针并判失败，<code>ok:false</code>、退出码 1。</figcaption></figure>
+<figure class="shot"><img src="./pics/fix_s3.jpg" alt="测试场景 03 对应问题 修复前后对比" loading="lazy"><figcaption>这个场景对应的问题：域 id 写错时自检仍然通过。左＝修复前，<code>saa check --domain kb_nonexist99</code> 九项全绿、<code>ok:true</code>、退出码 0；右＝修复后，第一项就新增「知识库存在性」探针并判失败，<code>ok:false</code>、退出码 1。</figcaption></figure>
 </section>
 
 <section class="step" id="s4">
-<div class="act">第 ④ 幕</div>
+<div class="act">测试场景 04 / 19</div>
 <h2>「那把检查关掉不就行了」——关掉之后，第二道门才是真问题</h2>
 <p class="lead">绕过 CLI 的前置检查，直接把请求打到数据库。请求发出去了，数据库也拒绝了——但这次不是「你不该写」，是「库里的授权没铺到你这把钥匙上」。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>关掉前端那道检查，请求就能直达数据库。　<span class="was"><b>实际：</b>库里也没给账号铺上写授权，照样被拒。所以真正的修法不是关检查，是把授权补齐。</span>　<span class="now"><b>现在：</b>授权补齐后同一条请求返回 <b>201</b>，新建的库自动落在自己的账户下。</span></div>
@@ -245,11 +251,11 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-note"><span class="tag">为什么不是「改文档说这条路不通」</span><p>报告首版把这条判成「账号令牌受 RLS 限制，属预期，行为本身正确」，于是只补了文档。<b>这个判断站不住</b>：登录用户在自己工作区里建库，是 0003 就设计好的能力；问题出在授权没铺全、加上 CLI 多插了一道白名单。用户不该为一条本来能走通的路绕远。</p></div>
 
 <div class="block b-done"><span class="tag">修复后的情况</span><p>同一把账号令牌直连数据库：修复前 <code>POST /rest/v1/domains</code> → <code>403 / 42501</code>；修复后 → <code>201</code>，返回行里的 <code>workspace_id</code> 自动填成账号自己的工作区 <code>17d9e431-…</code>。迁移已在测试实例执行：<code>rpc app_ensure_workspace</code> 返回同一个工作区 id、HTTP 200；换一个不存在的函数名作对照返回 <code>PGRST202</code>、HTTP 404——证明函数真的落地了，不是幻觉。</p></div>
-<figure class="shot"><img src="./pics/fix_s4.jpg" alt="第4幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：绕过 CLI 检查直连数据库，写操作能不能过去。左＝修复前，被库侧以 42501 拒绝（首版走查现场）；右＝本轮之前的中间版，仍然拒绝——所以真正的修法不是关检查，而是补授权。修复后同一请求返回 201，实测值见本页「修复后的情况 · 第 4 条」。</figcaption></figure>
+<figure class="shot"><img src="./pics/fix_s4.jpg" alt="测试场景 04 对应问题 修复前后对比" loading="lazy"><figcaption>这个场景对应的问题：绕过 CLI 检查直连数据库，写操作能不能过去。左＝修复前，被库侧以 42501 拒绝（首版走查现场）；右＝本轮之前的中间版，仍然拒绝——所以真正的修法不是关检查，而是补授权。修复后同一请求返回 201，实测值见本页「修复后的情况 · 第 4 条」。</figcaption></figure>
 </section>
 
 <section class="step" id="s5">
-<div class="act">第 ⑤ 幕</div>
+<div class="act">测试场景 05 / 19</div>
 <h2>最危险的不是报错，是「什么都没改，却告诉你成功了」</h2>
 <p class="lead">用户想给一个知识库改名，但那个库名根本不存在。旧版本返回了一个空结果，退出码 0——在脚本和 AI 眼里，这就是成功。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>改一个不存在的知识库，应该明确报错。　<span class="was"><b>实际：</b>返回了一个空结果、退出码 0——在脚本和 AI 眼里，这就是成功。</span>　<span class="now"><b>现在：</b>现在明确说「知识库不存在」，退出码 2。</span></div>
@@ -269,11 +275,11 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 
 <div class="block b-note"><span class="tag">修好了没把正常路径弄坏</span><p>对真实存在的知识库改名，仍然照常成功，返回更新后的完整内容。<b>这次修复只改「该失败的时候敢失败」，没有影响能成功的正常路径。</b></p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>复查之后，这一类「假成功」现在已经堵住了<b>三个出口</b>，不止改名那一处：</p><ul><li><b>改 0 行</b>：更新匹配不到任何行时直接判失败，并说清是「知识库不存在，或被权限静默过滤」。</li><li><b>读空结果</b>：今天实测把读命令指向不存在的知识库，返回 ok=false 加一句「知识库不存在：kb_nonexist99」，不再返回空列表。</li><li><b>自检放行</b>：今天实测自检指向不存在的知识库，第一项就判失败，ok=false，不再先给一片绿灯。</li></ul><p>正常路径同步复跑：对真实存在的知识库改名、读技巧、读标签，仍然照常成功。</p></div>
-<figure class="shot"><img src="./pics/fix_s5.jpg" alt="第5幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：改一个不存在的知识库，会不会被当成成功。左＝修复前，<code>saa domain-edit --domain kb_nonexist99</code> 返回 <code>updated:null</code>、退出码 0；右＝修复后，直接报「知识库不存在：kb_nonexist99」、退出码 2。</figcaption></figure>
+<figure class="shot"><img src="./pics/fix_s5.jpg" alt="测试场景 05 对应问题 修复前后对比" loading="lazy"><figcaption>这个场景对应的问题：改一个不存在的知识库，会不会被当成成功。左＝修复前，<code>saa domain-edit --domain kb_nonexist99</code> 返回 <code>updated:null</code>、退出码 0；右＝修复后，直接报「知识库不存在：kb_nonexist99」、退出码 2。</figcaption></figure>
 </section>
 
 <section class="step" id="s6">
-<div class="act">第 ⑥ 幕</div>
+<div class="act">测试场景 06 / 19</div>
 <h2>出问题的时候，它说的是人话吗</h2>
 <p class="lead">最后专门试了各种「用户瞎搞」：少填参数、地址写错、忘了给钥匙、删一个不存在的东西。看它回的是下一步动作，还是一段英文堆栈。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>出错时至少说清「接下来怎么办」。　<span class="was"><b>实际：</b>配额限制被翻译成服务端错误，用户只会反复重试。</span>　<span class="now"><b>现在：</b>现在直接说「图片暂不可上传：额度或 24 小时时间窗限制，重试无用」。</span></div>
@@ -291,13 +297,13 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-fix"><span class="tag">共同点</span><p>每一条都给出了<b>下一步该做什么</b>，没有一条需要用户去搜英文错误码。这一块的表现是合格的。</p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>原先最不像人话的那一条——传图被拦返回「服务端 500」——也改掉了：识别到 23514 就翻成「<b>图片暂不可上传：额度或时间窗限制（新账号 24 小时内不许传图，或套餐图片额度已用完）</b>」，并补一句「这不是网络或服务故障，重试无用；等 24 小时或升级套餐后再传」。</p><p>配额的锅不再让网络背，AI 也就不会对着一个不会好的错误反复重试。<b>本轮限制</b>：测试账号已过 24 小时时间窗，23514 没有再次触发，这一条只做到代码级验证，没拿到真实拦截返回——照实写出来，不当作已实测。</p></div>
 
-<figure class="shot"><img src="./pics/fix_s6.jpg" alt="第6幕 对应问题 修复前后对比" loading="lazy"><figcaption>本幕对应的问题：数据库抛 23514 时，CLI 说的是人话吗。这是该处修复的真实代码对照（左＝修复前只有原样上抛，右＝修复后翻译成「图片暂不可上传：额度或时间窗限制」）。本轮测试账号已过 24 小时时间窗，23514 无法现场复现，因此用代码级对照而不冒充实测。</figcaption></figure>
+<figure class="shot"><img src="./pics/fix_s6.jpg" alt="测试场景 06 对应问题 修复前后对比" loading="lazy"><figcaption>这个场景对应的问题：数据库抛 23514 时，CLI 说的是人话吗。这是该处修复的真实代码对照（左＝修复前只有原样上抛，右＝修复后翻译成「图片暂不可上传：额度或时间窗限制」）。本轮测试账号已过 24 小时时间窗，23514 无法现场复现，因此用代码级对照而不冒充实测。</figcaption></figure>
 </section>
 
 <section class="step" id="s7">
-<div class="act">第 ⑦ 幕</div>
+<div class="act">测试场景 07 / 19</div>
 <h2>把测试做细：不是「能不能用」，是「每一寸都摸一遍」</h2>
-<p class="lead">前面六幕只回答了陌生人能不能走通。真正决定这东西能不能交给别人，是日常那几十个动作会不会在某个角落骗人。于是把测试扩到 <b>128 个动作</b>，按「技巧和场景怎么增删改查、技巧怎么绑到场景、组合怎么走、对战和历史怎么改」逐条过。</p>
+<p class="lead">前 6 个场景只回答了陌生人能不能走通。真正决定这东西能不能交给别人，是日常那几十个动作会不会在某个角落骗人。于是把测试扩到 <b>128 个动作</b>，按「技巧和场景怎么增删改查、技巧怎么绑到场景、组合怎么走、对战和历史怎么改」逐条过。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>验「陌生人能不能走通」就够了。　<span class="was"><b>实际：</b>日常那几十个动作没被覆盖，角落里的骗人行为根本看不出来。</span>　<span class="now"><b>现在：</b>扩到 128 条逐条过：122 条正常，6 条有问题，逐个追到根因。</span></div>
 
 <div class="kpi">
@@ -322,13 +328,13 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 
 <div class="block b-note"><span class="tag">这一层的好消息</span><p>技巧、标签、绑定、归档、对战、改判、删战重算、统计、导出，<b>这一整片是干净的</b>：100 个动作正常返回，22 个拒绝都是「本来就该拒绝」，拒绝信息还都说得清缺什么。</p></div>
-<div class="block b-done"><span class="tag">修复后的情况</span><p>128 条跑完后剩下的 6 个非预期失败，逐个追到根因才动手，追的过程又拆出第 ⑧ 幕那六处。修完之后，对受影响最重的三条做了<b>修复后回归</b>：</p><ul><li><b>导入</b>：同一份数据包连导两次，两次都成功，库里只有 1 条，没有重复。</li><li><b>自检</b>：故意把知识库 id 写错，第一项就判失败，ok=false。</li><li><b>读命令</b>：指向不存在的知识库，直接报「知识库不存在」，不再返回空列表。</li></ul><p>没有改到的正常路径（技巧 / 标签 / 绑定 / 对战 / 统计 / 导出）同步复跑，仍然全部通过——修的是「该失败时敢失败」，不是把能用的弄坏。</p></div>
-<p class="shot-none">本幕是测试方法本身（128 条用例矩阵），没有单一问题可做前后对照；被它挖出来的六处问题，对照图放在第⑧幕。</p>
-<p class="lead" style="font-size:14px">这 128 条的逐条结果，已按测试场景拆成 11 个 Tag、全部打平到顶部导航第二行（按修复时间排序，红点是待修缺陷数），不用再展开才看得到。</p>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>128 条跑完后剩下的 6 个非预期失败，逐个追到根因才动手，追的过程又拆出测试场景 08那六处。修完之后，对受影响最重的三条做了<b>修复后回归</b>：</p><ul><li><b>导入</b>：同一份数据包连导两次，两次都成功，库里只有 1 条，没有重复。</li><li><b>自检</b>：故意把知识库 id 写错，第一项就判失败，ok=false。</li><li><b>读命令</b>：指向不存在的知识库，直接报「知识库不存在」，不再返回空列表。</li></ul><p>没有改到的正常路径（技巧 / 标签 / 绑定 / 对战 / 统计 / 导出）同步复跑，仍然全部通过——修的是「该失败时敢失败」，不是把能用的弄坏。</p></div>
+<p class="shot-none">这个场景是测试方法本身（128 条用例矩阵），没有单一问题可做前后对照；被它挖出来的六处问题，对照图放在测试场景 08。</p>
+<p class="lead" style="font-size:14px">这 128 条的逐条结果已按 11 个测试场景拆开，和现场场景一起平铺在顶部这一行（红点是待修缺陷数），点哪个进哪个。</p>
 </section>
 
 <section class="step" id="s8">
-<div class="act">第 ⑧ 幕</div>
+<div class="act">测试场景 08 / 19</div>
 <h2>再往下挖，翻出六处刺</h2>
 <p class="lead">通过率高不等于没问题。剩下 6 个非预期失败，追问根因之后，发现其中三个是「会让人做错决定」的那种，比报错更麻烦。</p>
 <div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>通过率高就等于没问题。　<span class="was"><b>实际：</b>剩下 6 条里有 4 条会让人做错决定，比直接报错更麻烦。</span>　<span class="now"><b>现在：</b>4 条改了代码，1 条确认是连锁反应不用修，1 条是功能缺口，逐条写明状态。</span></div>
@@ -345,7 +351,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </ul>
 </div>
 
-<div class="block b-done"><span class="tag">修复后的情况</span><p>六处里五处已经改掉，都在同一台测试实例上实跑验证过：</p><ul><li><b>① 导入几乎等于全坏</b> — 已修。合并键从单列 id 改成「知识库 + id」。今天实测：同一份包连导两次，两次都返回成功，库里仍然只有 1 条；此前必现的「找不到匹配的唯一约束」不再出现。</li><li><b>② 自检会说谎</b> — 已修。自检新增第一项「知识库存在性」，先确认库真的在，再往下探。实测故意写错 id：ok=false，错误就是「知识库不存在」。</li><li><b>③ 读的时候不吭声</b> — 已修。凡是显式指定知识库的读命令，执行前先确认该库存在。实测指向不存在的库：ok=false，加一句「用 saa domains 查看可用知识库」，不再假装这个库是空的。</li><li><b>④ 配额被说成网络故障</b> — 已修。库侧的配额拦截码被单独识别，翻译成人话，并明说重试无用（实测见第 ⑥ 幕）。</li><li><b>⑤ 建库被断言误拦</b> — 已修（改代码，不是改文档）。<code>assertWritable()</code> 放行 <code>authenticated</code>，写权限交回 RLS 判定；配套 <code>0019_domain_create_permission.sql</code> 给还没有工作区的账号自动建区。实测账号令牌 <code>domain-add</code> 成功、退出码 0，数据层直连 <code>POST /rest/v1/domains</code> 返回 <code>201</code>。</li><li><b>⑥ 组合只能读不能写</b> — <b>未修</b>。这要新增一条写命令，属于补功能不是修缺陷，留给下一版；现状在帮助和报告里都写明「组合可读、可随导入带进来，没有单独写入命令」。</li></ul></div>
+<div class="block b-done"><span class="tag">修复后的情况</span><p>六处里五处已经改掉，都在同一台测试实例上实跑验证过：</p><ul><li><b>01 导入几乎等于全坏</b> — 已修。合并键从单列 id 改成「知识库 + id」。今天实测：同一份包连导两次，两次都返回成功，库里仍然只有 1 条；此前必现的「找不到匹配的唯一约束」不再出现。</li><li><b>02 自检会说谎</b> — 已修。自检新增第一项「知识库存在性」，先确认库真的在，再往下探。实测故意写错 id：ok=false，错误就是「知识库不存在」。</li><li><b>03 读的时候不吭声</b> — 已修。凡是显式指定知识库的读命令，执行前先确认该库存在。实测指向不存在的库：ok=false，加一句「用 saa domains 查看可用知识库」，不再假装这个库是空的。</li><li><b>04 配额被说成网络故障</b> — 已修。库侧的配额拦截码被单独识别，翻译成人话，并明说重试无用（实测见测试场景 06）。</li><li><b>05 建库被断言误拦</b> — 已修（改代码，不是改文档）。<code>assertWritable()</code> 放行 <code>authenticated</code>，写权限交回 RLS 判定；配套 <code>0019_domain_create_permission.sql</code> 给还没有工作区的账号自动建区。实测账号令牌 <code>domain-add</code> 成功、退出码 0，数据层直连 <code>POST /rest/v1/domains</code> 返回 <code>201</code>。</li><li><b>06 组合只能读不能写</b> — <b>未修</b>。这要新增一条写命令，属于补功能不是修缺陷，留给下一版；现状在帮助和报告里都写明「组合可读、可随导入带进来，没有单独写入命令」。</li></ul></div>
 <div class="block"><span class="tag">一句话总结这六处</span><p>都不是「算错了」，是<b>「不知道自己在对谁说话」</b>：不知道自己指向的知识库不存在，不知道刚才那次失败其实是配额，不知道导入的键对不上表结构。AI 最怕的不是被拒绝，是被一个绿灯带着跑偏。</p></div>
 
 <div class="panel">
@@ -368,26 +374,11 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 
 <p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>已修并实测：导入的联合唯一键、自检的知识库存在性、读命令的空结果、配额错误的翻译、建库权限的误拦（CLI 放行账号令牌 + 迁移 0019 已在测试实例执行）。<br>仍未修：组合关系的写入命令（属功能补充，留待下一版）。<br>以上改动均在测试实例上实跑验证通过。</p>
-<figure class="shot"><img src="./pics/fix_s8a.jpg" alt="第8幕 导入 修复前后对比" loading="lazy"><figcaption>第⑧幕其一：导入为什么一直失败。左＝修复前，<code>saa import mini5.json --yes</code> 报 400/42P10（tags 的 ON CONFLICT 用了 <code>tags.id</code>，实际约束是 <code>(domain_id, id)</code>）、退出码 2；右＝修复后，合并键改为 <code>domain_id,id</code>，导入成功 <code>tags:1 · techniques:1</code>、退出码 0。</figcaption></figure>
-<figure class="shot"><img src="./pics/fix_s8b.jpg" alt="第8幕 指定域 修复前后对比" loading="lazy"><figcaption>第⑧幕其二：域写错时返回空列表。左＝修复前，<code>saa tags --domain kb_nonexist99</code> 返回空数组、退出码 0，看不出是自己写错了；右＝修复后，明确报「知识库不存在」、退出码 2。</figcaption></figure>
+<figure class="shot"><img src="./pics/fix_s8a.jpg" alt="测试场景 08 导入 修复前后对比" loading="lazy"><figcaption>测试场景 08其一：导入为什么一直失败。左＝修复前，<code>saa import mini5.json --yes</code> 报 400/42P10（tags 的 ON CONFLICT 用了 <code>tags.id</code>，实际约束是 <code>(domain_id, id)</code>）、退出码 2；右＝修复后，合并键改为 <code>domain_id,id</code>，导入成功 <code>tags:1 · techniques:1</code>、退出码 0。</figcaption></figure>
+<figure class="shot"><img src="./pics/fix_s8b.jpg" alt="测试场景 08 指定域 修复前后对比" loading="lazy"><figcaption>测试场景 08其二：域写错时返回空列表。左＝修复前，<code>saa tags --domain kb_nonexist99</code> 返回空数组、退出码 0，看不出是自己写错了；右＝修复后，明确报「知识库不存在」、退出码 2。</figcaption></figure>
 </section>
-<section class="step" id="s9">
-<div class="act">验收台账 · 总览</div>
-<h2>128 条用例，平铺成 11 个场景 Tag</h2>
-<p class="lead">这一幕只留总览。11 个场景 Tag 已经全部打平，放到顶部导航第二行，点哪个进哪个——每个 Tag 就是一个测试场景，下面只放这个场景自己的用例，按修复时间从晚到早排。红点数字是该场景待修的缺陷条数。</p>
-<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>报告给结论就行。　<span class="was"><b>实际：</b>结果先按「有问题 / 没问题」分两栏，又缩进一幕里靠折叠看，同一场景的成功与失败被拆开，还得先展开才知道里面是什么。</span>　<span class="now"><b>现在：</b>11 个场景 Tag 全部打平提到顶部，一眼看到哪些场景有红点、各修于哪天，点进去就是这个场景的全部用例。</span></div>
-<div class="kpi4"><div class="n"><b>128</b><span>用例总数</span></div><div class="g"><b>122</b><span>行为符合预期</span></div><div class="r"><b>6</b><span>不符合预期</span></div></div>
-<div class="idx"><button onclick="go('s10')">联合操作<span>25 条 · 23 过 2 没过 · 修复于 2026-12-20 13:49</span></button><button onclick="go('s11')">基础<span>6 条 · 5 过 1 没过 · 修复于 2026-12-20 13:49</span></button><button onclick="go('s12')">图片<span>7 条 · 5 过 2 没过 · 修复于 2026-12-20 01:35</span></button><button onclick="go('s13')">收尾<span>5 条 · 4 过 1 没过 · 无需修复 · 随建库修复解除</span></button><button onclick="go('s14')">场景标签<span>12 条 · 全绿 · 无需修复</span></button><button onclick="go('s15')">技巧<span>27 条 · 全绿 · 无需修复</span></button><button onclick="go('s16')">对战<span>18 条 · 全绿 · 无需修复</span></button><button onclick="go('s17')">历史改判<span>10 条 · 全绿 · 无需修复</span></button><button onclick="go('s18')">统计<span>6 条 · 全绿 · 无需修复</span></button><button onclick="go('s19')">边界<span>12 条 · 全绿 · 无需修复</span></button><button onclick="go('s20')">通过了但语义可疑<span>4 条 · 不计入 6 条缺陷 · 修复于 2026-12-20</span></button></div>
-<div class="panel" style="margin-top:18px">
-<h3>怎么读这些 Tag</h3>
-<p>「0 条待修」不等于「随便用」：22 条按设计拒绝的用例，拒的是危险或不合法的动作（删技巧不确认、改判给非法赢家、给不存在的库写数据），拒得对不对、提示能不能看懂，同样算验收项。</p>
-<p>「待修」也不等于全都要改代码：6 条里只有导入那一条是阻断级，其余是「话说错了」和「话没说」，改的是提示与退出码。修复时间以真实提交或本地修复版落地时刻为准；导入与配额翻译两处改在本地修复版脚本里，还没提交到仓库，按改码当天记。</p>
-</div>
-<p class="shot-none">本幕是结果台账，没有对应的修复前后截图：逐条证据在前八幕的对比图与 128 条明细里。</p>
-</section>
-
 <section class="step" id="s10">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 09 / 19</div>
 <h2>联合操作 <span class="badge b-no">2 条待修</span></h2>
 <p class="tn-meta"><span>25 条 · 23 过 2 没过</span><span class="tn-time">修复于 2026-12-20 13:49</span></p>
 <p class="tn-line">原来应该跨场景、跨对象连着操作也不出错；实际 25 条里有 2 条卡住（同包再导入、建库被客户端误拦）；现在导入合并键已修，建库走 2026-12-20 13:49 的提交放行。</p>
@@ -400,7 +391,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="lg-cmd">saa import exp_98324.json --yes</div>
 <p>现象：HTTP 400 / <code>42P10</code>「没有匹配 ON CONFLICT 的唯一约束」，退出码 2。任何带标签的导出包再导回来都必挂。</p>
 <p>根因：<code>cmdImport</code> 对 <code>tags</code> 表按 <code>on_conflict=id</code> 写，而该表主键是 <code>(domain_id, id)</code> 联合键。</p>
-<div class="st">状态：<span class="s-ok">已修复</span> · 修复后同一份包导入 <code>tags:1 · techniques:1</code>、退出码 0，对照见第⑧幕第一张图。</div>
+<div class="st">状态：<span class="s-ok">已修复</span> · 修复后同一份包导入 <code>tags:1 · techniques:1</code>、退出码 0，对照见测试场景 08第一张图。</div>
 </div>
 <div class="lg bad">
 <div class="lg-h">4. 建库被客户端断言误拦，请求根本没发出去 <span class="badge b-no">阻断</span></div>
@@ -429,7 +420,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </section>
 
 <section class="step" id="s11">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 10 / 19</div>
 <h2>基础 <span class="badge b-mid">1 条待修</span></h2>
 <p class="tn-meta"><span>6 条 · 5 过 1 没过</span><span class="tn-time">修复于 2026-12-20 13:49</span></p>
 <p class="tn-line">原来应该一次自检就把问题说清；实际 10 项探针只红了「写闭环」一行，整体看着没事；现在 10 项归一，退出码和结论一致。</p>
@@ -447,7 +438,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </section>
 
 <section class="step" id="s12">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 11 / 19</div>
 <h2>图片 <span class="badge b-mid">1 条待修</span></h2>
 <p class="tn-meta"><span>7 条 · 5 过 2 没过</span><span class="tn-time">修复于 2026-12-20 01:35</span></p>
 <p class="tn-line">原来应该配额拦截说人话；实际被翻译成 500 服务端错误；现在返回 23514 并给出可读原因，本轮按代码级对照验证。</p>
@@ -461,12 +452,12 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 saa image-upload cover.png --domain-cover</div>
 <p>现象：<code>Storage HTTP 500, code 23514</code>，退出码 2，技巧封面与知识库封面两次触发。</p>
 <p>根因：命中库侧 <code>app_storage_quota_guard</code> 触发器（新账号 24 小时内禁传图 + 套餐图片额度），是设计内的限制，却被当成服务端故障抛出来，只会诱发无意义重试。</p>
-<div class="st">状态：<span class="s-ok">已改为可读原因</span> · 测试账号 24 小时时间窗已过，无法现场复现，第⑥幕用的是代码级对照。</div>
+<div class="st">状态：<span class="s-ok">已改为可读原因</span> · 测试账号 24 小时时间窗已过，无法现场复现，测试场景 06用的是代码级对照。</div>
 </div>
 </section>
 
 <section class="step" id="s13">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 12 / 19</div>
 <h2>收尾 <span class="badge b-mid">1 条没过</span></h2>
 <p class="tn-meta"><span>5 条 · 4 过 1 没过</span><span class="tn-time none">无需修复 · 随建库修复解除</span></p>
 <p class="tn-line">原来应该收尾能把自己造的临时库删干净；实际那个库从没建成，删也删不到；这一条是连锁失败，不算独立缺陷，建库修好后自然消失。</p>
@@ -484,7 +475,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s14">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 13 / 19</div>
 <h2>场景标签 <span class="badge b-ok">0 条待修</span></h2>
 <p class="tn-meta"><span>12 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 12 条全过：增删改查、改维度与排序、重复 id 拒绝、删不存在的标签拒绝，拒得对、提示也读得懂。</p>
@@ -494,7 +485,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s15">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 14 / 19</div>
 <h2>技巧 <span class="badge b-ok">0 条待修</span></h2>
 <p class="tn-meta"><span>27 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 27 条全过：新增与绑定、检索筛选、改名归档、删除确认，该拒的都拒了。</p>
@@ -504,7 +495,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s16">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 15 / 19</div>
 <h2>对战 <span class="badge b-ok">0 条待修</span></h2>
 <p class="tn-meta"><span>18 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 18 条全过：各种抽签模式、投票记分、积分结算、非法输入拒绝、撤销避让。</p>
@@ -514,7 +505,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s17">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 16 / 19</div>
 <h2>历史改判 <span class="badge b-ok">0 条待修</span></h2>
 <p class="tn-meta"><span>10 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 10 条全过：改判与删除都要确认、非法赢家被拦、改判后积分与战史同步。</p>
@@ -524,7 +515,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s18">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 17 / 19</div>
 <h2>统计 <span class="badge b-ok">0 条待修</span></h2>
 <p class="tn-meta"><span>6 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 6 条全过：各场景对战量、积分榜三种排序、精确场景榜、按技巧查战史。</p>
@@ -534,7 +525,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s19">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 18 / 19</div>
 <h2>边界 <span class="badge b-ok">0 条待修</span></h2>
 <p class="tn-meta"><span>12 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 12 条全过：缺参数与非法值全被拒，超大 limit、超长名称、表情与中文标点都正常落地。</p>
@@ -544,16 +535,16 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s20">
-<div class="act">验收台账 · 场景 Tag</div>
+<div class="act">测试场景 19 / 19</div>
 <h2>通过了但语义可疑 <span class="badge b-mid">3 已修 · 1 未修</span></h2>
 <p class="tn-meta"><span>4 条 · 不计入 6 条缺陷</span><span class="tn-time">修复于 2026-12-20</span></p>
 <p class="tn-line">原来应该绿灯就代表真能用；实际有 4 处「通过了但说的是假话」，其中 3 处已堵（空库自检、读命令静默、假成功），1 处仍未修（组合关系只能读不能写、被引用的标签能直接删）。</p>
 <div class="panel" style="margin-top:0">
 
 <ul>
-<li><b>绿灯指向空库</b>：<code>check --domain kb_nonexist99</code> 修复前九项全绿、<code>ok:true</code>、退出码 0；已加「知识库存在性」探针，现在是 <code>ok:false</code>、退出码 1（第③幕）。</li>
-<li><b>读命令集体静默</b>：<code>tags</code>、<code>techniques</code>、<code>leaderboard</code>、<code>battles</code> 遇到不存在的库一律退出码 0 返回空列表，分不清「库是空的」和「库不存在」；已改为明确报错（第⑧幕第二张图）。</li>
-<li><b>最危险的那种成功</b>：<code>domain-edit --domain kb_nonexist99</code> 修复前返回 <code>updated:null</code> 却退出码 0；现在是「知识库不存在」、退出码 2（第⑤幕）。</li>
+<li><b>绿灯指向空库</b>：<code>check --domain kb_nonexist99</code> 修复前九项全绿、<code>ok:true</code>、退出码 0；已加「知识库存在性」探针，现在是 <code>ok:false</code>、退出码 1（测试场景 03）。</li>
+<li><b>读命令集体静默</b>：<code>tags</code>、<code>techniques</code>、<code>leaderboard</code>、<code>battles</code> 遇到不存在的库一律退出码 0 返回空列表，分不清「库是空的」和「库不存在」；已改为明确报错（测试场景 08第二张图）。</li>
+<li><b>最危险的那种成功</b>：<code>domain-edit --domain kb_nonexist99</code> 修复前返回 <code>updated:null</code> 却退出码 0；现在是「知识库不存在」、退出码 2（测试场景 05）。</li>
 <li><b>仍未修的两处语义缺口</b>：组合关系（<code>technique_parts</code>）只能随包导出、没有写入命令，AI 无法自己创建组合；被技巧引用的标签可以直接删除，随后留下悬空引用，读侧不报错、筛选不再命中。<span class="badge b-mid">未修·如实记录</span></li>
 </ul>
 </div>
