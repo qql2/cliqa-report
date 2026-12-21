@@ -89,6 +89,23 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 .kpi4 b{display:block;font-size:25px;line-height:1.2}
 .kpi4 span{font-size:12.5px;color:var(--tx2)}
 .kpi4 .g b{color:#3fb950}.kpi4 .r b{color:#f85149}.kpi4 .n b{color:#79c0ff}
+.tcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+.tcard>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--panel2)}
+.tcard>summary::-webkit-details-marker{display:none}
+.tcard>summary::after{content:'展开';margin-left:auto;font-size:12px;color:#79c0ff;border:1px solid #1f6feb55;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.tcard[open]>summary::after{content:'收起'}
+.tcard.hot>summary{background:#20161a}
+.tg-name{font-size:15px;font-weight:600;color:#f0f6fc}
+.tg-count{font-size:12.5px;color:var(--tx2)}
+.tg-time{font-size:12.5px;color:#79c0ff;background:#1f6feb1a;border:1px solid #1f6feb3d;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.tg-time.none{color:var(--tx2);background:transparent;border-color:var(--line)}
+.tg-body{padding:2px 13px 13px}
+.tg-body .lg{margin-bottom:10px}
+.tg-fail{font-size:12.5px;color:#f85149;font-weight:600;margin:12px 0 8px;letter-spacing:.3px}
+.tagbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 16px;font-size:13px;color:var(--tx2)}
+.tagbar button{font-size:12.5px;color:#c9d1d9;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+.tagbar button:active{background:#30363d}
+@media(max-width:560px){.tcard>summary{gap:6px 8px}.tg-name{flex:1 1 100%}.tg-count{margin-right:auto}.tcard>summary::after{margin-left:0}}
 </style>
 </head>
 <body>
@@ -113,7 +130,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">梗概</div>
 <h2>一个没用过这产品的人，能不能把它交给自己的 AI</h2>
 <p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序讲六件事。<br>最后两幕是追加的：把动作扩到 128 次，逐条摸「技巧和场景怎么增删改查、怎么绑、怎么组合、对战和历史怎么改」，又从里面翻出六处新的刺。</p>
-<p class="lead" style="font-size:14px">128 条的结果已按「有问题的 6 条 / 没问题的 122 条」分成两栏，见第⑨幕「验收台账」。</p>
+<p class="lead" style="font-size:14px">128 条的结果已按测试场景挂成 11 个 Tag，失败的默认摊开、全绿的折起，见第⑨幕「验收台账」。</p>
 
 <div class="kpi">
 <div><b>37</b><span>次真实操作</span></div>
@@ -298,7 +315,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-note"><span class="tag">这一层的好消息</span><p>技巧、标签、绑定、归档、对战、改判、删战重算、统计、导出，<b>这一整片是干净的</b>：100 个动作正常返回，22 个拒绝都是「本来就该拒绝」，拒绝信息还都说得清缺什么。</p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>128 条跑完后剩下的 6 个非预期失败，逐个追到根因才动手，追的过程又拆出第 ⑧ 幕那六处。修完之后，对受影响最重的三条做了<b>修复后回归</b>：</p><ul><li><b>导入</b>：同一份数据包连导两次，两次都成功，库里只有 1 条，没有重复。</li><li><b>自检</b>：故意把知识库 id 写错，第一项就判失败，ok=false。</li><li><b>读命令</b>：指向不存在的知识库，直接报「知识库不存在」，不再返回空列表。</li></ul><p>没有改到的正常路径（技巧 / 标签 / 绑定 / 对战 / 统计 / 导出）同步复跑，仍然全部通过——修的是「该失败时敢失败」，不是把能用的弄坏。</p></div>
 <p class="shot-none">本幕是测试方法本身（128 条用例矩阵），没有单一问题可做前后对照；被它挖出来的六处问题，对照图放在第⑧幕。</p>
-<p class="lead" style="font-size:14px">这 128 条的逐条结果，已按「有问题的 6 条 / 没问题的 122 条」分成两栏，见第⑨幕「验收台账」。</p>
+<p class="lead" style="font-size:14px">这 128 条的逐条结果，已按测试场景挂成 Tag（失败的摊开、全绿的折起，按修复时间排序），见第⑨幕「验收台账」。</p>
 </section>
 
 <section class="step" id="s8">
@@ -347,18 +364,26 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </section>
 <section class="step" id="s9">
 <div class="act">验收台账</div>
-<h2>128 条用例：哪些有问题，哪些没问题</h2>
-<p class="lead">上一幕讲的是怎么测的，这一幕讲测出来什么。同样的 128 条用例，按结果分成两栏——<b>有问题的 6 条</b>、<b>没问题的 122 条</b>。点上面的标签切换。</p>
-<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>报告只给结论就行。　<span class="was"><b>实际：</b>看不清哪条有问题、哪条没问题，也没法自己核。</span>　<span class="now"><b>现在：</b>128 条按结果分两栏，有问题的 6 条可逐条展开。</span></div>
+<h2>128 条用例：一个 Tag 就是一个测试场景</h2>
+<p class="lead">这一幕不再按「有问题 / 没问题」两栏切，而是按<b>测试场景</b>挂成 Tag——一个 Tag 就是一个场景，下面只放这个场景自己的用例。有失败的 4 个 Tag 默认摊开，6 个全绿的默认折起来，点标题就展开。Tag 按修复时间从晚到早排，每个 Tag 都标了它的修复时间，没有要修的直接写「无需修复」。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>报告只给结论就行。　<span class="was"><b>实际：</b>只按「有问题 / 没问题」分两栏，同一个场景的成功与失败被拆到两栏，看不出哪块动过刀、哪块一直干净。</span>　<span class="now"><b>现在：</b>10 个场景各自成 Tag，失败默认摊开、全绿折起，按修复时间排队，每个 Tag 标着修复时间。</span></div>
 
-<div class="tabs">
-<button id="t-bad" class="on-bad" onclick="tab('bad')">有问题的<b>6</b></button>
-<button id="t-ok" class="" onclick="tab('ok')">没问题的<b>122</b></button>
+<div class="kpi4">
+<div class="n"><b>128</b><span>用例总数</span></div>
+<div class="g"><b>122</b><span>行为符合预期</span></div>
+<div class="r"><b>6</b><span>不符合预期</span></div>
 </div>
+<p class="lead" style="font-size:14.5px">其中 <b>85 条来自六个场景的全绿组</b>，一条异常都没有；另六个场景共 43 条，失败的 6 条挂在自己场景的 Tag 里。</p>
 
-<div class="pane active" id="pane-bad">
-<p class="lead" style="font-size:14.5px">6 条里，真正需要改代码的是 4 条（导入的联合唯一键、写探针被自身断言拦下、配额错误的翻译、建库的客户端白名单与库侧授权）；1 条是连锁反应——库没建成，删也就删不到；1 条是功能缺口（组合关系没有写入命令）。另有 4 条虽然通过了，但语义上仍然可疑，一并列出。</p>
+<div class="tagbar"><span>默认只摊开有失败的 4 个 Tag，全绿的 6 个收着。</span><button onclick="tgAll(true)">全部展开</button><button onclick="tgAll(false)">全部收起</button></div>
 
+<details class="tcard hot" open>
+<summary><span class="tg-name">联合操作</span><span class="tg-count">25 条 · 23 过 2 没过</span><span class="badge b-no">2 条待修</span><span class="tg-time">修复于 2026-12-20 13:49</span></summary>
+<div class="tg-body">
+<div class="lg warn">
+<p>过：绑定/解绑、改名后按原 id 仍可筛、改名后重抽、T2 独立榜且不影响 T1 榜、删有对战记录的技巧被拒、归档后仍可按场景查、删标签（含被引用标签）、删标签后用量、知识库改名与改回、全量导出、导入不存在的文件被拒、新建库后列表。没过：同包再导入、<code>domain-add</code>（见下方第 1、4 条）。</p>
+</div>
+<p class="tg-fail">这个场景里没过的 2 条</p>
 <div class="lg bad">
 <div class="lg-h">1. 导入含标签的包必定失败 <span class="badge b-no">阻断</span></div>
 <div class="lg-cmd">saa import exp_98324.json --yes</div>
@@ -366,24 +391,6 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <p>根因：<code>cmdImport</code> 对 <code>tags</code> 表按 <code>on_conflict=id</code> 写，而该表主键是 <code>(domain_id, id)</code> 联合键。</p>
 <div class="st">状态：<span class="s-ok">已修复</span> · 修复后同一份包导入 <code>tags:1 · techniques:1</code>、退出码 0，对照见第⑧幕第一张图。</div>
 </div>
-
-<div class="lg bad">
-<div class="lg-h">2. 写自检只红一行，整体看着像没事 <span class="badge b-mid">误导</span></div>
-<div class="lg-cmd">saa check --write</div>
-<p>现象：10 项探针里只有「写闭环」<code>ok:false</code>，退出码 1，其余 9 项全绿。</p>
-<p>根因：旧版把 <code>authenticated</code> 一律当成「不能写」，写入探针在客户端就被自己的断言拦下，不是数据库拒绝；错误只落在单条子项上，容易被读成「基本正常」。</p>
-<div class="st">状态：<span class="s-ok">已修复</span> · 根因同第 4 条，随断言放行一并解除。修复后同一账号令牌跑 <code>saa check --write</code>：<code>ok:true</code>，含抽签取池、记分与 Elo 结算、记「比不出」、读回排行榜、清理临时域全部通过，退出码 0。</div>
-</div>
-
-<div class="lg bad">
-<div class="lg-h">3. 配额拦截被翻译成 500 服务端错误 <span class="badge b-mid">误导</span></div>
-<div class="lg-cmd">saa image-upload cover.png --technique '收下巴98324'
-saa image-upload cover.png --domain-cover</div>
-<p>现象：<code>Storage HTTP 500, code 23514</code>，退出码 2，技巧封面与知识库封面两次触发。</p>
-<p>根因：命中库侧 <code>app_storage_quota_guard</code> 触发器（新账号 24 小时内禁传图 + 套餐图片额度），是设计内的限制，却被当成服务端故障抛出来，只会诱发无意义重试。</p>
-<div class="st">状态：<span class="s-ok">已改为可读原因</span> · 测试账号 24 小时时间窗已过，无法现场复现，第⑥幕用的是代码级对照。</div>
-</div>
-
 <div class="lg bad">
 <div class="lg-h">4. 建库被客户端断言误拦，请求根本没发出去 <span class="badge b-no">阻断</span></div>
 <div class="lg-cmd">SAA_KEY=&lt;账号 access token&gt; saa domain-add --name 'QA第二库' --id qa2_98324</div>
@@ -408,7 +415,48 @@ saa image-upload cover.png --domain-cover</div>
 </div>
 <div class="st">状态：<span class="s-ok">已修复</span> · 版本 v2.0.1（commit <code>50335261</code> + 版本号提交）。两版跑同一条命令、同一个账号令牌，唯一变量是脚本版本。配套迁移 <code>0019_domain_create_permission.sql</code> 兜住「账号还没有工作区」的情况（<code>app_ensure_workspace()</code>），已在测试实例执行：<code>rpc app_ensure_workspace</code> 返回工作区 id、HTTP 200；不存在函数的对照请求返回 <code>PGRST202</code>、HTTP 404。</div>
 </div>
-
+</div>
+</details>
+<details class="tcard hot" open>
+<summary><span class="tg-name">基础</span><span class="tg-count">6 条 · 5 过 1 没过</span><span class="badge b-mid">1 条待修</span><span class="tg-time">修复于 2026-12-20 13:49</span></summary>
+<div class="tg-body">
+<div class="lg warn">
+<p>过：版本号、帮助总览、身份与密钥来源、连通性与表结构自检、深度自检。没过：<code>check --write</code>（见下方第 2 条）。</p>
+</div>
+<p class="tg-fail">这个场景里没过的 1 条</p>
+<div class="lg bad">
+<div class="lg-h">2. 写自检只红一行，整体看着像没事 <span class="badge b-mid">误导</span></div>
+<div class="lg-cmd">saa check --write</div>
+<p>现象：10 项探针里只有「写闭环」<code>ok:false</code>，退出码 1，其余 9 项全绿。</p>
+<p>根因：旧版把 <code>authenticated</code> 一律当成「不能写」，写入探针在客户端就被自己的断言拦下，不是数据库拒绝；错误只落在单条子项上，容易被读成「基本正常」。</p>
+<div class="st">状态：<span class="s-ok">已修复</span> · 根因同第 4 条，随断言放行一并解除。修复后同一账号令牌跑 <code>saa check --write</code>：<code>ok:true</code>，含抽签取池、记分与 Elo 结算、记「比不出」、读回排行榜、清理临时域全部通过，退出码 0。</div>
+</div>
+</div>
+</details>
+<details class="tcard hot" open>
+<summary><span class="tg-name">图片</span><span class="tg-count">7 条 · 5 过 2 没过</span><span class="badge b-mid">1 条待修</span><span class="tg-time">修复于 2026-12-20 01:35</span></summary>
+<div class="tg-body">
+<div class="lg warn">
+<p>过：查 <code>image_url</code>、解绑技巧图、知识库列表、清空知识库封面、超 5MB 图片被拒。没过：两次上传（见下方第 3 条，库侧配额）。</p>
+</div>
+<p class="tg-fail">这个场景里没过的 2 条</p>
+<div class="lg bad">
+<div class="lg-h">3. 配额拦截被翻译成 500 服务端错误 <span class="badge b-mid">误导</span></div>
+<div class="lg-cmd">saa image-upload cover.png --technique '收下巴98324'
+saa image-upload cover.png --domain-cover</div>
+<p>现象：<code>Storage HTTP 500, code 23514</code>，退出码 2，技巧封面与知识库封面两次触发。</p>
+<p>根因：命中库侧 <code>app_storage_quota_guard</code> 触发器（新账号 24 小时内禁传图 + 套餐图片额度），是设计内的限制，却被当成服务端故障抛出来，只会诱发无意义重试。</p>
+<div class="st">状态：<span class="s-ok">已改为可读原因</span> · 测试账号 24 小时时间窗已过，无法现场复现，第⑥幕用的是代码级对照。</div>
+</div>
+</div>
+</details>
+<details class="tcard" open>
+<summary><span class="tg-name">收尾</span><span class="tg-count">5 条 · 4 过 1 没过</span><span class="badge b-mid">1 条没过</span><span class="tg-time none">无需修复 · 随建库修复解除</span></summary>
+<div class="tg-body">
+<div class="lg warn">
+<p>过：清理主场景标签、清理表情标签、收尾总览、删库后列表。没过：<code>domain-delete qa2_98324</code>（连锁失败，见下方第 5 条）。</p>
+</div>
+<p class="tg-fail">这个场景里没过的 1 条</p>
 <div class="lg bad">
 <div class="lg-h">5. 删一个从未建成的库 <span class="badge b-mid">连锁失败</span></div>
 <div class="lg-cmd">saa domain-delete --domain qa2_98324 --yes</div>
@@ -416,9 +464,61 @@ saa image-upload cover.png --domain-cover</div>
 <p>根因：上一条 <code>domain-add</code> 已经 42501 被拒，库从未创建；这里报不存在是正确的，不是独立缺陷。</p>
 <div class="st">状态：<span class="s-ok">无需修</span> · 记录在此只为说明它不该算进缺陷数。</div>
 </div>
+</div>
+</details>
+<details class="tcard">
+<summary><span class="tg-name">场景标签</span><span class="tg-count">12 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
+<div class="tg-body">
+<div class="lg ok">
+<p>增、改、查、删；改维度与排序、改别名、改后复查；重复 id 拒绝、改/删不存在的标签拒绝（各退出码 2）。</p>
+</div>
+</div>
+</details>
+<details class="tcard">
+<summary><span class="tg-name">技巧</span><span class="tg-count">27 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
+<div class="tg-body">
+<div class="lg ok">
+<p>新增并绑 1/2/0 个场景、绑不存在的场景被拒；按关键词搜、按场景筛、按组合筛、<code>--limit</code> 截断与 <code>--limit 0</code>；按名称或 uuid 查详情；改内容、改绑定 1→3、改名、归档后默认列表不含它、<code>--all</code> 能看到、恢复在役；删除缺 <code>--yes</code> 被拦、带 <code>--yes</code> 生效、删后复查为空。</p>
+</div>
+</div>
+</details>
+<details class="tcard">
+<summary><span class="tg-name">对战</span><span class="tg-count">18 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
+<div class="tg-body">
+<div class="lg ok">
+<p>默认抽签、按场景抽、按组合抽、<code>recent</code> / <code>high</code> 两种模式、排除指定技巧、<code>--no-state</code> 不落状态；投票记两场对战、积分榜结算核对、战史列表；非法 winner、a/b 同一技巧、不存在的场景全部被拒；记「比不出」、避让清单、撤销避让后复查已撤。</p>
+</div>
+</div>
+</details>
+<details class="tcard">
+<summary><span class="tg-name">历史改判</span><span class="tg-count">10 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
+<div class="tg-body">
+<div class="lg ok">
+<p>改判前积分快照、缺 <code>--yes</code> 被拦、非法 winner 被拦、改判生效、改判后积分复核、战史里结果同步；删对战缺 <code>--yes</code> 被拦、带 <code>--yes</code> 触发重算、删战后积分复核、删不存在的对战被拒。</p>
+</div>
+</div>
+</details>
+<details class="tcard">
+<summary><span class="tg-name">统计</span><span class="tg-count">6 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
+<div class="tg-body">
+<div class="lg ok">
+<p>各场景对战量、积分榜默认排序、按胜率、按场次、精确场景榜、按技巧查战史。</p>
+</div>
+</div>
+</details>
+<details class="tcard">
+<summary><span class="tg-name">边界</span><span class="tg-count">12 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
+<div class="tg-body">
+<div class="lg ok">
+<p>缺 <code>--name</code>、缺 <code>--label</code>、缺 <code>--winner</code>、<code>--limit -3</code>、未知命令、非法域——全部按设计拒绝；<code>--limit 999</code> 超大、超长技巧名、表情符号标签、中文标点标签、显式指定域、导出到默认路径——全部正常落地。</p>
+</div>
+</div>
+</details>
+<details class="tcard">
+<summary><span class="tg-name">通过了但语义可疑</span><span class="tg-count">4 条 · 不计入上面 6 条</span><span class="badge b-mid">3 已修 · 1 未修</span><span class="tg-time">修复于 2026-12-20</span></summary>
+<div class="tg-body">
+<div class="panel" style="margin-top:0">
 
-<div class="panel" style="margin-top:22px">
-<h3>另有 4 条「通过了但语义可疑」</h3>
 <ul>
 <li><b>绿灯指向空库</b>：<code>check --domain kb_nonexist99</code> 修复前九项全绿、<code>ok:true</code>、退出码 0；已加「知识库存在性」探针，现在是 <code>ok:false</code>、退出码 1（第③幕）。</li>
 <li><b>读命令集体静默</b>：<code>tags</code>、<code>techniques</code>、<code>leaderboard</code>、<code>battles</code> 遇到不存在的库一律退出码 0 返回空列表，分不清「库是空的」和「库不存在」；已改为明确报错（第⑧幕第二张图）。</li>
@@ -427,75 +527,13 @@ saa image-upload cover.png --domain-cover</div>
 </ul>
 </div>
 </div>
+</details>
 
-<div class="pane" id="pane-ok">
-<p class="lead" style="font-size:14.5px">这一栏是「测了、没毛病」的部分，不是没测。122 条里 100 条正常返回、22 条按设计拒绝（该拒的都拒了、提示可读）。写进报告是为了让「没坏」也留痕：以后动 import、RLS、配额这几块时，它们就是现成的回归基线。</p>
-
-<div class="kpi4">
-<div class="n"><b>128</b><span>用例总数</span></div>
-<div class="g"><b>122</b><span>行为符合预期</span></div>
-<div class="r"><b>6</b><span>不符合预期</span></div>
-</div>
-
-<p class="lead" style="font-size:14.5px">其中 <b>85 条来自六个阶段的全绿组</b>，一条异常都没有：</p>
-
-<div class="lg ok">
-<div class="lg-h">场景标签 · 12 条全绿 <span class="badge b-ok">没问题</span></div>
-<p>增、改、查、删；改维度与排序、改别名、改后复查；重复 id 拒绝、改/删不存在的标签拒绝（各退出码 2）。</p>
-</div>
-
-<div class="lg ok">
-<div class="lg-h">技巧 · 27 条全绿 <span class="badge b-ok">没问题</span></div>
-<p>新增并绑 1/2/0 个场景、绑不存在的场景被拒；按关键词搜、按场景筛、按组合筛、<code>--limit</code> 截断与 <code>--limit 0</code>；按名称或 uuid 查详情；改内容、改绑定 1→3、改名、归档后默认列表不含它、<code>--all</code> 能看到、恢复在役；删除缺 <code>--yes</code> 被拦、带 <code>--yes</code> 生效、删后复查为空。</p>
-</div>
-
-<div class="lg ok">
-<div class="lg-h">对战 · 18 条全绿 <span class="badge b-ok">没问题</span></div>
-<p>默认抽签、按场景抽、按组合抽、<code>recent</code> / <code>high</code> 两种模式、排除指定技巧、<code>--no-state</code> 不落状态；投票记两场对战、积分榜结算核对、战史列表；非法 winner、a/b 同一技巧、不存在的场景全部被拒；记「比不出」、避让清单、撤销避让后复查已撤。</p>
-</div>
-
-<div class="lg ok">
-<div class="lg-h">历史改判 · 10 条全绿 <span class="badge b-ok">没问题</span></div>
-<p>改判前积分快照、缺 <code>--yes</code> 被拦、非法 winner 被拦、改判生效、改判后积分复核、战史里结果同步；删对战缺 <code>--yes</code> 被拦、带 <code>--yes</code> 触发重算、删战后积分复核、删不存在的对战被拒。</p>
-</div>
-
-<div class="lg ok">
-<div class="lg-h">统计 · 6 条全绿 <span class="badge b-ok">没问题</span></div>
-<p>各场景对战量、积分榜默认排序、按胜率、按场次、精确场景榜、按技巧查战史。</p>
-</div>
-
-<div class="lg ok">
-<div class="lg-h">边界 · 12 条全绿 <span class="badge b-ok">没问题</span></div>
-<p>缺 <code>--name</code>、缺 <code>--label</code>、缺 <code>--winner</code>、<code>--limit -3</code>、未知命令、非法域——全部按设计拒绝；<code>--limit 999</code> 超大、超长技巧名、表情符号标签、中文标点标签、显式指定域、导出到默认路径——全部正常落地。</p>
-</div>
-
-<p class="lead" style="font-size:14.5px;margin-top:22px">另外四个阶段是「大部分过、少数几条进了上面那一栏」：</p>
-
-<div class="lg warn">
-<div class="lg-h">基础 6 条 · 5 过 1 没过</div>
-<p>过：版本号、帮助总览、身份与密钥来源、连通性与表结构自检、深度自检。没过：<code>check --write</code>（见上栏第 2 条）。</p>
-</div>
-
-<div class="lg warn">
-<div class="lg-h">图片 7 条 · 5 过 2 没过</div>
-<p>过：查 <code>image_url</code>、解绑技巧图、知识库列表、清空知识库封面、超 5MB 图片被拒。没过：两次上传（见上栏第 3 条，库侧配额）。</p>
-</div>
-
-<div class="lg warn">
-<div class="lg-h">联合 25 条 · 23 过 2 没过</div>
-<p>过：绑定/解绑、改名后按原 id 仍可筛、改名后重抽、T2 独立榜且不影响 T1 榜、删有对战记录的技巧被拒、归档后仍可按场景查、删标签（含被引用标签）、删标签后用量、知识库改名与改回、全量导出、导入不存在的文件被拒、新建库后列表。没过：同包再导入、<code>domain-add</code>（见上栏第 1、4 条）。</p>
-</div>
-
-<div class="lg warn">
-<div class="lg-h">收尾 5 条 · 4 过 1 没过</div>
-<p>过：清理主场景标签、清理表情标签、收尾总览、删库后列表。没过：<code>domain-delete qa2_98324</code>（连锁失败，见上栏第 5 条）。</p>
-</div>
 
 <div class="panel" style="margin-top:18px">
-<h3>怎么读这两栏</h3>
-<p>「没问题」不等于「随便用」：22 条按设计拒绝的用例，拒的是危险或不合法的动作（删技巧不确认、改判给非法赢家、给不存在的库写数据），拒得对不对、提示能不能看懂，同样算验收项。</p>
-<p>「有问题」也不等于全都要改代码：6 条里只有导入那一条是阻断级，其余是「话说错了」和「话没说」，改的是提示与退出码。</p>
-</div>
+<h3>怎么读这些 Tag</h3>
+<p>「0 条待修」不等于「随便用」：22 条按设计拒绝的用例，拒的是危险或不合法的动作（删技巧不确认、改判给非法赢家、给不存在的库写数据），拒得对不对、提示能不能看懂，同样算验收项。</p>
+<p>「待修」也不等于全都要改代码：6 条里只有导入那一条是阻断级，其余是「话说错了」和「话没说」，改的是提示与退出码。修复时间以真实提交或本地修复版落地时刻为准；导入与配额翻译两处改在本地修复版脚本里，还没提交到仓库，按改码当天记。</p>
 </div>
 
 <p class="shot-none">本幕是结果台账，没有对应的修复前后截图：逐条证据在前八幕的对比图与 128 条明细里。</p>
@@ -504,7 +542,7 @@ saa image-upload cover.png --domain-cover</div>
 <script>
 function go(id){document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});document.getElementById('btn-'+id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
 
-function tab(k){var a=document.getElementById('pane-bad'),b=document.getElementById('pane-ok');var x=document.getElementById('t-bad'),y=document.getElementById('t-ok');if(k==='bad'){a.classList.add('active');b.classList.remove('active');x.className='on-bad';y.className='';}else{b.classList.add('active');a.classList.remove('active');y.className='on-ok';x.className='';}}
+function tgAll(v){document.querySelectorAll('#s9 .tcard').forEach(function(d){d.open=v})}
 </script>
 </body>
 </html>
