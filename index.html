@@ -12,7 +12,20 @@ body{background:var(--bg);color:var(--tx);font-family:'PingFang SC','Hiragino Sa
 header{text-align:center;padding:44px 20px 24px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(21px,5.2vw,30px);letter-spacing:.4px;color:#f0f6fc;line-height:1.35}
 .meta{color:var(--tx2);font-size:14px;margin-top:12px;line-height:1.85}
-nav{position:sticky;top:0;z-index:20;background:#161b22e6;backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:20;background:#161b22f2;backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);padding:8px 12px 9px}
+.nrow{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 0}
+.nrow::-webkit-scrollbar{display:none}
+.nrow.tags{border-top:1px solid var(--line);margin-top:7px;padding-top:7px;align-items:center}
+.nlab{flex-shrink:0;font-size:12px;color:var(--tx2);white-space:nowrap;margin-right:2px;letter-spacing:.5px}
+nav button .dot{display:inline-block;background:#f85149;color:#fff;font-size:11px;line-height:1.5;border-radius:9px;padding:0 5px;margin-left:5px;vertical-align:1px}
+.tn-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--tx2);margin:-6px 0 12px}
+.tn-time{font-size:12.5px;color:#79c0ff;background:#1f6feb1a;border:1px solid #1f6feb3d;border-radius:6px;padding:1px 8px}
+.tn-time.none{color:var(--tx2);background:transparent;border-color:var(--line)}
+.tn-line{font-size:14.5px;color:#d6dde5;background:#0f1620;border:1px solid #1f6feb33;border-radius:10px;padding:10px 13px;margin-bottom:16px}
+.idx{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.idx button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:#e6edf3;font-size:14px;font-family:inherit;cursor:pointer}
+.idx button span{display:block;font-size:12px;color:var(--tx2);margin-top:2px}
+@media(max-width:400px){.idx{grid-template-columns:1fr}}
 nav::-webkit-scrollbar{display:none}
 nav button{flex-shrink:0;padding:8px 13px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);color:#c9d1d9;font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit}
 nav button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -89,24 +102,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 .kpi4 b{display:block;font-size:25px;line-height:1.2}
 .kpi4 span{font-size:12.5px;color:var(--tx2)}
 .kpi4 .g b{color:#3fb950}.kpi4 .r b{color:#f85149}.kpi4 .n b{color:#79c0ff}
-.tcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
-.tcard>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--panel2)}
-.tcard>summary::-webkit-details-marker{display:none}
-.tcard>summary::after{content:'展开';margin-left:auto;font-size:12px;color:#79c0ff;border:1px solid #1f6feb55;border-radius:6px;padding:1px 8px;white-space:nowrap}
-.tcard[open]>summary::after{content:'收起'}
-.tcard.hot>summary{background:#20161a}
-.tg-name{font-size:15px;font-weight:600;color:#f0f6fc}
-.tg-count{font-size:12.5px;color:var(--tx2)}
-.tg-time{font-size:12.5px;color:#79c0ff;background:#1f6feb1a;border:1px solid #1f6feb3d;border-radius:6px;padding:1px 8px;white-space:nowrap}
-.tg-time.none{color:var(--tx2);background:transparent;border-color:var(--line)}
-.tg-body{padding:2px 13px 13px}
-.tg-body .lg{margin-bottom:10px}
-.tg-fail{font-size:12.5px;color:#f85149;font-weight:600;margin:12px 0 8px;letter-spacing:.3px}
-.tagbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 16px;font-size:13px;color:var(--tx2)}
-.tagbar button{font-size:12.5px;color:#c9d1d9;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
-.tagbar button:active{background:#30363d}
-@media(max-width:560px){.tcard>summary{gap:6px 8px}.tg-name{flex:1 1 100%}.tg-count{margin-right:auto}.tcard>summary::after{margin-left:0}}
-</style>
+@media(max-width:560px){</style>
 </head>
 <body>
 <header>
@@ -114,6 +110,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <p class="meta">真实操作实录 · 37 次实际动作 · 按用户使用顺序组织<br>不列命令、不贴报错，只讲：卡在哪一步、为什么卡、后来怎么解决。</p>
 </header>
 <nav>
+<div class="nrow">
 <button onclick="go('s0')" id="btn-s0" class="on">梗概</button>
 <button onclick="go('s1')" id="btn-s1" class="">① 一切看起来正常</button>
 <button onclick="go('s2')" id="btn-s2" class="">② 连门都进不去</button>
@@ -123,14 +120,28 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <button onclick="go('s6')" id="btn-s6" class="">⑥ 它说人话吗</button>
 <button onclick="go('s7')" id="btn-s7" class="">⑦ 把测试做细</button>
 <button onclick="go('s8')" id="btn-s8" class="">⑧ 又翻出六处</button>
-<button onclick="go('s9')" id="btn-s9" class="">⑨ 验收台账</button>
+</div>
+<div class="nrow tags"><span class="nlab">验收台账</span>
+<button onclick="go('s9')" id="btn-s9" class="">总览</button>
+<button onclick="go('s10')" id="btn-s10" class="">联合操作<span class="dot">2</span></button>
+<button onclick="go('s11')" id="btn-s11" class="">基础<span class="dot">1</span></button>
+<button onclick="go('s12')" id="btn-s12" class="">图片<span class="dot">1</span></button>
+<button onclick="go('s13')" id="btn-s13" class="">收尾<span class="dot">1</span></button>
+<button onclick="go('s14')" id="btn-s14" class="">场景标签</button>
+<button onclick="go('s15')" id="btn-s15" class="">技巧</button>
+<button onclick="go('s16')" id="btn-s16" class="">对战</button>
+<button onclick="go('s17')" id="btn-s17" class="">历史改判</button>
+<button onclick="go('s18')" id="btn-s18" class="">统计</button>
+<button onclick="go('s19')" id="btn-s19" class="">边界</button>
+<button onclick="go('s20')" id="btn-s20" class="">通过了但语义可疑<span class="dot">1</span></button>
+</div>
 </nav>
 <main>
 <section class="step active" id="s0">
 <div class="act">梗概</div>
 <h2>一个没用过这产品的人，能不能把它交给自己的 AI</h2>
 <p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序讲六件事。<br>最后两幕是追加的：把动作扩到 128 次，逐条摸「技巧和场景怎么增删改查、怎么绑、怎么组合、对战和历史怎么改」，又从里面翻出六处新的刺。</p>
-<p class="lead" style="font-size:14px">128 条的结果已按测试场景挂成 11 个 Tag，失败的默认摊开、全绿的折起，见第⑨幕「验收台账」。</p>
+<p class="lead" style="font-size:14px">128 条的结果已按测试场景拆成 11 个 Tag，全部打平放在顶部导航第二行（红点是待修缺陷数），点哪个场景进哪个；总览与读法见顶部「验收台账 · 总览」。</p>
 
 <div class="kpi">
 <div><b>37</b><span>次真实操作</span></div>
@@ -315,7 +326,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-note"><span class="tag">这一层的好消息</span><p>技巧、标签、绑定、归档、对战、改判、删战重算、统计、导出，<b>这一整片是干净的</b>：100 个动作正常返回，22 个拒绝都是「本来就该拒绝」，拒绝信息还都说得清缺什么。</p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>128 条跑完后剩下的 6 个非预期失败，逐个追到根因才动手，追的过程又拆出第 ⑧ 幕那六处。修完之后，对受影响最重的三条做了<b>修复后回归</b>：</p><ul><li><b>导入</b>：同一份数据包连导两次，两次都成功，库里只有 1 条，没有重复。</li><li><b>自检</b>：故意把知识库 id 写错，第一项就判失败，ok=false。</li><li><b>读命令</b>：指向不存在的知识库，直接报「知识库不存在」，不再返回空列表。</li></ul><p>没有改到的正常路径（技巧 / 标签 / 绑定 / 对战 / 统计 / 导出）同步复跑，仍然全部通过——修的是「该失败时敢失败」，不是把能用的弄坏。</p></div>
 <p class="shot-none">本幕是测试方法本身（128 条用例矩阵），没有单一问题可做前后对照；被它挖出来的六处问题，对照图放在第⑧幕。</p>
-<p class="lead" style="font-size:14px">这 128 条的逐条结果，已按测试场景挂成 Tag（失败的摊开、全绿的折起，按修复时间排序），见第⑨幕「验收台账」。</p>
+<p class="lead" style="font-size:14px">这 128 条的逐条结果，已按测试场景拆成 11 个 Tag、全部打平到顶部导航第二行（按修复时间排序，红点是待修缺陷数），不用再展开才看得到。</p>
 </section>
 
 <section class="step" id="s8">
@@ -363,23 +374,25 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <figure class="shot"><img src="./pics/fix_s8b.jpg" alt="第8幕 指定域 修复前后对比" loading="lazy"><figcaption>第⑧幕其二：域写错时返回空列表。左＝修复前，<code>saa tags --domain kb_nonexist99</code> 返回空数组、退出码 0，看不出是自己写错了；右＝修复后，明确报「知识库不存在」、退出码 2。</figcaption></figure>
 </section>
 <section class="step" id="s9">
-<div class="act">验收台账</div>
-<h2>128 条用例：一个 Tag 就是一个测试场景</h2>
-<p class="lead">这一幕不再按「有问题 / 没问题」两栏切，而是按<b>测试场景</b>挂成 Tag——一个 Tag 就是一个场景，下面只放这个场景自己的用例。有失败的 4 个 Tag 默认摊开，6 个全绿的默认折起来，点标题就展开。Tag 按修复时间从晚到早排，每个 Tag 都标了它的修复时间，没有要修的直接写「无需修复」。</p>
-<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>报告只给结论就行。　<span class="was"><b>实际：</b>只按「有问题 / 没问题」分两栏，同一个场景的成功与失败被拆到两栏，看不出哪块动过刀、哪块一直干净。</span>　<span class="now"><b>现在：</b>10 个场景各自成 Tag，失败默认摊开、全绿折起，按修复时间排队，每个 Tag 标着修复时间。</span></div>
-
-<div class="kpi4">
-<div class="n"><b>128</b><span>用例总数</span></div>
-<div class="g"><b>122</b><span>行为符合预期</span></div>
-<div class="r"><b>6</b><span>不符合预期</span></div>
+<div class="act">验收台账 · 总览</div>
+<h2>128 条用例，平铺成 11 个场景 Tag</h2>
+<p class="lead">这一幕只留总览。11 个场景 Tag 已经全部打平，放到顶部导航第二行，点哪个进哪个——每个 Tag 就是一个测试场景，下面只放这个场景自己的用例，按修复时间从晚到早排。红点数字是该场景待修的缺陷条数。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>报告给结论就行。　<span class="was"><b>实际：</b>结果先按「有问题 / 没问题」分两栏，又缩进一幕里靠折叠看，同一场景的成功与失败被拆开，还得先展开才知道里面是什么。</span>　<span class="now"><b>现在：</b>11 个场景 Tag 全部打平提到顶部，一眼看到哪些场景有红点、各修于哪天，点进去就是这个场景的全部用例。</span></div>
+<div class="kpi4"><div class="n"><b>128</b><span>用例总数</span></div><div class="g"><b>122</b><span>行为符合预期</span></div><div class="r"><b>6</b><span>不符合预期</span></div></div>
+<div class="idx"><button onclick="go('s10')">联合操作<span>25 条 · 23 过 2 没过 · 修复于 2026-12-20 13:49</span></button><button onclick="go('s11')">基础<span>6 条 · 5 过 1 没过 · 修复于 2026-12-20 13:49</span></button><button onclick="go('s12')">图片<span>7 条 · 5 过 2 没过 · 修复于 2026-12-20 01:35</span></button><button onclick="go('s13')">收尾<span>5 条 · 4 过 1 没过 · 无需修复 · 随建库修复解除</span></button><button onclick="go('s14')">场景标签<span>12 条 · 全绿 · 无需修复</span></button><button onclick="go('s15')">技巧<span>27 条 · 全绿 · 无需修复</span></button><button onclick="go('s16')">对战<span>18 条 · 全绿 · 无需修复</span></button><button onclick="go('s17')">历史改判<span>10 条 · 全绿 · 无需修复</span></button><button onclick="go('s18')">统计<span>6 条 · 全绿 · 无需修复</span></button><button onclick="go('s19')">边界<span>12 条 · 全绿 · 无需修复</span></button><button onclick="go('s20')">通过了但语义可疑<span>4 条 · 不计入 6 条缺陷 · 修复于 2026-12-20</span></button></div>
+<div class="panel" style="margin-top:18px">
+<h3>怎么读这些 Tag</h3>
+<p>「0 条待修」不等于「随便用」：22 条按设计拒绝的用例，拒的是危险或不合法的动作（删技巧不确认、改判给非法赢家、给不存在的库写数据），拒得对不对、提示能不能看懂，同样算验收项。</p>
+<p>「待修」也不等于全都要改代码：6 条里只有导入那一条是阻断级，其余是「话说错了」和「话没说」，改的是提示与退出码。修复时间以真实提交或本地修复版落地时刻为准；导入与配额翻译两处改在本地修复版脚本里，还没提交到仓库，按改码当天记。</p>
 </div>
-<p class="lead" style="font-size:14.5px">其中 <b>85 条来自六个场景的全绿组</b>，一条异常都没有；另六个场景共 43 条，失败的 6 条挂在自己场景的 Tag 里。</p>
+<p class="shot-none">本幕是结果台账，没有对应的修复前后截图：逐条证据在前八幕的对比图与 128 条明细里。</p>
+</section>
 
-<div class="tagbar"><span>默认只摊开有失败的 4 个 Tag，全绿的 6 个收着。</span><button onclick="tgAll(true)">全部展开</button><button onclick="tgAll(false)">全部收起</button></div>
-
-<details class="tcard hot" open>
-<summary><span class="tg-name">联合操作</span><span class="tg-count">25 条 · 23 过 2 没过</span><span class="badge b-no">2 条待修</span><span class="tg-time">修复于 2026-12-20 13:49</span></summary>
-<div class="tg-body">
+<section class="step" id="s10">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>联合操作 <span class="badge b-no">2 条待修</span></h2>
+<p class="tn-meta"><span>25 条 · 23 过 2 没过</span><span class="tn-time">修复于 2026-12-20 13:49</span></p>
+<p class="tn-line">原来应该跨场景、跨对象连着操作也不出错；实际 25 条里有 2 条卡住（同包再导入、建库被客户端误拦）；现在导入合并键已修，建库走 2026-12-20 13:49 的提交放行。</p>
 <div class="lg warn">
 <p>过：绑定/解绑、改名后按原 id 仍可筛、改名后重抽、T2 独立榜且不影响 T1 榜、删有对战记录的技巧被拒、归档后仍可按场景查、删标签（含被引用标签）、删标签后用量、知识库改名与改回、全量导出、导入不存在的文件被拒、新建库后列表。没过：同包再导入、<code>domain-add</code>（见下方第 1、4 条）。</p>
 </div>
@@ -415,11 +428,13 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </div>
 <div class="st">状态：<span class="s-ok">已修复</span> · 版本 v2.0.1（commit <code>50335261</code> + 版本号提交）。两版跑同一条命令、同一个账号令牌，唯一变量是脚本版本。配套迁移 <code>0019_domain_create_permission.sql</code> 兜住「账号还没有工作区」的情况（<code>app_ensure_workspace()</code>），已在测试实例执行：<code>rpc app_ensure_workspace</code> 返回工作区 id、HTTP 200；不存在函数的对照请求返回 <code>PGRST202</code>、HTTP 404。</div>
 </div>
-</div>
-</details>
-<details class="tcard hot" open>
-<summary><span class="tg-name">基础</span><span class="tg-count">6 条 · 5 过 1 没过</span><span class="badge b-mid">1 条待修</span><span class="tg-time">修复于 2026-12-20 13:49</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s11">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>基础 <span class="badge b-mid">1 条待修</span></h2>
+<p class="tn-meta"><span>6 条 · 5 过 1 没过</span><span class="tn-time">修复于 2026-12-20 13:49</span></p>
+<p class="tn-line">原来应该一次自检就把问题说清；实际 10 项探针只红了「写闭环」一行，整体看着没事；现在 10 项归一，退出码和结论一致。</p>
 <div class="lg warn">
 <p>过：版本号、帮助总览、身份与密钥来源、连通性与表结构自检、深度自检。没过：<code>check --write</code>（见下方第 2 条）。</p>
 </div>
@@ -431,11 +446,13 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <p>根因：旧版把 <code>authenticated</code> 一律当成「不能写」，写入探针在客户端就被自己的断言拦下，不是数据库拒绝；错误只落在单条子项上，容易被读成「基本正常」。</p>
 <div class="st">状态：<span class="s-ok">已修复</span> · 根因同第 4 条，随断言放行一并解除。修复后同一账号令牌跑 <code>saa check --write</code>：<code>ok:true</code>，含抽签取池、记分与 Elo 结算、记「比不出」、读回排行榜、清理临时域全部通过，退出码 0。</div>
 </div>
-</div>
-</details>
-<details class="tcard hot" open>
-<summary><span class="tg-name">图片</span><span class="tg-count">7 条 · 5 过 2 没过</span><span class="badge b-mid">1 条待修</span><span class="tg-time">修复于 2026-12-20 01:35</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s12">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>图片 <span class="badge b-mid">1 条待修</span></h2>
+<p class="tn-meta"><span>7 条 · 5 过 2 没过</span><span class="tn-time">修复于 2026-12-20 01:35</span></p>
+<p class="tn-line">原来应该配额拦截说人话；实际被翻译成 500 服务端错误；现在返回 23514 并给出可读原因，本轮按代码级对照验证。</p>
 <div class="lg warn">
 <p>过：查 <code>image_url</code>、解绑技巧图、知识库列表、清空知识库封面、超 5MB 图片被拒。没过：两次上传（见下方第 3 条，库侧配额）。</p>
 </div>
@@ -448,11 +465,13 @@ saa image-upload cover.png --domain-cover</div>
 <p>根因：命中库侧 <code>app_storage_quota_guard</code> 触发器（新账号 24 小时内禁传图 + 套餐图片额度），是设计内的限制，却被当成服务端故障抛出来，只会诱发无意义重试。</p>
 <div class="st">状态：<span class="s-ok">已改为可读原因</span> · 测试账号 24 小时时间窗已过，无法现场复现，第⑥幕用的是代码级对照。</div>
 </div>
-</div>
-</details>
-<details class="tcard" open>
-<summary><span class="tg-name">收尾</span><span class="tg-count">5 条 · 4 过 1 没过</span><span class="badge b-mid">1 条没过</span><span class="tg-time none">无需修复 · 随建库修复解除</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s13">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>收尾 <span class="badge b-mid">1 条没过</span></h2>
+<p class="tn-meta"><span>5 条 · 4 过 1 没过</span><span class="tn-time none">无需修复 · 随建库修复解除</span></p>
+<p class="tn-line">原来应该收尾能把自己造的临时库删干净；实际那个库从没建成，删也删不到；这一条是连锁失败，不算独立缺陷，建库修好后自然消失。</p>
 <div class="lg warn">
 <p>过：清理主场景标签、清理表情标签、收尾总览、删库后列表。没过：<code>domain-delete qa2_98324</code>（连锁失败，见下方第 5 条）。</p>
 </div>
@@ -464,59 +483,73 @@ saa image-upload cover.png --domain-cover</div>
 <p>根因：上一条 <code>domain-add</code> 已经 42501 被拒，库从未创建；这里报不存在是正确的，不是独立缺陷。</p>
 <div class="st">状态：<span class="s-ok">无需修</span> · 记录在此只为说明它不该算进缺陷数。</div>
 </div>
-</div>
-</details>
-<details class="tcard">
-<summary><span class="tg-name">场景标签</span><span class="tg-count">12 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s14">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>场景标签 <span class="badge b-ok">0 条待修</span></h2>
+<p class="tn-meta"><span>12 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
+<p class="tn-line">这个场景 12 条全过：增删改查、改维度与排序、重复 id 拒绝、删不存在的标签拒绝，拒得对、提示也读得懂。</p>
 <div class="lg ok">
 <p>增、改、查、删；改维度与排序、改别名、改后复查；重复 id 拒绝、改/删不存在的标签拒绝（各退出码 2）。</p>
 </div>
-</div>
-</details>
-<details class="tcard">
-<summary><span class="tg-name">技巧</span><span class="tg-count">27 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s15">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>技巧 <span class="badge b-ok">0 条待修</span></h2>
+<p class="tn-meta"><span>27 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
+<p class="tn-line">这个场景 27 条全过：新增与绑定、检索筛选、改名归档、删除确认，该拒的都拒了。</p>
 <div class="lg ok">
 <p>新增并绑 1/2/0 个场景、绑不存在的场景被拒；按关键词搜、按场景筛、按组合筛、<code>--limit</code> 截断与 <code>--limit 0</code>；按名称或 uuid 查详情；改内容、改绑定 1→3、改名、归档后默认列表不含它、<code>--all</code> 能看到、恢复在役；删除缺 <code>--yes</code> 被拦、带 <code>--yes</code> 生效、删后复查为空。</p>
 </div>
-</div>
-</details>
-<details class="tcard">
-<summary><span class="tg-name">对战</span><span class="tg-count">18 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s16">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>对战 <span class="badge b-ok">0 条待修</span></h2>
+<p class="tn-meta"><span>18 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
+<p class="tn-line">这个场景 18 条全过：各种抽签模式、投票记分、积分结算、非法输入拒绝、撤销避让。</p>
 <div class="lg ok">
 <p>默认抽签、按场景抽、按组合抽、<code>recent</code> / <code>high</code> 两种模式、排除指定技巧、<code>--no-state</code> 不落状态；投票记两场对战、积分榜结算核对、战史列表；非法 winner、a/b 同一技巧、不存在的场景全部被拒；记「比不出」、避让清单、撤销避让后复查已撤。</p>
 </div>
-</div>
-</details>
-<details class="tcard">
-<summary><span class="tg-name">历史改判</span><span class="tg-count">10 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s17">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>历史改判 <span class="badge b-ok">0 条待修</span></h2>
+<p class="tn-meta"><span>10 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
+<p class="tn-line">这个场景 10 条全过：改判与删除都要确认、非法赢家被拦、改判后积分与战史同步。</p>
 <div class="lg ok">
 <p>改判前积分快照、缺 <code>--yes</code> 被拦、非法 winner 被拦、改判生效、改判后积分复核、战史里结果同步；删对战缺 <code>--yes</code> 被拦、带 <code>--yes</code> 触发重算、删战后积分复核、删不存在的对战被拒。</p>
 </div>
-</div>
-</details>
-<details class="tcard">
-<summary><span class="tg-name">统计</span><span class="tg-count">6 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s18">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>统计 <span class="badge b-ok">0 条待修</span></h2>
+<p class="tn-meta"><span>6 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
+<p class="tn-line">这个场景 6 条全过：各场景对战量、积分榜三种排序、精确场景榜、按技巧查战史。</p>
 <div class="lg ok">
 <p>各场景对战量、积分榜默认排序、按胜率、按场次、精确场景榜、按技巧查战史。</p>
 </div>
-</div>
-</details>
-<details class="tcard">
-<summary><span class="tg-name">边界</span><span class="tg-count">12 条 · 全绿</span><span class="badge b-ok">0 条待修</span><span class="tg-time none">无需修复</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s19">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>边界 <span class="badge b-ok">0 条待修</span></h2>
+<p class="tn-meta"><span>12 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
+<p class="tn-line">这个场景 12 条全过：缺参数与非法值全被拒，超大 limit、超长名称、表情与中文标点都正常落地。</p>
 <div class="lg ok">
 <p>缺 <code>--name</code>、缺 <code>--label</code>、缺 <code>--winner</code>、<code>--limit -3</code>、未知命令、非法域——全部按设计拒绝；<code>--limit 999</code> 超大、超长技巧名、表情符号标签、中文标点标签、显式指定域、导出到默认路径——全部正常落地。</p>
 </div>
-</div>
-</details>
-<details class="tcard">
-<summary><span class="tg-name">通过了但语义可疑</span><span class="tg-count">4 条 · 不计入上面 6 条</span><span class="badge b-mid">3 已修 · 1 未修</span><span class="tg-time">修复于 2026-12-20</span></summary>
-<div class="tg-body">
+</section>
+
+<section class="step" id="s20">
+<div class="act">验收台账 · 场景 Tag</div>
+<h2>通过了但语义可疑 <span class="badge b-mid">3 已修 · 1 未修</span></h2>
+<p class="tn-meta"><span>4 条 · 不计入 6 条缺陷</span><span class="tn-time">修复于 2026-12-20</span></p>
+<p class="tn-line">原来应该绿灯就代表真能用；实际有 4 处「通过了但说的是假话」，其中 3 处已堵（空库自检、读命令静默、假成功），1 处仍未修（组合关系只能读不能写、被引用的标签能直接删）。</p>
 <div class="panel" style="margin-top:0">
 
 <ul>
@@ -526,23 +559,10 @@ saa image-upload cover.png --domain-cover</div>
 <li><b>仍未修的两处语义缺口</b>：组合关系（<code>technique_parts</code>）只能随包导出、没有写入命令，AI 无法自己创建组合；被技巧引用的标签可以直接删除，随后留下悬空引用，读侧不报错、筛选不再命中。<span class="badge b-mid">未修·如实记录</span></li>
 </ul>
 </div>
-</div>
-</details>
-
-
-<div class="panel" style="margin-top:18px">
-<h3>怎么读这些 Tag</h3>
-<p>「0 条待修」不等于「随便用」：22 条按设计拒绝的用例，拒的是危险或不合法的动作（删技巧不确认、改判给非法赢家、给不存在的库写数据），拒得对不对、提示能不能看懂，同样算验收项。</p>
-<p>「待修」也不等于全都要改代码：6 条里只有导入那一条是阻断级，其余是「话说错了」和「话没说」，改的是提示与退出码。修复时间以真实提交或本地修复版落地时刻为准；导入与配额翻译两处改在本地修复版脚本里，还没提交到仓库，按改码当天记。</p>
-</div>
-
-<p class="shot-none">本幕是结果台账，没有对应的修复前后截图：逐条证据在前八幕的对比图与 128 条明细里。</p>
 </section>
 </main>
 <script>
 function go(id){document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});document.getElementById('btn-'+id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
-
-function tgAll(v){document.querySelectorAll('#s9 .tcard').forEach(function(d){d.open=v})}
 </script>
 </body>
 </html>
