@@ -40,7 +40,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 .panel h3{font-size:15.5px;color:#f0f6fc;margin-bottom:8px;font-weight:600}
 .panel p,.panel li{font-size:14.5px;color:#c9d1d9}
 .panel ul{padding-left:18px} .panel li{margin:5px 0}
-.quote{background:#0f1620;border:1px solid #1f6feb40;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#a8c7f0;margin-bottom:16px}
+.verdict{background:#0f1620;border:1px solid #1f6feb40;border-left:3px solid #1f6feb;border-radius:10px;padding:12px 15px;margin:0 0 18px;font-size:14px;line-height:1.85;color:#c9d1d9}.verdict .vt{display:block;font-size:12px;color:#a5d6ff;letter-spacing:.04em;margin-bottom:5px}.verdict b{color:#f0f6fc}.verdict .was{color:#ffa198}.verdict .now{color:#7ee2a8}.quote{background:#0f1620;border:1px solid #1f6feb40;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#a8c7f0;margin-bottom:16px}
 .quote b{color:#79c0ff}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 @media(max-width:620px){.ba{grid-template-columns:1fr}}
@@ -144,6 +144,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">第 ① 幕</div>
 <h2>一切看起来都正常，但问题已经埋好了</h2>
 <p class="lead">用户打开站点、注册、登录，在顶栏「更多」里看到「交给你的 AI」。点一下，一段一千六百多字的接管指令进了剪贴板，粘到自己的 AI 里，AI 回了一句「我明白了」。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>把那段接管指令复制给自己的 AI，就能直接开始用。　<span class="was"><b>实际：</b>指令里没写清「动手前要先准备什么」，AI 一上手就卡在配置上，用户却以为已经完事了。</span>　<span class="now"><b>现在：</b>指令改成按当前账户现场生成——库名、库 id、标签清单、接口地址、登录邮箱全部现算，读不到的就直接写「未配置」，不再留白。</span></div>
 
 <div class="block b-note"><span class="tag">这一步的结果</span><p>没有报错，流程顺畅。用户的心理预期是：<b>复制粘贴 = 完事了</b>。</p></div>
 
@@ -160,6 +161,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">第 ② 幕</div>
 <h2>AI 第一次连上，就被挡在门外</h2>
 <p class="lead">AI 按用户给的那把账号令牌填了进去，跑第一次连接自检，直接失败——网关不认这把钥匙。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>拿账号令牌就能连上。　<span class="was"><b>实际：</b>网关还认另一把公开钥匙，只给账号令牌，连门都进不去。</span>　<span class="now"><b>现在：</b>自检第一屏就把两把钥匙的身份、来源和各自能做什么报出来，不用先去读文档。</span></div>
 
 <div class="block b-what"><span class="tag">用户看到的现象</span><p>「密钥无效」。刚刚才从网站上复制的令牌，转头就被说不认。这里最容易得出的错误结论是：<b>这产品是坏的。</b></p></div>
 
@@ -178,6 +180,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">第 ③ 幕</div>
 <h2>自检全绿了，第一次写还是被拦下来</h2>
 <p class="lead">十项自检都过了，AI 以为已经就绪，去建一个知识库——被拦下。理由只有一句：你这把钥匙的身份是「普通账号」，不是「管理员」，写操作不会生效。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>自己的知识库，自己当然能写。　<span class="was"><b>实际：</b>命令行工具只认管理员钥匙，把账号令牌一起挡在门外，请求根本没发出去——报错却像是数据库不让写。</span>　<span class="now"><b>现在：</b>改成认账号令牌，现在能写自己工作区里的库。</span></div>
 
 <div class="block b-what"><span class="tag">用户看到的现象</span><p>检查全过、数据能读，唯独一写就停。感觉像是产品在「读」上开了绿灯，在「写」上偷偷关了门。</p></div>
 
@@ -199,6 +202,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">第 ④ 幕</div>
 <h2>「那把检查关掉不就行了」——关掉之后，第二道门才是真问题</h2>
 <p class="lead">绕过 CLI 的前置检查，直接把请求打到数据库。请求发出去了，数据库也拒绝了——但这次不是「你不该写」，是「库里的授权没铺到你这把钥匙上」。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>关掉前端那道检查，请求就能直达数据库。　<span class="was"><b>实际：</b>库里也没给账号铺上写授权，照样被拒。所以真正的修法不是关检查，是把授权补齐。</span>　<span class="now"><b>现在：</b>授权补齐后同一条请求返回 <b>201</b>，新建的库自动落在自己的账户下。</span></div>
 
 <div class="block b-what"><span class="tag">用户看到的现象</span><p><code>POST /rest/v1/domains</code> 返回 <code>403</code> / <code>42501</code>「permission denied for table domains」，换了个绕法，错误变成了更难懂的那种。</p></div>
 
@@ -222,6 +226,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">第 ⑤ 幕</div>
 <h2>最危险的不是报错，是「什么都没改，却告诉你成功了」</h2>
 <p class="lead">用户想给一个知识库改名，但那个库名根本不存在。旧版本返回了一个空结果，退出码 0——在脚本和 AI 眼里，这就是成功。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>改一个不存在的知识库，应该明确报错。　<span class="was"><b>实际：</b>返回了一个空结果、退出码 0——在脚本和 AI 眼里，这就是成功。</span>　<span class="now"><b>现在：</b>现在明确说「知识库不存在」，退出码 2。</span></div>
 
 <div class="block b-what"><span class="tag">用户看到的现象</span><p>「改好了。」然后用户去刷新页面，发现那个库还是原来的名字。再查一遍，还是「成功」。</p></div>
 
@@ -245,6 +250,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">第 ⑥ 幕</div>
 <h2>出问题的时候，它说的是人话吗</h2>
 <p class="lead">最后专门试了各种「用户瞎搞」：少填参数、地址写错、忘了给钥匙、删一个不存在的东西。看它回的是下一步动作，还是一段英文堆栈。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>出错时至少说清「接下来怎么办」。　<span class="was"><b>实际：</b>配额限制被翻译成服务端错误，用户只会反复重试。</span>　<span class="now"><b>现在：</b>现在直接说「图片暂不可上传：额度或 24 小时时间窗限制，重试无用」。</span></div>
 
 <div class="panel">
 <h3>四种瞎搞的结果</h3>
@@ -266,6 +272,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">第 ⑦ 幕</div>
 <h2>把测试做细：不是「能不能用」，是「每一寸都摸一遍」</h2>
 <p class="lead">前面六幕只回答了陌生人能不能走通。真正决定这东西能不能交给别人，是日常那几十个动作会不会在某个角落骗人。于是把测试扩到 <b>128 个动作</b>，按「技巧和场景怎么增删改查、技巧怎么绑到场景、组合怎么走、对战和历史怎么改」逐条过。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>验「陌生人能不能走通」就够了。　<span class="was"><b>实际：</b>日常那几十个动作没被覆盖，角落里的骗人行为根本看不出来。</span>　<span class="now"><b>现在：</b>扩到 128 条逐条过：122 条正常，6 条有问题，逐个追到根因。</span></div>
 
 <div class="kpi">
 <div><b>128</b><span>次真实动作</span></div>
@@ -298,6 +305,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">第 ⑧ 幕</div>
 <h2>再往下挖，翻出六处刺</h2>
 <p class="lead">通过率高不等于没问题。剩下 6 个非预期失败，追问根因之后，发现其中三个是「会让人做错决定」的那种，比报错更麻烦。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>通过率高就等于没问题。　<span class="was"><b>实际：</b>剩下 6 条里有 4 条会让人做错决定，比直接报错更麻烦。</span>　<span class="now"><b>现在：</b>4 条改了代码，1 条确认是连锁反应不用修，1 条是功能缺口，逐条写明状态。</span></div>
 
 <div class="panel">
 <h3>六处，按危险程度排</h3>
@@ -341,6 +349,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="act">验收台账</div>
 <h2>128 条用例：哪些有问题，哪些没问题</h2>
 <p class="lead">上一幕讲的是怎么测的，这一幕讲测出来什么。同样的 128 条用例，按结果分成两栏——<b>有问题的 6 条</b>、<b>没问题的 122 条</b>。点上面的标签切换。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><b>原来应该：</b>报告只给结论就行。　<span class="was"><b>实际：</b>看不清哪条有问题、哪条没问题，也没法自己核。</span>　<span class="now"><b>现在：</b>128 条按结果分两栏，有问题的 6 条可逐条展开。</span></div>
 
 <div class="tabs">
 <button id="t-bad" class="on-bad" onclick="tab('bad')">有问题的<b>6</b></button>
