@@ -15,17 +15,16 @@ h1{font-size:clamp(21px,5.2vw,30px);letter-spacing:.4px;color:#f0f6fc;line-heigh
 nav{position:sticky;top:0;z-index:20;background:#161b22f2;backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);padding:8px 12px 9px}
 .nrow{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 0}
 .nrow::-webkit-scrollbar{display:none}
-.nrow.tags{border-top:1px solid var(--line);margin-top:7px;padding-top:7px;align-items:center}
-.nlab{flex-shrink:0;font-size:12px;color:var(--tx2);white-space:nowrap;margin-right:2px;letter-spacing:.5px}
+.ndiv{flex-shrink:0;width:1px;height:20px;background:#30363d;margin:0 4px;align-self:center}
 nav button .dot{display:inline-block;background:#f85149;color:#fff;font-size:11px;line-height:1.5;border-radius:9px;padding:0 5px;margin-left:5px;vertical-align:1px}
 .tn-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--tx2);margin:-6px 0 12px}
 .tn-time{font-size:12.5px;color:#79c0ff;background:#1f6feb1a;border:1px solid #1f6feb3d;border-radius:6px;padding:1px 8px}
 .tn-time.none{color:var(--tx2);background:transparent;border-color:var(--line)}
 .tn-line{font-size:14.5px;color:#d6dde5;background:#0f1620;border:1px solid #1f6feb33;border-radius:10px;padding:10px 13px;margin-bottom:16px}
-.idx{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.idx{display:grid;grid-template-columns:1fr;gap:8px}
 .idx button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:#e6edf3;font-size:14px;font-family:inherit;cursor:pointer}
 .idx button span{display:block;font-size:12px;color:var(--tx2);margin-top:2px}
-@media(max-width:400px){.idx{grid-template-columns:1fr}}
+
 nav::-webkit-scrollbar{display:none}
 nav button{flex-shrink:0;padding:8px 13px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);color:#c9d1d9;font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit}
 nav button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -120,9 +119,8 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <button onclick="go('s6')" id="btn-s6" class="">⑥ 它说人话吗</button>
 <button onclick="go('s7')" id="btn-s7" class="">⑦ 把测试做细</button>
 <button onclick="go('s8')" id="btn-s8" class="">⑧ 又翻出六处</button>
-</div>
-<div class="nrow tags"><span class="nlab">验收台账</span>
-<button onclick="go('s9')" id="btn-s9" class="">总览</button>
+<span class="ndiv"></span>
+<button onclick="go('s9')" id="btn-s9" class="">台账总览</button>
 <button onclick="go('s10')" id="btn-s10" class="">联合操作<span class="dot">2</span></button>
 <button onclick="go('s11')" id="btn-s11" class="">基础<span class="dot">1</span></button>
 <button onclick="go('s12')" id="btn-s12" class="">图片<span class="dot">1</span></button>
