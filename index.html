@@ -140,14 +140,22 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <button onclick="go('s18')" id="btn-s18" class=""><i class="no">17</i>统计</button>
 <button onclick="go('s19')" id="btn-s19" class=""><i class="no">18</i>边界</button>
 <button onclick="go('s20')" id="btn-s20" class=""><i class="no">19</i>语义可疑<span class="dot">1</span></button>
+<div class="ndiv"></div>
+<button onclick="go('s21')" id="btn-s21" class=""><i class="no">20</i>线上注册<span class="dot">1</span></button>
+<button onclick="go('s22')" id="btn-s22" class=""><i class="no">21</i>线上登录<span class="dot">1</span></button>
+<button onclick="go('s23')" id="btn-s23" class=""><i class="no">22</i>忘记密码</button>
+<button onclick="go('s24')" id="btn-s24" class=""><i class="no">23</i>兑换</button>
+<button onclick="go('s25')" id="btn-s25" class=""><i class="no">24</i>付费入口</button>
+<button onclick="go('s26')" id="btn-s26" class=""><i class="no">25</i>路由守卫</button>
 </div>
 </nav>
 <main>
 <section class="step active" id="s0">
 <div class="act">报告概览</div>
 <h2>一个没用过这产品的人，能不能把它交给自己的 AI</h2>
-<p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序，一共 19 个测试场景。<br>最后 11 个场景是追加的：把动作扩到 128 次，逐条摸「技巧和场景怎么增删改查、怎么绑、怎么组合、对战和历史怎么改」，又从里面翻出六处新的刺。</p>
-<p class="lead" style="font-size:14px">128 条的结果按 11 个测试场景拆开，和前面 8 个现场场景一起平铺在顶部一行（红点是真正还没修的条数，现在只剩测试场景 19 那 1 条），点哪个进哪个，全部统一叫「测试场景」。</p>
+<p class="lead">我们把这件事按陌生人第一次使用的顺序走了一遍，一共 37 次真实动作。下面按他实际遇到的顺序，一共 25 个测试场景。<br>最后 11 个场景是追加的：把动作扩到 128 次，逐条摸「技巧和场景怎么增删改查、怎么绑、怎么组合、对战和历史怎么改」，又从里面翻出六处新的刺。</p>
+<p class="lead" style="font-size:14px">2026-12-23 又补了一轮线上走查：拿真实邮箱和真实请求直接打线上站点，26 条用例拆成 6 个测试场景（20–25），其中 2 条没过、4 个场景全绿，两条没过的都是「话说得不对」而不是「功能不能用」。</p>
+<p class="lead" style="font-size:14px">128 条的结果按 11 个测试场景拆开，和前面 8 个现场场景一起平铺在顶部一行（红点是真正还没修的条数，现在是测试场景 19、20、21 各 1 条），点哪个进哪个，全部统一叫「测试场景」。</p>
 
 <div class="kpi">
 <div><b>37</b><span>次真实操作</span></div>
@@ -158,7 +166,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>把产品交给自己的 AI，照文档配好就能读写。　<span class="was"><i class="no">02</i><b>实际</b>读的路通了，写卡在「你给 AI 的那把钥匙是什么身份」上；这一层还被误判成「共享实例本来就该拒」，其实是客户端拦人加库侧授权没铺全。　<span class="now"><i class="no">03</i><b>现在</b>认账号令牌、授权补齐，登录用户在自己工作区里能建库、能写入，原来卡住的 19 次连带失败一起消失。</span></div>
 
 <div class="panel">
-<h3>19 个测试场景的路线</h3>
+<h3>25 个测试场景的路线</h3>
 <ul>
 <li><b>01 一切看起来正常</b> — 复制、粘贴，AI 说「我明白了」。问题在这一步被埋下。</li>
 <li><b>02 连门都进不去</b> — AI 第一次连，就被网关挡回。原因是要两把钥匙，用户只给了一把。</li>
@@ -166,6 +174,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <li><b>04 想绕，绕不过</b> — 把检查关掉硬写，数据库那边授权没铺全，照样 42501。</li>
 <li><b>05 最危险的那种"成功"</b> — 什么都没改，却告诉用户改成功了。这是唯一被真正修掉的产品缺陷。</li>
 <li><b>06 它说人话吗</b> — 出错时是给下一步动作，还是甩一段英文堆栈。</li>
+<li><b>20–25 线上走查</b> — 2026-12-23 直接打线上站，按陌生人顺序走注册、登录、忘记密码、兑换、付费入口、路由守卫，一共 26 次真实请求。</li>
 </ul>
 </div>
 
@@ -174,12 +183,12 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <h3>这 19 个场景怎么读</h3>
 <p><b>01–08</b> 是陌生人第一次使用的现场：每一步都是真实操作、真实报错，能对照的都给了修复前后。</p>
 <p><b>09–19</b> 是 128 条用例按测试场景拆开的结果：122 条行为符合预期，6 条不符合预期。这 6 条已全部处置：5 条改码修好，1 条是建库失败的连锁反应、无需单独修——所以测试场景 09–12 目前没有遗留缺陷。「全绿」也不等于「随便用」——里面有 22 条是按设计拒绝的用例，拒的是危险或不合法的动作，拒得对不对、提示能不能看懂，同样算验收项。</p>
-<p>真正还没修的只有测试场景 19 那 1 条：组合关系没有写入命令、被技巧引用的标签能直接删，属功能补充，留待下一版。修复时间以真实提交或本地修复版落地时刻为准，未提交的按改码当天记。</p>
+<p>真正还没修的现在是 3 条：测试场景 19 那 1 条（组合关系没有写入命令、被技巧引用的标签能直接删，属功能补充，留待下一版），加上线上走查新查出的 2 条（测试场景 20 发信失败时把后端英文原文甩给用户、测试场景 21 密码管理器自动填充被判成「没填」）。后两条改法都已明确，代码尚未改动。修复时间以真实提交或本地修复版落地时刻为准，未提交的按改码当天记。</p>
 </div>
 </section>
 
 <section class="step" id="s1">
-<div class="act">测试场景 01 / 19</div>
+<div class="act">测试场景 01 / 25</div>
 <h2>一切看起来都正常，但问题已经埋好了</h2>
 <p class="tn-meta"><span>1 个根因 · 已修复</span><span class="tn-time ">修复于 2026-12-19 19:26</span></p>
 <p class="lead">用户打开站点、注册、登录，在顶栏「更多」里看到「交给你的 AI」。点一下，一段一千六百多字的接管指令进了剪贴板，粘到自己的 AI 里，AI 回了一句「我明白了」。</p>
@@ -197,7 +206,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </section>
 
 <section class="step" id="s2">
-<div class="act">测试场景 02 / 19</div>
+<div class="act">测试场景 02 / 25</div>
 <h2>AI 第一次连上，就被挡在门外</h2>
 <p class="tn-meta"><span>1 个根因 · 已修复</span><span class="tn-time ">修复于 2026-12-20 13:49</span></p>
 <p class="lead">AI 按用户给的那把账号令牌填了进去，跑第一次连接自检，直接失败——网关不认这把钥匙。</p>
@@ -217,7 +226,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <figure class="shot"><img src="./pics/fix_s2.jpg" alt="测试场景 02 对应问题 修复前后对比" loading="lazy"><figcaption>这个场景对应的问题：<code>saa domain-add --help</code> 里没有任何权限说明。左＝修复前，只有一行命令用法；右＝本轮之前的中间版，补了一句「需实例管理员密钥」。<b>注意：该中间版的结论已被推翻——账号令牌能建库，见第 4 条。</b>两栏是同一实例上真实执行的命令与输出。</figcaption></figure>
 </section>
 <section class="step" id="s3">
-<div class="act">测试场景 03 / 19</div>
+<div class="act">测试场景 03 / 25</div>
 <h2>自检全绿了，第一次写还是被拦下来</h2>
 <p class="tn-meta"><span>1 个根因 · 已修复</span><span class="tn-time ">修复于 2026-12-20 13:49</span></p>
 <p class="lead">十项自检都过了，AI 以为已经就绪，去建一个知识库——被拦下。理由只有一句：你这把钥匙的身份是「普通账号」，不是「管理员」，写操作不会生效。</p>
@@ -240,7 +249,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </section>
 
 <section class="step" id="s4">
-<div class="act">测试场景 04 / 19</div>
+<div class="act">测试场景 04 / 25</div>
 <h2>「那把检查关掉不就行了」——关掉之后，第二道门才是真问题</h2>
 <p class="tn-meta"><span>1 个根因 · 已修复</span><span class="tn-time ">修复于 2026-12-20 13:49</span></p>
 <p class="lead">绕过 CLI 的前置检查，直接把请求打到数据库。请求发出去了，数据库也拒绝了——但这次不是「你不该写」，是「库里的授权没铺到你这把钥匙上」。</p>
@@ -265,7 +274,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </section>
 
 <section class="step" id="s5">
-<div class="act">测试场景 05 / 19</div>
+<div class="act">测试场景 05 / 25</div>
 <h2>最危险的不是报错，是「什么都没改，却告诉你成功了」</h2>
 <p class="tn-meta"><span>1 个缺陷 · 已修复</span><span class="tn-time ">修复于 2026-12-20 13:49</span></p>
 <p class="lead">用户想给一个知识库改名，但那个库名根本不存在。旧版本返回了一个空结果，退出码 0——在脚本和 AI 眼里，这就是成功。</p>
@@ -290,7 +299,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </section>
 
 <section class="step" id="s6">
-<div class="act">测试场景 06 / 19</div>
+<div class="act">测试场景 06 / 25</div>
 <h2>出问题的时候，它说的是人话吗</h2>
 <p class="tn-meta"><span>1 个缺陷 · 已修复</span><span class="tn-time ">修复于 2026-12-20 13:49</span></p>
 <p class="lead">最后专门试了各种「用户瞎搞」：少填参数、地址写错、忘了给钥匙、删一个不存在的东西。看它回的是下一步动作，还是一段英文堆栈。</p>
@@ -313,7 +322,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </section>
 
 <section class="step" id="s7">
-<div class="act">测试场景 07 / 19</div>
+<div class="act">测试场景 07 / 25</div>
 <h2>把测试做细：不是「能不能用」，是「每一寸都摸一遍」</h2>
 <p class="tn-meta"><span>测试方法说明</span><span class="tn-time none">无需修复 · 不是缺陷</span></p>
 <p class="lead">前 6 个场景只回答了陌生人能不能走通。真正决定这东西能不能交给别人，是日常那几十个动作会不会在某个角落骗人。于是把测试扩到 <b>128 个动作</b>，按「技巧和场景怎么增删改查、技巧怎么绑到场景、组合怎么走、对战和历史怎么改」逐条过。</p>
@@ -343,11 +352,11 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 <div class="block b-note"><span class="tag">这一层的好消息</span><p>技巧、标签、绑定、归档、对战、改判、删战重算、统计、导出，<b>这一整片是干净的</b>：100 个动作正常返回，22 个拒绝都是「本来就该拒绝」，拒绝信息还都说得清缺什么。</p></div>
 <div class="block b-done"><span class="tag">修复后的情况</span><p>128 条跑完后剩下的 6 个非预期失败，逐个追到根因才动手，追的过程又拆出测试场景 08那六处。修完之后，对受影响最重的三条做了<b>修复后回归</b>：</p><ul><li><b>导入</b>：同一份数据包连导两次，两次都成功，库里只有 1 条，没有重复。</li><li><b>自检</b>：故意把知识库 id 写错，第一项就判失败，ok=false。</li><li><b>读命令</b>：指向不存在的知识库，直接报「知识库不存在」，不再返回空列表。</li></ul><p>没有改到的正常路径（技巧 / 标签 / 绑定 / 对战 / 统计 / 导出）同步复跑，仍然全部通过——修的是「该失败时敢失败」，不是把能用的弄坏。</p></div>
 <p class="shot-none">这个场景是测试方法本身（128 条用例矩阵），没有单一问题可做前后对照；被它挖出来的六处问题，对照图放在测试场景 08。</p>
-<p class="lead" style="font-size:14px">这 128 条的逐条结果已按 11 个测试场景拆开，和现场场景一起平铺在顶部这一行（红点是真正还没修的条数，现在只剩测试场景 19 那 1 条），点哪个进哪个。</p>
+<p class="lead" style="font-size:14px">这 128 条的逐条结果已按 11 个测试场景拆开，和现场场景一起平铺在顶部这一行（红点是真正还没修的条数，现在是测试场景 19、20、21 各 1 条），点哪个进哪个。</p>
 </section>
 
 <section class="step" id="s8">
-<div class="act">测试场景 08 / 19</div>
+<div class="act">测试场景 08 / 25</div>
 <h2>再往下挖，翻出六处刺</h2>
 <p class="tn-meta"><span>测试方法说明</span><span class="tn-time none">无需修复 · 不是缺陷</span></p>
 <p class="lead">通过率高不等于没问题。剩下 6 个非预期失败，追问根因之后，发现其中三个是「会让人做错决定」的那种，比报错更麻烦。</p>
@@ -387,7 +396,7 @@ h2{font-size:clamp(19px,4.6vw,24px);color:#f0f6fc;line-height:1.42;margin-bottom
 </ol>
 </div>
 
-<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>已修并实测：导入的联合唯一键、自检的知识库存在性、读命令的空结果、配额错误的翻译、建库权限的误拦（CLI 放行账号令牌 + 迁移 0019 已在测试实例执行）。<br>全报告唯一的功能缺口仍未修：组合关系的写入命令（属功能补充，留待下一版）。<br>以上改动均在测试实例上实跑验证通过。</p>
+<p class="foot">本报告所有结论都来自实际操作记录，没有推断。<br>已修并实测：导入的联合唯一键、自检的知识库存在性、读命令的空结果、配额错误的翻译、建库权限的误拦（CLI 放行账号令牌 + 迁移 0019 已在测试实例执行）。<br>全报告唯一的功能缺口仍未修：组合关系的写入命令（属功能补充，留待下一版）。<br>以上改动均在测试实例上实跑验证通过。<br>2026-12-23 线上走查新增 2 条未修（发信失败的英文原文、自动填充误判），均在线上复测确认，尚未改动代码。</p>
 <figure class="shot"><img src="./pics/fix_s8a.jpg" alt="测试场景 08 导入 修复前后对比" loading="lazy"><figcaption>测试场景 08其一：导入为什么一直失败。左＝修复前，<code>saa import mini5.json --yes</code> 报 400/42P10（tags 的 ON CONFLICT 用了 <code>tags.id</code>，实际约束是 <code>(domain_id, id)</code>）、退出码 2；右＝修复后，合并键改为 <code>domain_id,id</code>，导入成功 <code>tags:1 · techniques:1</code>、退出码 0。</figcaption></figure>
 <figure class="shot"><img src="./pics/fix_s8b.jpg" alt="测试场景 08 指定域 修复前后对比" loading="lazy"><figcaption>测试场景 08其二：域写错时返回空列表。左＝修复前，<code>saa tags --domain kb_nonexist99</code> 返回空数组、退出码 0，看不出是自己写错了；右＝修复后，明确报「知识库不存在」、退出码 2。</figcaption></figure>
 </section>
@@ -548,7 +557,7 @@ saa image-upload cover.png --domain-cover</div>
 <p class="shot-none">本幕是结果台账，没有对应的修复前后截图：逐条证据在前八幕的对比图与 128 条明细里。</p>
 </section>
 <section class="step" id="s10">
-<div class="act">测试场景 09 / 19</div>
+<div class="act">测试场景 09 / 25</div>
 <h2>联合操作 <span class="badge b-ok">2 条没过 · 已修</span></h2>
 <p class="tn-meta"><span>25 条 · 23 过 2 没过</span><span class="tn-time">修复于 2026-12-20 13:49</span></p>
 <p class="tn-line">原来应该跨场景、跨对象连着操作也不出错；实际 25 条里有 2 条卡住（同包再导入、建库被客户端误拦）；现在导入合并键已修，建库走 2026-12-20 13:49 的提交放行。</p>
@@ -591,7 +600,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s11">
-<div class="act">测试场景 10 / 19</div>
+<div class="act">测试场景 10 / 25</div>
 <h2>基础 <span class="badge b-ok">1 条没过 · 已修</span></h2>
 <p class="tn-meta"><span>6 条 · 5 过 1 没过</span><span class="tn-time">修复于 2026-12-20 13:49</span></p>
 <p class="tn-line">原来应该一次自检就把问题说清；实际 10 项探针只红了「写闭环」一行，整体看着没事；现在 10 项归一，退出码和结论一致。</p>
@@ -610,7 +619,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s12">
-<div class="act">测试场景 11 / 19</div>
+<div class="act">测试场景 11 / 25</div>
 <h2>图片 <span class="badge b-ok">2 条没过 · 已改可读原因</span></h2>
 <p class="tn-meta"><span>7 条 · 5 过 2 没过</span><span class="tn-time">修复于 2026-12-20 01:35</span></p>
 <p class="tn-line">原来应该配额拦截说人话；实际被翻译成 500 服务端错误；现在返回 23514 并给出可读原因，本轮按代码级对照验证。</p>
@@ -630,7 +639,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s13">
-<div class="act">测试场景 12 / 19</div>
+<div class="act">测试场景 12 / 25</div>
 <h2>收尾 <span class="badge b-ok">1 条没过 · 无需修</span></h2>
 <p class="tn-meta"><span>5 条 · 4 过 1 没过</span><span class="tn-time none">无需修复 · 随建库修复解除</span></p>
 <p class="tn-line">原来应该收尾能把自己造的临时库删干净；实际那个库从没建成，删也删不到；这一条是连锁失败，不算独立缺陷，建库修好后自然消失。</p>
@@ -649,7 +658,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s14">
-<div class="act">测试场景 13 / 19</div>
+<div class="act">测试场景 13 / 25</div>
 <h2>场景标签 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>12 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 12 条全过：增删改查、改维度与排序、重复 id 拒绝、删不存在的标签拒绝，拒得对、提示也读得懂。</p>
@@ -660,7 +669,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s15">
-<div class="act">测试场景 14 / 19</div>
+<div class="act">测试场景 14 / 25</div>
 <h2>技巧 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>27 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 27 条全过：新增与绑定、检索筛选、改名归档、删除确认，该拒的都拒了。</p>
@@ -671,7 +680,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s16">
-<div class="act">测试场景 15 / 19</div>
+<div class="act">测试场景 15 / 25</div>
 <h2>对战 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>18 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 18 条全过：各种抽签模式、投票记分、积分结算、非法输入拒绝、撤销避让。</p>
@@ -682,7 +691,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s17">
-<div class="act">测试场景 16 / 19</div>
+<div class="act">测试场景 16 / 25</div>
 <h2>历史改判 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>10 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 10 条全过：改判与删除都要确认、非法赢家被拦、改判后积分与战史同步。</p>
@@ -693,7 +702,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s18">
-<div class="act">测试场景 17 / 19</div>
+<div class="act">测试场景 17 / 25</div>
 <h2>统计 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>6 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 6 条全过：各场景对战量、积分榜三种排序、精确场景榜、按技巧查战史。</p>
@@ -704,7 +713,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s19">
-<div class="act">测试场景 18 / 19</div>
+<div class="act">测试场景 18 / 25</div>
 <h2>边界 <span class="badge b-ok">全绿</span></h2>
 <p class="tn-meta"><span>12 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
 <p class="tn-line">这个场景 12 条全过：缺参数与非法值全被拒，超大 limit、超长名称、表情与中文标点都正常落地。</p>
@@ -715,7 +724,7 @@ saa image-upload cover.png --domain-cover</div>
 </section>
 
 <section class="step" id="s20">
-<div class="act">测试场景 19 / 19</div>
+<div class="act">测试场景 19 / 25</div>
 <h2>通过了但语义可疑 <span class="badge b-no">3 已修 · 1 未修</span></h2>
 <p class="tn-meta"><span>4 条 · 不计入 6 条缺陷</span><span class="tn-time">修复于 2026-12-20</span></p>
 <p class="tn-line">原来应该绿灯就代表真能用；实际有 4 处「通过了但说的是假话」，其中 3 处已堵（空库自检、读命令静默、假成功），1 处仍未修（组合关系只能读不能写、被引用的标签能直接删）。</p>
@@ -728,6 +737,96 @@ saa image-upload cover.png --domain-cover</div>
 <li><b>最危险的那种成功</b>：<code>domain-edit --domain kb_nonexist99</code> 修复前返回 <code>updated:null</code> 却退出码 0；现在是「知识库不存在」、退出码 2（测试场景 05）。</li>
 <li><b>仍未修的 1 条用例（含两个具体缺口）</b>：组合关系（<code>technique_parts</code>）只能随包导出、没有写入命令，AI 无法自己创建组合；被技巧引用的标签可以直接删除，随后留下悬空引用，读侧不报错、筛选不再命中。<span class="badge b-mid">未修·如实记录</span></li>
 </ul>
+</div>
+</section>
+
+<section class="step" id="s21">
+<div class="act">测试场景 20 / 25</div>
+<h2>线上注册 <span class="badge b-no">1 条没过 · 未修</span></h2>
+<p class="tn-meta"><span>4 条 · 3 过 1 没过</span><span class="tn-time none">未修 · 2026-12-23 线上复测</span></p>
+<p class="tn-line">原来应该发不出确认信时，页面告诉用户「换个邮箱或稍后再试」；实际把后端那句英文原样甩在界面上；现在还没改，前端仍在直接显示 <code>Error sending confirmation email</code>。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>确认邮件发不出去时，页面得说清是邮箱的问题，并给一个下一步动作。　<span class="was"><i class="no">02</i><b>实际</b>用一个收不到信的邮箱注册，界面红字直接显示 <code>Error sending confirmation email</code> 这句英文，用户不知道是换邮箱还是等一等。　<span class="now"><i class="no">03</i><b>现在</b>还没改，线上仍是这句英文。改法已明确：把它翻成「这个邮箱收不到我们的邮件，换一个常用邮箱再试」。</span></div>
+<div class="lg warn">
+<p>过：什么都不填直接点注册，被红字「邮箱和密码都要填」拦下，一个请求都没发出去；密码只填 3 位，被「密码太简单，换一个长一点的」拦下，后端同步返回 <code>422 weak_password</code>；换成正常邮箱注册成功，<code>POST /auth/v1/signup</code> 返回 200，页面提示确认邮件已发出、没收到就先去登录或用「忘记密码」。没过：发不出信的邮箱（见下方）。</p>
+</div>
+<p class="tg-fail">这个场景里没过的 1 条</p>
+<div class="lg bad">
+<div class="lg-h">1. 发信失败时把后端英文原文显示给用户 <span class="badge b-no">阻断</span></div>
+<div class="lg-cmd">POST /auth/v1/signup → 500 {"error_code":"unexpected_failure","msg":"Error sending confirmation email"}</div>
+<p>现象：用一个不可投递的邮箱域名注册，页面直接显示 <code>Error sending confirmation email</code>。用户既看不懂这句英文，也不知道这封信到底发没发、下一步该做什么，只会原地重试。</p>
+<p>根因：前端为 <code>email_not_confirmed</code>、<code>weak_password</code>、<code>over_email_send_rate_limit</code> 等都写了中文映射，唯独没覆盖 <code>unexpected_failure</code> 这一类发信异常，兜底时把后端原文透传出来。</p>
+<div class="st">状态：<span class="s-no">未修</span> · 2026-12-23 线上复测仍是英文原文。改法明确：补一条 <code>unexpected_failure</code> 的中文文案，提示换常用邮箱或稍后再试。</div>
+</div>
+<div class="panel" style="margin-top:0">
+<h3>顺带记下的疑点（不计入上面的条数）</h3>
+<p>服务端注册配置里 <code>captcha_required</code> 是 <code>true</code>，但线上注册页、登录页都找不到人机验证组件，也没有拦下未带验证的请求。是组件没装、还是配置没生效，要先确认，再决定算缺陷还是算配置遗留。</p>
+</div>
+</section>
+
+<section class="step" id="s22">
+<div class="act">测试场景 21 / 25</div>
+<h2>线上登录 <span class="badge b-no">1 条没过 · 未修</span></h2>
+<p class="tn-meta"><span>5 条 · 4 过 1 没过</span><span class="tn-time none">未修 · 2026-12-23 线上复测</span></p>
+<p class="tn-line">原来应该密码管理器替我填好就能直接登进去；实际它只把值写进输入框、没触发输入事件时，页面坚持说「邮箱和密码都要填」；手动敲键盘则一切正常，这条也还没改。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>浏览器或密码管理器替你把账号密码填进去之后，点登录就该进去。　<span class="was"><i class="no">02</i><b>实际</b>只把值写进输入框、没触发输入事件时，页面说「邮箱和密码都要填」，一个请求都不发，人看着两个框里明明有字。　<span class="now"><i class="no">03</i><b>现在</b>还没改。手动键盘输入完全正常；自动填充并且触发输入事件的场景也能正常登录，只有「静默填充」这一种会被误判。</span></div>
+<div class="lg warn">
+<p>过：空提交被拦（红字「邮箱和密码都要填」，无请求）；错账号错密码提示「邮箱或密码不对」，后端 <code>400 invalid_credentials</code>；未验证邮箱登录提示「邮箱还没验证：请先点开注册邮件里的确认链接」，后端 <code>400 email_not_confirmed</code>；自动填充并且触发输入事件后登录成功，<code>POST /auth/v1/token</code> 200 并跳进排行榜。没过：只写值不触发事件（见下方）。</p>
+</div>
+<p class="tg-fail">这个场景里没过的 1 条</p>
+<div class="lg bad">
+<div class="lg-h">2. 密码管理器自动填充被判成「没填」 <span class="badge b-no">阻断</span></div>
+<div class="lg-cmd">只写 input.value、不派发 input/change 事件 → [role=alert]「邮箱和密码都要填」，无网络请求</div>
+<p>现象：用脚本模拟密码管理器的静默填充（值确实写进了输入框），点登录后页面提示「邮箱和密码都要填」。同一个账号换成键盘逐字输入，登录正常。</p>
+<p>根因：校验读的是组件对外暴露的值，而不是输入框里的实际值；底层值变了、事件没触发，组件这一层还是空的，于是判成未填。</p>
+<div class="st">状态：<span class="s-no">未修</span> · 2026-12-23 线上复测仍误判。改法明确：校验时直接读输入框实际值，或监听 <code>change</code> 后同步一次组件状态。</div>
+</div>
+</section>
+
+<section class="step" id="s23">
+<div class="act">测试场景 22 / 25</div>
+<h2>忘记密码 <span class="badge b-ok">全绿</span></h2>
+<p class="tn-meta"><span>3 条 · 全绿</span><span class="tn-time none">无需修复 · 防枚举属设计</span></p>
+<p class="tn-line">这个场景 3 条全过：没填邮箱直接被拦，不管邮箱存不存在，答复都一样，谁也探不出哪个邮箱注册过——这是该有的行为，不是缺陷。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>没填邮箱就别发请求；填了邮箱，无论注册过没注册过，都别让人看出来。　<span class="was"><i class="no">02</i><b>实际</b>这三条都对：空邮箱被拦住且不动网络，已注册和未注册的邮箱答复一字不差。　<span class="now"><i class="no">03</i><b>现在</b>保持现状即可。不提示「该邮箱不存在」是故意的防枚举设计，代价是用户填错邮箱时收不到信也不知道为什么，这是行业通行取舍。</span></div>
+<div class="lg ok">
+<p>未填邮箱 → 红字「先填邮箱，再点"忘记密码"」，URL 停在 <code>#/login</code>，没有发请求；填一个不存在的邮箱 <code>nobody.zz9x@gmail.com</code> → 页面「如果这个邮箱注册过，重置邮件已发出。」，<code>POST /auth/v1/recover</code> 返回 200 <code>{}</code>；填已注册邮箱 <code>boss.test.2026@gmail.com</code> → 同样 200、同样的文案。两条答复完全一致，不泄露账号是否存在。</p>
+</div>
+</section>
+
+<section class="step" id="s24">
+<div class="act">测试场景 23 / 25</div>
+<h2>兑换 <span class="badge b-ok">全绿</span></h2>
+<p class="tn-meta"><span>9 条 · 全绿</span><span class="tn-time none">无需修复 · 8 条按设计拒绝</span></p>
+<p class="tn-line">这个场景 9 条全过：没登录、乱填令牌、用错方法、订单号不合法，全被按设计挡住，而且每句提示都说得明白。只有一处需要跟运维确认，不算缺陷。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>兑换这种给额度的接口，谁都能调才叫出问题；不合法就该拒，并且说清为什么。　<span class="was"><i class="no">02</i><b>实际</b>没登录、假令牌、用错请求方法、订单号空/乱填/查不到，全部被拒，提示都是中文且能照着改。　<span class="now"><i class="no">03</i><b>现在</b>不需要改。唯一要盯的是爱发电回调地址不校验签名就回 200，这个要跟运维确认改成验签，属加固项。</span></div>
+<div class="lg ok">
+<p>未登录直接 POST → <code>401</code>「请先登录后再兑换」；随机 Bearer → <code>401</code>「登录状态已失效，请重新登录」；GET → <code>405</code> <code>method not allowed</code>；空 body POST → <code>401</code>；已登录后空订单号、乱填 <code>abc</code>、带空格单号 → <code>400</code>「请输入正确的爱发电订单号」；查不到的订单号 <code>2026122299999999999</code> → <code>404</code>「没有查到这笔订单，请核对订单号是否填错」。</p>
+</div>
+<div class="panel" style="margin-top:0">
+<h3>要跟运维确认的一处（不计入条数）</h3>
+<p>伪造一次爱发电推送打到 <code>/api/afdian/webhook</code>，服务端回了 <code>200</code> <code>{"ec":200,"em":""}</code>，请求里没有任何签名校验的痕迹。当前没有造成越权（额度仍要靠订单号去查），但回调入口最好按爱发电的签名规则验一遍。属加固建议，不是已确认的缺陷。</p>
+</div>
+</section>
+
+<section class="step" id="s25">
+<div class="act">测试场景 24 / 25</div>
+<h2>付费入口 <span class="badge b-ok">全绿</span></h2>
+<p class="tn-meta"><span>2 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
+<p class="tn-line">这个场景 2 条全过：套餐页把当前额度说清了，两个购买按钮都跳到正确的爱发电商品页，没有死链。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>点「升级」之前，得先知道自己现在什么套餐、还剩多少额度，点下去能真的买到东西。　<span class="was"><i class="no">02</i><b>实际</b>两件都对：页面上写着 Free 套餐、知识库 1/3、技巧 2/200、图片 0/50，两个按钮分别打开年卡商品页和月付方案页。　<span class="now"><i class="no">03</i><b>现在</b>不用改。真付钱之后「Pro 开通 + 天数」这一段受支付限制没法实测，报告里如实留了缺口。</span></div>
+<div class="lg ok">
+<p>已登录进 <code>#/plan</code>：显示「当前套餐 Free · 知识库 1 / 3 个 · 技巧 2 / 200 条 · 图片 0 / 50 张」，两个按钮「开通年卡」「开通月付」；点年卡打开 <code>afdian.com/item/7a4f7e78…</code>，点月付打开 <code>afdian.com/a/skillarena/plan</code>，链接都能正常打开。</p>
+</div>
+</section>
+
+<section class="step" id="s26">
+<div class="act">测试场景 25 / 25</div>
+<h2>路由守卫 <span class="badge b-ok">全绿</span></h2>
+<p class="tn-meta"><span>3 条 · 全绿</span><span class="tn-time none">无需修复</span></p>
+<p class="tn-line">这个场景 3 条全过：没登录进不去要权限的页面，地址敲错会被送回登录页，邮件链接缺参数时会明确告诉你缺什么。</p>
+<div class="verdict"><span class="vt">一句话说人话</span><i class="no">01</i><b>原来应该</b>没登录就不能看到要权限的页面；链接点坏了，也得说清坏在哪。　<span class="was"><i class="no">02</i><b>实际</b>三条都守住了：直接敲 <code>#/plan</code> 被送回登录页，敲 <code>#/reset</code> 同样被送回，邮件链接缺验证参数时给了明确提示。　<span class="now"><i class="no">03</i><b>现在</b>保持现状。<code>#/reset</code> 之所以跳登录页，是因为产品里根本没有这个页面，重置走的是登录页的「忘记密码」，属正常表现。</span></div>
+<div class="lg ok">
+<p>未登录访问 <code>#/plan</code> → 重定向到 <code>#/login</code>；访问 <code>#/reset</code> → 同样落到 <code>#/login</code>（路由表里没有 reset 这一页）；访问 <code>#/verify</code> 但不带 <code>token_hash</code> → 提示「链接不完整（缺少验证参数），请重新点开邮件里的按钮，或回到登录页再申请一次。」</p>
 </div>
 </section>
 </main>
